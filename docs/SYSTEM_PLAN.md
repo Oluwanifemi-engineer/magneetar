@@ -1,0 +1,238 @@
+# Magneetar — System Plan
+
+**Authority:** This is the single source of truth for what Magneetar *is*, what state it is
+actually in, and the order in which it gets fixed. Where any other document disagrees with
+this one, this one wins.
+
+**Last verified:** 2026-09-20 · **Owner:** Oluwanifemi · **Current phase:** P0
+
+---
+
+## 0. How to use this document
+
+- §1 is **fact**, measured against live systems. If you change the system, update §1.
+- §2 is the **target**. §4 is the **ordered work** to get there.
+- A phase is not "mostly done". It is done when its **exit criteria** pass.
+- Anything in this repo that is not verified is labelled **UNVERIFIED**. That label is not
+  an insult; it is a to-do.
+
+**Why this document exists:** the project had 104 files in `docs/`, seven of them describing
+deployment, and none of them describing the deployment that was actually running. The result
+was a system that appeared to be deployed and was not. Order of operations was missing, not
+effort.
+
+---
+
+## 1. Verified current state (2026-09-20)
+
+### 1.1 Live topology — two halves, deployed two different ways
+
+| Public host | Actually served by | Version | How it updates |
+|---|---|---|---|
+| `magneetar.me` | `magneetar-dashboard` Docker container (nginx, Next.js static export) **on the owner's workstation** | 1.5.0 | **Manual**: `docker compose build dashboard` |
+| `app.magneetar.me` | same container | 1.5.0 | Manual |
+| `api.magneetar.me` | **Railway** (`server` service) | `1.5.0` | `railway up` or GitHub (unreliable) |
+| Database | **Railway Postgres** (in-project `Postgres`), via `${{Postgres.DATABASE_URL}}` | — | Railway-managed |
+
+Ingress for `magneetar.me` / `app.magneetar.me` is a **Cloudflare Tunnel**
+(`magneetar-tunnel` → cloudflared, config in `deploy/cloudflared/config.yml`) pointing at
+`dashboard:80` on the workstation.
+
+`api.magneetar.me` does **not** go through that tunnel — it is Railway
+(`server: railway-hikari`). The tunnel's `api.magneetar.me → server:8000` ingress rule is
+**dead config** and its local target (`magneetar-server`, port 8002) is still on **1.4.4**.
+
+### 1.2 What is proven working
+
+| Capability | Evidence |
+|---|---|
+| API health + DB connectivity | `GET /health` → `{"status":"online","version":"1.5.0","database":true}` |
+| Register → login → token | `POST /api/auth/register` → `200` + tokens; `POST /api/auth/user/login` → `200`; wrong password → `401` |
+| Email case-insensitivity | Uppercase variant of a lowercase-registered address logs in `200` |
+| Landing page shows the real product | Public HTML contains `Live capture from the shipped dashboard` + `/screenshots/command-center.webp` |
+| Real capture assets | All four `*.webp` return `200` with correct byte sizes on `magneetar.me` |
+| Android build | `applicationId com.magneetar.app`, `versionCode 17`, flavors `sideload` + `play` |
+| Android icon assets | Adaptive icon background/monochrome layers + legacy PNGs on-brand; resource compile passes |
+
+### 1.3 Known defects and false claims
+
+Ordered by severity. Every row is grounded in a command run on 2026-09-20.
+
+| # | Severity | Defect | Evidence |
+|---|---|---|---|
+| D1 | **Critical** | The production website runs on the owner's personal workstation. Sleep, reboot, or a `docker` restart takes `magneetar.me` down. | `docker ps` → `magneetar-dashboard` local, behind local `magneetar-tunnel` |
+| D2 | **Critical** | CI deploy is dead: `.github/workflows/deploy.yml` requires `secrets.PRODUCTION_HOST`, which is unset, so it prints a warning and **skips**. Every push to `main` is a no-op for the website. | Workflow source + no deploy triggered on the last push |
+| D3 | **High** | No email provider is configured in production, so `forgot-password`, `reset-password`, and `verify-email` cannot complete. `docs/roadmap.md` claims *"Resend provider — reset/verify links finally reach users"*. | No `RESEND*`/`SMTP*`/`MAIL*` vars on the Railway service |
+| D4 | **High** | The password-reset path being dead means a forgotten password has **no** self-serve remedy, and there is **no** change-password endpoint in the API. | No `change-password` route in `server/`; no `RESEND` config |
+| D5 | **High** | Secrets hygiene: a Neon connection string was exposed to scrollback during the migration and Neon itself is quota-dead but not deleted. | Neon `InsufficientResourcesError` (compute quota exceeded) |
+| D6 | **Medium** | Railway hosts a **second, empty** Postgres service (`Postgres-yZf-`) plus a volume, consuming the project's 3-volume limit. | `railway` volume listing |
+| D7 | **Medium** | `docs/roadmap.md` reports test counts (558/211) and feature states (Guardian mesh "live") that no longer match reality (671 backend / 209 dashboard; mesh has no opt-in flow and is labelled off in-product). | Suite runs this session; mesh route inspection |
+| D8 | **Medium** | Two competing ADR directories exist: `docs/adr/` (10 files) and `docs/adrs/` (1 file, `ADR-0001-database-choice.md`), which contradicts `docs/adr/0001-sqlite-as-primary-database.md`. Three ADR files are zero bytes. | Directory listings |
+| D9 | **Low** | Dead/stale config: tunnel rule for `api.magneetar.me`; six overlapping deploy scripts; local `magneetar-server` pinned at 1.4.4. | `deploy/cloudflared/config.yml`; `scripts/deploy-*.sh` |
+
+### 1.4 Explicitly UNVERIFIED — do not present as working
+
+- Evidence/media **durability**: which volume holds user evidence in production, and whether
+  it is backed up. Must be confirmed before any real user uploads evidence.
+- WhatsApp and USSD channels: fail-closed until `MT_WHATSAPP_VERIFY_TOKEN`,
+  `MT_USSD_WEBHOOK_SECRET`, `MT_PAYSTACK_SECRET` and `MT_PAYSTACK_WEBHOOK_SECRET` are set.
+  No real Meta handshake or telco agreement has ever occurred.
+- Payments: no real Paystack transaction has ever been processed end-to-end.
+- Device Admin lock/wipe behaviour across OEMs (Xiaomi, Samsung, Tecno, Infinix, Itel).
+- Monitoring/alerting: Sentry and health-alert scripts exist; whether they actually fire in
+  production is untested.
+
+---
+
+## 2. Target architecture
+
+One deploy path per artifact. No production component runs on a personal workstation.
+
+```
+Users ─┬─ magneetar.me / app.magneetar.me
+       │        └─ Cloudflare Pages  (static Next.js export, free, CDN)
+       │             ▲ deployed by CI on push to main
+       │
+       └─ api.magneetar.me
+                └─ Railway (server service)
+                     └─ Railway Postgres (single service)   [DST: Neon deleted]
+                          └─ Evidence media: object storage, verified + backed up
+```
+
+**Rules this architecture enforces**
+
+1. Nothing user-facing is served from a laptop.
+2. `git push origin main` is the only deploy trigger for both halves.
+3. Exactly one Postgres, exactly one deploy script.
+4. Every channel that is not provisioned is **off and says so** in the product.
+5. Every number in the docs is either measured or labelled UNVERIFIED.
+
+---
+
+## 3. Rules of engagement
+
+1. **No new features until Phase P1 is closed.** The system's problem is delivery, not scope.
+2. **One deploy path.** New scripts may not be added while two already overlap.
+3. **Truth in docs.** Any claim about production is either backed by a command output in §1
+   or marked UNVERIFIED.
+4. **Fail closed.** Unprovisioned channels stay disabled rather than falling back to
+   insecure defaults.
+5. **Nothing is "done" without an exit criterion.** "It compiles" is not evidence.
+
+---
+
+## 4. The plan
+
+### P0 — Establish truth and stop the bleeding *(now)*
+
+| # | Task | Exit criterion |
+|---|---|---|
+| P0.1 | Publish this document as the single source of truth | `docs/SYSTEM_PLAN.md` committed; competing deployment docs marked superseded |
+| P0.2 | Restore owner access to production | Owner logs into `magneetar.me` and sees the dashboard |
+| P0.3 | Move the website off the workstation | `magneetar.me` served by Cloudflare Pages; workstation containers stopped; site survives a reboot |
+| P0.4 | Make CI actually deploy | A push to `main` updates both the site and the API with no manual step |
+| P0.5 | Secrets hygiene | Neon deleted, password rotation done, no credential in shell history |
+| P0.6 | Reclaim wasted resources | `Postgres-yZf-` and its volume deleted |
+
+**Dependencies:** P0.5 and P0.6 are independent and can happen any time after P0.2.
+P0.3 must precede P0.4.
+
+### P1 — Make production real *(after P0)*
+
+| # | Task | Exit criterion |
+|---|---|---|
+| P1.1 | One authoritative deploy path; retire the six overlapping scripts | Exactly one documented deploy entry point |
+| P1.2 | Configure transactional email (Resend) | A real reset email arrives in a real inbox and the link resets a real password |
+| P1.3 | Add a change-password endpoint | Owner can rotate their own password from the dashboard |
+| P1.4 | Confirm and document evidence-media durability | Storage location, retention, and restore drill documented and tested |
+| P1.5 | Verify monitoring fires | A deliberately induced error appears in the error tracker within minutes |
+| P1.6 | Reconcile the docs to reality | `roadmap.md` test counts and feature states corrected; `docs/adr` vs `docs/adrs` resolved; empty files removed or filled |
+| P1.7 | Root-cause the interference-shaped test failures | Full suite green with zero unexplained failures in a single run |
+
+**Exit criterion for the phase:** a stranger can read `docs/`, find one deploy procedure, and
+reproduce a working deployment.
+
+### P2 — Turn the channels on (with proof, one at a time)
+
+| # | Task | Exit criterion |
+|---|---|---|
+| P2.1 | Paystack live, in test mode first | One real ₦ transaction moves a real account to Guardian; webhook verified |
+| P2.2 | WhatsApp channel provisioned | Real Meta handshake; a remote command sent from a real phone and executed on a real device |
+| P2.3 | USSD channel | Telco agreement in place; one real session executes a command |
+| P2.4 | Marketing claims match channel state | Website/app claim remote control only while it is genuinely on |
+
+**Rule:** a channel is enabled in the product only in the same change that proves it works.
+
+### P3 — G1 real-world validation *(ADR-0006 gate — blocks Play)*
+
+Per `docs/REAL_WORLD_VALIDATION_PLAN.md`: real users, real devices across OEMs, real
+conditions, defined duration.
+
+| # | Task | Exit criterion |
+|---|---|---|
+| P3.1 | Recruit testers across the OEM spread | ≥12 active testers, 14 continuous days (Play's own requirement) |
+| P3.2 | Field trial on the `sideload` flavor | Zero critical bugs; lock/wipe/track verified on real hardware |
+| P3.3 | Documented user approval | Owners sign off; failures written up, not smoothed over |
+
+### P4 — Play Store submission *(only after P3)*
+
+Signed AAB built by CI, listing copy matching shipped behaviour, `versionCode` bumped,
+production access requested. **No submission before P3 closes.**
+
+### P5 — Post-launch
+
+Crash reporting with live data, analytics on command-success rate, capacity work, iOS build
+on a Mac. Deliberately unspecified until P3 produces real-world data.
+
+---
+
+## 5. Immediate next actions
+
+1. **P0.2** — owner logs in (see §7, OD-1).
+2. **P0.3** — move the static dashboard to Cloudflare Pages.
+3. **P0.4** — replace the dead `deploy.yml` with a pipeline that actually ships.
+4. **P0.5 / P0.6** — delete Neon and the duplicate Postgres service.
+5. **P1.2 / P1.3** — email + change-password, which together close the account-recovery hole.
+
+---
+
+## 6. Documentation consolidation
+
+**Superseded by this document** (keep for history, add a pointer at the top, do not cite):
+`docs/DEPLOYMENT.md`, `docs/DEPLOYMENT_GUIDE.md`, `docs/DEPLOYMENT_INSTRUCTIONS.md`,
+`docs/deployment.md`, `docs/NEON_POSTGRES_SETUP.md`, `docs/HOSTING_COMPARISON.md`,
+`docs/PROJECT_STATUS.md`, `docs/readiness-review.md`.
+
+**Merge or retire:** `docs/REAL_WORLD_READINESS.md`, `docs/PRODUCTION_READINESS_AUDIT.md`,
+`docs/PROJECT_AUDIT.md` (three overlapping audits → §1 of this document);
+`docs/ROADMAP` content → §4 of this document.
+
+**Resolve:** `docs/adr/` vs `docs/adrs/` — keep `docs/adr/` as canonical, migrate the stray
+`ADR-0001-database-choice.md`, delete the duplicate directory.
+
+**Fill or delete** (currently zero bytes): `docs/adr/0002-backend-single-source-of-truth.md`,
+`docs/adr/0003-api-first-architecture.md`, `docs/adr/0004-event-driven-notifications.md`,
+`docs/api.md`, `docs/hardware.md`, `docs/backend-architecture.md`.
+
+**Keep as-is:** `docs/adr/0006-play-submission-gated-on-real-world-validation.md`,
+`docs/REAL_WORLD_VALIDATION_PLAN.md`, `docs/PRIVACY_POLICY.md`, `docs/SECURE_AUTH_ARCHITECTURE.md`,
+`docs/DESIGN_TOKENS.md`.
+
+---
+
+## 7. Open decisions
+
+| ID | Decision | Owner | Blocks |
+|---|---|---|---|
+| OD-1 | Account recovery: delete the empty account and re-register, set a password directly, or provision email first | Owner | P0.2 |
+| OD-2 | Confirm Cloudflare Pages as the home for the static dashboard | Owner | P0.3 |
+| OD-3 | Evidence media: Railway volume vs object storage (e.g. Cloudflare R2) | Owner | P1.4 |
+| OD-4 | Whether the local compose stack is retired entirely or kept as a dev environment | Owner | P1.1 |
+
+---
+
+## 8. Change log
+
+| Date | Change |
+|---|---|
+| 2026-09-20 | Created. §1 verified by direct inspection of Railway, the tunnel host, the production database, and public HTTP responses. |
