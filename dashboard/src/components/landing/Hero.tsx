@@ -76,7 +76,7 @@ function ActivityTimeline() {
             <div className={`absolute left-[-11px] top-1 w-[7px] h-[7px] rounded-full ${event.accent ? 'bg-mag-primary-bright' : 'bg-mag-border/50'} ring-2 ring-[#0f172a]`} />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <event.icon size={10} className={`${event.accent ? 'text-mag-primary-bright' : 'text-mag-text-muted'} shrink-0`} />
+                <event.icon size={12} className={`${event.accent ? 'text-mag-primary-bright' : 'text-mag-text-muted'} shrink-0`} />
                 <span className="text-[11px] font-mono text-mag-text-muted truncate">{event.text}</span>
               </div>
               <span className="text-[11px] font-mono text-mag-text-muted">{event.time}</span>
@@ -118,13 +118,13 @@ export function Hero({ authed }: { authed: boolean }) {
                 <MagneticButton as="a" href="/dashboard" className="btn-mag-primary !px-7 !py-3.5">
                   <ShieldCheck size={16} />
                   Open Command Center
-                  <ArrowRight size={15} />
+                  <ArrowRight size={16} />
                 </MagneticButton>
               ) : (
                 <>
                   <MagneticButton as="a" href="/signup" className="btn-mag-primary !px-7 !py-3.5">
                     Get Started Free
-                    <ArrowRight size={15} />
+                    <ArrowRight size={16} />
                   </MagneticButton>
                   <MagneticButton as="a" href="/login" className="btn-mag-ghost !px-6 !py-3.5">
                     Sign In
@@ -134,7 +134,7 @@ export function Hero({ authed }: { authed: boolean }) {
             </div>
 
             <div className="mt-4 flex items-center gap-2" style={{ animation: 'heroFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both' }}>
-              <Check size={13} className="text-emerald-400" />
+              <Check size={14} className="text-emerald-400" />
               <span className="text-[12px] font-mono text-mag-text-muted">Free for 1 device · No credit card required</span>
             </div>
 
@@ -163,7 +163,7 @@ export function Hero({ authed }: { authed: boolean }) {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping" />
                   <span className="relative inline-flex rounded-full w-2 h-2 bg-emerald-400" />
                 </span>
-                <Smartphone size={10} className="text-mag-text-muted" />
+                <Smartphone size={12} className="text-mag-text-muted" />
                 <span className="text-[11px] font-mono font-bold text-mag-text">Galaxy S24 · Active</span>
               </div>
 
@@ -225,7 +225,7 @@ export function Hero({ authed }: { authed: boolean }) {
                 {/* Live Telemetry Bar */}
                 <div className="flex items-center gap-x-4 gap-y-1 flex-wrap px-5 py-3 border-t border-mag-border/25 bg-mag-surface">
                   <div className="flex items-center gap-1.5">
-                    <MapPin size={10} className="text-mag-primary-bright" />
+                    <MapPin size={12} className="text-mag-primary-bright" />
                     <span className="text-[11px] font-mono text-mag-text-dim hero-num-tick">6.5244°N 3.3792°E</span>
                   </div>
                   <div className="w-px h-3 border-mag-border/50" />
@@ -233,7 +233,7 @@ export function Hero({ authed }: { authed: boolean }) {
                   <div className="w-px h-3 border-mag-border/50" />
                   <span className="text-[11px] font-mono text-emerald-400 hero-live-blink">● LIVE</span>
                   <div className="ml-auto flex items-center gap-1">
-                    <Battery size={10} className="text-mag-text-muted" />
+                    <Battery size={12} className="text-mag-text-muted" />
                     <span className="text-[11px] font-mono text-mag-text-muted">87%</span>
                   </div>
                 </div>
@@ -247,12 +247,12 @@ export function Hero({ authed }: { authed: boolean }) {
 
               {/* Floating chips */}
               <div className="absolute -bottom-3 left-4 sm:left-8 px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-landing/90 backdrop-blur-sm shadow-elevation-2 flex items-center gap-2 hero-chip-float" style={{ animationDelay: '0.8s' }}>
-                <ShieldCheck size={11} className="text-mag-primary-bright" />
+                <ShieldCheck size={12} className="text-mag-primary-bright" />
                 <span className="text-[11px] font-mono font-bold text-mag-text-dim">Recovery armed · 3 layers</span>
               </div>
 
               <div className="absolute -bottom-3 right-4 sm:right-8 px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-landing/90 backdrop-blur-sm shadow-elevation-2 flex items-center gap-2 hero-chip-float" style={{ animationDelay: '1s' }}>
-                <Zap size={11} className="text-mag-primary-bright" />
+                <Zap size={12} className="text-mag-primary-bright" />
                 <span className="text-[11px] font-mono font-bold text-mag-text-dim">3s GPS updates</span>
               </div>
             </div>

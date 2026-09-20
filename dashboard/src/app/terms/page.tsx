@@ -139,7 +139,7 @@ export default function TermsPage() {
           href="/"
           className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-mag-text-muted hover:text-mag-text transition-colors"
         >
-          <ArrowLeft size={13} />
+          <ArrowLeft size={14} />
           BACK TO HOME
         </Link>
 
@@ -169,7 +169,7 @@ export default function TermsPage() {
               VERSION 1.0
             </span>
             <span className="px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-[11px] font-mono font-bold text-emerald-700 flex items-center gap-1.5">
-              <CheckCircle2 size={11} />
+              <CheckCircle2 size={12} />
               NO-COVERT-SURVEILLANCE COMMITMENT
             </span>
           </div>
@@ -185,7 +185,7 @@ export default function TermsPage() {
             >
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 shrink-0 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-center">
-                  <section.icon size={17} className="text-gray-900" />
+                  <section.icon size={18} className="text-gray-900" />
                 </div>
                 <div className="flex-1">
                   <h2 className="text-lg font-display font-bold tracking-tight text-gray-900">{section.title}</h2>

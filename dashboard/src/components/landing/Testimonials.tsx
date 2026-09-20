@@ -40,7 +40,7 @@ export function Testimonials() {
         {/* Section header */}
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
-            <Quote size={10} className="text-emerald-400" />
+            <Quote size={12} className="text-emerald-400" />
             <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">REAL USERS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
@@ -64,7 +64,7 @@ export function Testimonials() {
               {/* Stars */}
               <div className="flex gap-0.5 mb-4">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={13} className="text-emerald-400 fill-emerald-400" />
+                  <Star key={i} size={14} className="text-emerald-400 fill-emerald-400" />
                 ))}
               </div>
 

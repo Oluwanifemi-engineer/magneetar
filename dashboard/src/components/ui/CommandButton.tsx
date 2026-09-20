@@ -62,7 +62,7 @@ export function CommandButton({
           'group-hover:scale-110 group-hover:rotate-3',
           TONE_ICON_BG[tone],
         )}>
-          <Icon size={17} strokeWidth={2.2} />
+          <Icon size={18} />
         </div>
       )}
       <span className="text-[11px] font-mono font-bold uppercase tracking-widest leading-none">

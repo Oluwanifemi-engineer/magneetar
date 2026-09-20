@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { extractErrorMessage } from '@/lib/api';
-import { Mail, ArrowRight, ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Mail, ArrowRight, ArrowLeft, ShieldCheck, CheckCircle2, Loader2 } from 'lucide-react';
 
 /**
  * Password reset request. The server deliberately returns the SAME response
@@ -45,8 +45,8 @@ export default function ForgotPasswordPage() {
 
   const inputClass =
     'w-full pl-10 pr-4 py-3 bg-mag-surface border-mag-border rounded-xl text-mag-text text-sm ' +
-    'placeholder:text-mag-text-muted focus:outline-none focus:border-emerald-500/50 focus:bg-mag-surface-raised ' +
-    'focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200';
+    'placeholder:text-mag-text-muted focus:outline-none focus:border-mag-primary-bright focus:bg-mag-surface-raised ' +
+    'focus:ring-1 focus:ring-mag-primary-bright transition-all duration-200';
 
   return (
     <div className="min-h-screen bg-mag-bg text-mag-text relative overflow-hidden">
@@ -83,7 +83,7 @@ export default function ForgotPasswordPage() {
                   href="/login"
                   className="inline-flex items-center gap-2 py-2 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors"
                 >
-                  <ArrowLeft size={13} />
+                  <ArrowLeft size={14} />
                   Back to sign in
                 </Link>
               </div>
@@ -91,7 +91,7 @@ export default function ForgotPasswordPage() {
               <>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center">
-                    <ShieldCheck size={17} className="text-emerald-400" />
+                    <ShieldCheck size={18} className="text-emerald-400" />
                   </div>
                   <div>
                     <h2 className="text-lg font-display font-extrabold tracking-tight text-white">Reset your password</h2>
@@ -109,7 +109,7 @@ export default function ForgotPasswordPage() {
                       Email
                     </label>
                     <div className="relative">
-                      <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                      <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                       <input
                         id="fp-email"
                         name="email"
@@ -141,7 +141,7 @@ export default function ForgotPasswordPage() {
                   >
                     {loading ? (
                       <span className="flex items-center justify-center gap-2.5">
-                        <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+                        <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                         Sending...
                       </span>
                     ) : (
@@ -157,7 +157,7 @@ export default function ForgotPasswordPage() {
                   href="/login"
                   className="inline-flex items-center gap-2 mt-5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-mag-text-muted hover:text-mag-text-dim transition-colors"
                 >
-                  <ArrowLeft size={13} />
+                  <ArrowLeft size={14} />
                   Back to sign in
                 </Link>
               </>

@@ -64,7 +64,7 @@ export function Footer() {
                 className="w-9 h-9 rounded-lg border-mag-border/50 bg-mag-surface flex items-center justify-center text-mag-text-muted hover:text-mag-text hover:border-mag-border transition-all"
                 aria-label="Source code"
               >
-                <FileArchive size={15} />
+                <FileArchive size={16} />
               </a>                <a
                 href="https://api.magneetar.me/health"
                 target="_blank"

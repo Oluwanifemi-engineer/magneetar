@@ -119,7 +119,7 @@ export function SentinelPanel() {
         ].map((stat) => (
           <div key={stat.label} className="mag-stat-tile">
             <div className="mag-stat flex items-center gap-1.5 mb-1.5">
-              <stat.icon size={10} className="text-mag-text-muted" />
+              <stat.icon size={12} className="text-mag-text-muted" />
               <span className="mag-stat-label">{stat.label}</span>
             </div>
             <span className="mag-stat-value">

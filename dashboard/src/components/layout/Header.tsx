@@ -28,7 +28,7 @@ export function Header() {
 
       {/* Trust Signal — Security Badge */}
       <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-mag-surface border-mag-border">
-        <Shield size={8} className="text-emerald-400" />
+        <Shield size={12} className="text-emerald-400" />
         <span className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">
           E2E
         </span>
@@ -50,7 +50,7 @@ export function Header() {
         onClick={logout}
         className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-mono font-bold text-mag-text-muted hover:text-red-400 hover:bg-red-500/[0.06] border border-transparent hover:border-red-500/15 transition-all duration-200 active:scale-95"
       >
-        <LogOut size={10} />
+        <LogOut size={12} />
         EXIT
       </button>
     </header>

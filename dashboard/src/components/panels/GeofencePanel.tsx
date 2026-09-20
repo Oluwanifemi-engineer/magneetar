@@ -233,11 +233,11 @@ export function GeofencePanel() {
                   className="mag-chip border-mag-border bg-mag-surface/40 text-mag-text-muted"
                 >
                   {zone.auto_action === 'capture' ? (
-                    <Camera size={8} className="text-mag-text-muted" />
+                    <Camera size={12} className="text-mag-text-muted" />
                   ) : zone.auto_action === 'siren' ? (
-                    <Volume2 size={8} className="text-mag-text-muted" />
+                    <Volume2 size={12} className="text-mag-text-muted" />
                   ) : (
-                    <ShieldAlert size={8} className="text-mag-text-muted" />
+                    <ShieldAlert size={12} className="text-mag-text-muted" />
                   )}
                   {policyLabel(zone.auto_action)}
                 </span>
@@ -255,11 +255,11 @@ export function GeofencePanel() {
                     )}
                   >
                     {deletingId === zone.id ? (
-                      <Loader size={10} className="animate-spin" />
+                      <Loader size={12} className="animate-spin" />
                     ) : confirmDeleteId === zone.id ? (
                       'Confirm?'
                     ) : (
-                      <Trash2 size={10} />
+                      <Trash2 size={12} />
                     )}
                   </button>
                 )}

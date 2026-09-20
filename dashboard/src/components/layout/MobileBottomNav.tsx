@@ -78,7 +78,7 @@ export function MobileBottomNav() {
                         : 'bg-mag-surface hover:bg-mag-surface-raised text-mag-text-muted hover:text-mag-text-dim'
                     )}
                   >
-                    <Icon size={15} />
+                    <Icon size={16} />
                     <span className="text-[11px] font-semibold">{item.label}</span>
                   </button>
                 );

@@ -134,7 +134,7 @@ export function FloatingActions() {
             {isActive ? (
               <div className="w-5 h-5 rounded-full border-2 border-current border-t-transparent animate-spin" />
             ) : (
-              <Icon size={18} strokeWidth={2.2} />
+              <Icon size={18} />
             )}
           </button>
         );

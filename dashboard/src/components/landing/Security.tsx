@@ -46,7 +46,7 @@ export function Security() {
         {/* Copy */}
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
-            <Lock size={10} className="text-emerald-400" />
+            <Lock size={12} className="text-emerald-400" />
             <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">SECURITY</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">

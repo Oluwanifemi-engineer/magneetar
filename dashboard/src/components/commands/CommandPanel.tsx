@@ -168,7 +168,7 @@ export function CommandPanel() {
           history — so blanking the whole column would hide it. */}
       {!selectedDevice && (
         <div className="flex items-start gap-2.5 px-3 py-3 rounded-xl bg-mag-surface/40 border border-mag-border/50">
-          <Radio size={13} className="text-mag-text-muted mt-0.5 shrink-0" />
+          <Radio size={14} className="text-mag-text-muted mt-0.5 shrink-0" />
           <div>
             <div className="text-[11px] font-bold text-mag-text-dim">No device selected</div>
             <div className="text-[11px] font-mono text-mag-text-muted leading-relaxed">
@@ -294,7 +294,7 @@ export function CommandPanel() {
         {confirmWipe && (
           <div className="mt-3 rounded-xl border border-red-500/15 bg-red-500/[0.04] p-4 space-y-3 animate-fade-in">
             <div className="flex items-start gap-2">
-              <AlertTriangle size={15} className="text-red-400 shrink-0 mt-0.5" />
+              <AlertTriangle size={16} className="text-red-400 shrink-0 mt-0.5" />
               <div>
                 <div className="text-[11px] font-mono text-red-400 font-bold uppercase tracking-wider">
                   Permanent Wipe
@@ -360,7 +360,7 @@ export function CommandPanel() {
               className="flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-wider text-mag-text-muted hover:text-red-400 transition-colors"
               title="Remove ALL finished commands"
             >
-              <Trash2 size={10} />
+              <Trash2 size={12} />
               Clear all
             </button>
           )}
@@ -396,7 +396,7 @@ export function CommandPanel() {
                 disabled={deleting}
                 className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-[11px] font-bold transition-all shadow-lg shadow-red-600/20"
               >
-                <Trash2 size={11} />
+                <Trash2 size={12} />
                 {deleting ? 'Deleting...' : 'Delete'}
               </button>
               <MagButton
@@ -405,7 +405,7 @@ export function CommandPanel() {
                 onClick={() => { setDeleteTarget(null); setDeletePassword(''); setDeleteError(''); }}
                 disabled={deleting}
               >
-                <X size={11} />
+                <X size={12} />
                 Cancel
               </MagButton>
             </div>
@@ -489,7 +489,7 @@ export function CommandPanel() {
                       className="w-6 text-right opacity-0 group-hover:opacity-100 transition-opacity"
                       title="Delete"
                     >
-                      <Trash2 size={10} className="text-mag-text-muted hover:text-red-400 transition-colors" />
+                      <Trash2 size={12} className="text-mag-text-muted hover:text-red-400 transition-colors" />
                     </button>
                   )}
                 </div>

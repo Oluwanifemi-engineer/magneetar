@@ -345,7 +345,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono text-gray-700 font-bold">Current plan</span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[11px] font-mono font-bold text-gray-900 uppercase tracking-wider">
-                  <Crown size={10} />
+                  <Crown size={12} />
                   {PLAN_LABELS[profile.tier] || profile.tier.toUpperCase()}
                 </span>
               </div>
@@ -383,7 +383,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                 className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-gray-900 hover:text-gray-700 transition-colors"
               >
                 See plans &amp; pricing
-                <ArrowUpRight size={11} />
+                <ArrowUpRight size={12} />
               </a>
             </div>
           ) : authMode === 'user' && profileUnavailable ? (
@@ -394,7 +394,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono text-gray-700 font-bold">Access</span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[11px] font-mono font-bold text-gray-900 uppercase tracking-wider">
-                <Crown size={10} />
+                <Crown size={12} />
                 ADMIN · UNLIMITED
               </span>
             </div>
@@ -437,7 +437,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                     disabled={securityBusy}
                     className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all disabled:opacity-50"
                   >
-                    <RefreshCw size={9} />
+                    <RefreshCw size={12} />
                     {securityBusy ? 'SENDING...' : 'RESEND EMAIL'}
                   </button>
                 )}
@@ -467,7 +467,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                     disabled={securityBusy}
                     className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all disabled:opacity-50"
                   >
-                    <ShieldCheck size={9} />
+                    <ShieldCheck size={12} />
                     {securityBusy ? 'STARTING...' : 'ENABLE'}
                   </button>
                 )}
@@ -576,7 +576,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                 }}
                 className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all"
               >
-                <Plus size={9} />
+                <Plus size={12} />
                 {apiKeys.length ? 'MANAGE' : 'CREATE KEY'}
               </button>
             </div>
@@ -611,7 +611,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                         onClick={copyFullKey}
                         className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-300 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 transition-all"
                       >
-                        {copiedKey ? <Check size={9} /> : <Copy size={9} />}
+                        {copiedKey ? <Check size={12} /> : <Copy size={12} />}
                         {copiedKey ? 'COPIED' : 'COPY'}
                       </button>
                     </div>
@@ -743,7 +743,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                         disabled={keyBusy}
                         className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-700 hover:text-gray-900 hover:border-gray-300 transition-all disabled:opacity-50"
                       >
-                        <RotateCcw size={9} />
+                        <RotateCcw size={12} />
                         Rotate
                       </button>
                       <button
@@ -751,7 +751,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                         disabled={keyBusy}
                         className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-red-200 text-[11px] font-mono font-bold text-red-600 hover:bg-red-50 transition-all disabled:opacity-50"
                       >
-                        <Ban size={9} />
+                        <Ban size={12} />
                         Revoke
                       </button>
                     </div>
@@ -778,7 +778,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
               onClick={() => { setConfirmDelete(true); setError(''); }}
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-red-300 text-red-600 hover:bg-red-100 hover:border-red-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-all"
             >
-              <Trash2 size={13} />
+              <Trash2 size={14} />
               Delete Account Permanently
             </button>
           ) : (

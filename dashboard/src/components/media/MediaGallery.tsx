@@ -108,7 +108,7 @@ export function MediaGallery() {
             </span>
             {canManage && (
               <MagButton variant="danger" size="sm" onClick={() => { setDeletePassword(''); setDeleteError(''); setDeleteOpen(true); }}>
-                <Trash2 size={11} />
+                <Trash2 size={12} />
                 DELETE
               </MagButton>
             )}
@@ -134,7 +134,7 @@ export function MediaGallery() {
                 )}
                 <a href={`data:audio/mp4;base64,${itemData.data_b64}`} download={`evidence_${selectedItem.id}.m4a`}
                   className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-mag-text-muted hover:text-mag-text transition-colors">
-                  <ChevronLeft size={11} className="rotate-90" />
+                  <ChevronLeft size={12} className="rotate-90" />
                   DOWNLOAD FILE
                 </a>
               </div>
@@ -162,12 +162,12 @@ export function MediaGallery() {
             <span className="mag-panel-label">Captured Media</span>
             {manageMode && (
               <span className="ml-auto flex items-center gap-1 text-mag-text-muted">
-                <Lock size={9} />
+                <Lock size={12} />
                 delete requires password
               </span>
             )}
             {canManage && !manageMode && (
-              <MagButton variant="ghost" size="sm" onClick={toggleManage} icon={<Trash2 size={9} />}>
+              <MagButton variant="ghost" size="sm" onClick={toggleManage} icon={<Trash2 size={12} />}>
                 MANAGE
               </MagButton>
             )}
@@ -175,7 +175,7 @@ export function MediaGallery() {
 
           {deleted && (
             <div className="mb-2.5 flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/15 text-emerald-400 text-[11px] font-mono font-bold animate-fade-in">
-              <ShieldCheck size={11} />
+              <ShieldCheck size={12} />
               {deleted}
             </div>
           )}
@@ -183,7 +183,7 @@ export function MediaGallery() {
           {media.length === 0 ? (
             <div className="mag-empty">
               <div className="mag-empty-icon">
-                <ImageOff size={22} className="text-mag-text-muted" />
+                <ImageOff size={24} className="text-mag-text-muted" />
               </div>
               <div className="mag-empty-head">No media captured</div>
               <div className="mag-empty-sub">
@@ -241,10 +241,10 @@ export function MediaGallery() {
                     disabled={selectedIds.size === 0}
                     onClick={() => { setDeletePassword(''); setDeleteError(''); setDeleteOpen(true); }}
                   >
-                    <Trash2 size={11} />
+                    <Trash2 size={12} />
                     Delete ({selectedIds.size})
                   </MagButton>
-                  <MagButton variant="ghost" size="sm" onClick={toggleManage} icon={<X size={11} />}>
+                  <MagButton variant="ghost" size="sm" onClick={toggleManage} icon={<X size={12} />}>
                     Exit
                   </MagButton>
                 </div>
@@ -269,7 +269,7 @@ export function MediaGallery() {
                 </div>
               </div>
               <button onClick={() => !deleting && setDeleteOpen(false)} className="ml-auto w-7 h-7 rounded-lg flex items-center justify-center hover:bg-mag-surface-raised transition-all">
-                <X size={13} className="text-mag-text-muted hover:text-mag-text" />
+                <X size={14} className="text-mag-text-muted hover:text-mag-text" />
               </button>
             </div>
 
@@ -299,7 +299,7 @@ export function MediaGallery() {
                 fullWidth
                 loading={deleting}
                 disabled={!deletePassword}
-                icon={<Trash2 size={11} />}
+                icon={<Trash2 size={12} />}
                 onClick={handleDelete}
               >
                 {deleting ? 'Deleting...' : 'Confirm delete'}

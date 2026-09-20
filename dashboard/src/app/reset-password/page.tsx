@@ -93,14 +93,9 @@ function ResetPasswordForm() {
       <div className="relative min-h-screen flex items-center justify-center px-5 sm:px-8 py-14">
         <div className="w-full max-w-md">
           <Link href="/" className="inline-flex items-center gap-2.5 mb-8">
-            <div className="w-9 h-9 rounded-lg border border-mag-border bg-mag-surface flex items-center justify-center overflow-hidden">
-              <svg viewBox="0 0 120 120" className="w-5 h-5" fill="none" aria-label="Magneetar logo">
-                <path
-                  d="M 29,90 V 43 C 29,25 68,25 68,43 V 90 L 91,29 V 90"
-                  fill="white"
-                />
-              </svg>
-            </div>
+            {/* The shared asset, not a hand-inlined copy of the mark — the other
+                auth pages draw the logo from /magneetar-mhalf.svg. */}
+            <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
             <div className="leading-none">
               <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
               <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
@@ -112,7 +107,7 @@ function ResetPasswordForm() {
               <div className="animate-fade-in">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center">
-                    <KeyRound size={17} className="text-red-400" />
+                    <KeyRound size={18} className="text-red-400" />
                   </div>
                   <h2 className="text-lg font-display font-extrabold tracking-tight text-mag-text">Broken reset link</h2>
                 </div>
@@ -125,7 +120,7 @@ function ResetPasswordForm() {
                   className="inline-flex items-center gap-2 py-2 text-[11px] font-mono font-bold uppercase tracking-wider text-mag-primary-bright hover:text-mag-primary-bright transition-colors"
                 >
                   Request a new link
-                  <KeyRound size={13} />
+                  <KeyRound size={14} />
                 </Link>
               </div>
             ) : done ? (
@@ -150,7 +145,7 @@ function ResetPasswordForm() {
               <>
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 rounded-xl bg-mag-primary/10 border border-mag-primary/25 flex items-center justify-center">
-                    <Lock size={17} className="text-mag-primary-bright" />
+                    <Lock size={18} className="text-mag-primary-bright" />
                   </div>
                   <div>
                     <h2 className="text-lg font-display font-extrabold tracking-tight text-mag-text">Choose a new password</h2>
@@ -168,7 +163,7 @@ function ResetPasswordForm() {
                       New password
                     </label>
                     <div className="relative">
-                      <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                      <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                       <input
                         id="rp-password"
                         name="new_password"
@@ -196,7 +191,7 @@ function ResetPasswordForm() {
                       Confirm password
                     </label>
                     <div className="relative">
-                      <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                      <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                       <input
                         id="rp-confirm"
                         name="confirm"
@@ -233,7 +228,7 @@ function ResetPasswordForm() {
                   href="/login"
                   className="inline-flex items-center gap-2 mt-5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-mag-text-muted hover:text-mag-text-dim transition-colors"
                 >
-                  <ArrowLeft size={13} />
+                  <ArrowLeft size={14} />
                   Back to sign in
                 </Link>
               </>

@@ -209,7 +209,7 @@ export default function DashboardPage() {
           className="fixed top-3 left-3 z-[1500] w-10 h-10 rounded-xl mag-map-glass flex items-center justify-center shadow-lg active:scale-95 transition-all"
           aria-label="Open device list"
         >
-          <Menu size={15} className="text-mag-text-dim" />
+          <Menu size={16} className="text-mag-text-dim" />
         </button>
 
         {/* Main menu — top-right, opens feature grid */}
@@ -219,7 +219,7 @@ export default function DashboardPage() {
           aria-label="Open menu"
         >
           {mobileMenuOpen ? (
-            <X size={15} className="text-mag-text-dim" />
+            <X size={16} className="text-mag-text-dim" />
           ) : (
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
@@ -365,7 +365,7 @@ export default function DashboardPage() {
                 onClick={() => setRightPanelOpen(false)}                 className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-surface-hover transition-colors"
                 aria-label="Close panel"
               >
-                <X size={13} className="text-mag-text-muted" />
+                <X size={14} className="text-mag-text-muted" />
               </button>
             </div>
 

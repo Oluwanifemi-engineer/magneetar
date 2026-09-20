@@ -59,7 +59,7 @@ export function SocialProof() {
         {/* Section header */}
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
-            <ShieldCheck size={10} className="text-emerald-400" />
+            <ShieldCheck size={12} className="text-emerald-400" />
             <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">WHY MAGNEETAR</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">

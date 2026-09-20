@@ -183,12 +183,12 @@ export function ErrorPanel() {
                 </div>
                 <div className="flex items-center gap-3 mt-1">
                   <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted">
-                    <Clock size={9} className="text-mag-text-muted" />
+                    <Clock size={12} className="text-mag-text-muted" />
                     {formatTimestamp(error.timestamp)}
                   </span>
                   {error.request_ip && (
                     <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted">
-                      <Wifi size={9} className="text-mag-text-muted" />
+                      <Wifi size={12} className="text-mag-text-muted" />
                       {error.request_ip}
                     </span>
                   )}
@@ -233,7 +233,7 @@ export function ErrorPanel() {
                 )}
                 {error.resolved && (
                   <div className="flex items-center gap-2 pt-1">
-                    <CheckCircle size={10} className="text-mag-text" />
+                    <CheckCircle size={12} className="text-mag-text" />
                     <span className="text-[11px] font-mono text-mag-text">
                       Resolved by {error.resolved_by || 'unknown'} {error.resolved_at ? formatTimestamp(error.resolved_at) : ''}
                     </span>

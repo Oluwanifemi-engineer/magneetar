@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'fs';
 import { join, extname, resolve } from 'path';
+import { ICON_SIZES } from '@/lib/tokens';
 
 /**
  * Legibility guard.
@@ -104,6 +105,78 @@ describe('Legibility floor', () => {
         'token (text-mag-text / -dim / -muted, text-emerald-400, text-red-400, ...) and ' +
         'put the subtlety on the container background/border instead. See the text scale ' +
         'in tailwind.config.ts for verified ratios.',
+      );
+    }
+  });
+
+  it('draws every icon on the size scale', () => {
+    const scale = ICON_SIZES as readonly number[];
+    const offenders: string[] = [];
+
+    for (const { rel, text } of FILES) {
+      const lines = text.split('\n');
+      lines.forEach((line, i) => {
+        for (const match of line.matchAll(/\bsize=\{(\d+)\}/g)) {
+          const px = parseInt(match[1], 10);
+          if (!scale.includes(px)) {
+            offenders.push(`${rel}:${i + 1} size={${px}} — \"${line.trim().slice(0, 80)}\"`);
+          }
+        }
+      });
+    }
+
+    if (offenders.length) {
+      throw new Error(
+        `Icon size off the scale (${scale.join(', ')}):\n${offenders.join('\n')}\n\n` +
+        'Use a step from RHYTHM/ICON_SIZES in src/lib/tokens.ts. Ad-hoc sizes are ' +
+        'what made two same-kind icons look different on the same screen.',
+      );
+    }
+  });
+
+  it('does not override the lucide stroke weight, and uses one icon library', () => {
+    const offenders: string[] = [];
+    const SECOND_ICON_LIBRARIES = ['@heroicons', 'react-icons', '@radix-ui/react-icons', 'phosphor-react'];
+
+    for (const { rel, text } of FILES) {
+      const lines = text.split('\n');
+      lines.forEach((line, i) => {
+        // A stroke override means this icon renders at a different weight than
+        // every other icon on the page.
+        if (/strokeWidth=\{/.test(line)) offenders.push(`${rel}:${i + 1} strokeWidth override — "${line.trim().slice(0, 80)}"`);
+        for (const lib of SECOND_ICON_LIBRARIES) {
+          if (line.includes(`from '${lib}`)) offenders.push(`${rel}:${i + 1} second icon library: ${lib}`);
+        }
+      });
+    }
+
+    if (offenders.length) {
+      throw new Error(
+        `Icon rendering drift:\n${offenders.join('\n')}\n\n` +
+        'lucide-react at its default stroke (2) is the single icon source; ' +
+        'bespoke illustrations may set strokeWidth as an SVG attribute on their own paths.',
+      );
+    }
+  });
+
+  it('does not use a status colour as a focus indicator', () => {
+    // Focus states belong to the brand accent, like every other interactive state.
+    const offenders: string[] = [];
+
+    for (const { rel, text } of FILES) {
+      const lines = text.split('\n');
+      lines.forEach((line, i) => {
+        for (const match of line.matchAll(/focus:(?:border|ring)-(emerald|amber)-[0-9]+(?:\/\d+)?/g)) {
+          offenders.push(`${rel}:${i + 1} ${match[0]}`);
+        }
+      });
+    }
+
+    if (offenders.length) {
+      throw new Error(
+        `Status colour used as a focus indicator:\n${offenders.join('\n')}\n\n` +
+        'Use focus:border-mag-primary-bright / focus:ring-mag-primary-bright — the ' +
+        'brand accent owns focus, and at full opacity it clears 3:1 against every surface.',
       );
     }
   });

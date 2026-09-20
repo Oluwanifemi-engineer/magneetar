@@ -287,7 +287,7 @@ export default function DownloadPage() {
 
       <main className="relative max-w-5xl mx-auto px-6 sm:px-8 pt-20 pb-32">
         <Link href="/" className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-mag-text-muted hover:text-mag-text-dim transition-all duration-300">
-          <ArrowLeft size={13} />
+          <ArrowLeft size={14} />
           BACK TO HOME
         </Link>
 
@@ -353,7 +353,7 @@ export default function DownloadPage() {
 
           <div className="relative">              <div className="flex items-center gap-4 mb-6">
               <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                <ShieldCheck size={28} className="text-emerald-400" />
+                <ShieldCheck size={32} className="text-emerald-400" />
               </div>
               <div>
                 <h2 className="text-xl sm:text-2xl font-display font-extrabold tracking-tight text-mag-text">
@@ -565,7 +565,7 @@ export default function DownloadPage() {
             ].map((card) => (
               <div key={card.title} className="rounded-2xl border-mag-border bg-mag-surface mb-4 group cursor-default">
                 <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4 group-hover:border-emerald-500/30 transition-all duration-300">
-                  <card.icon size={22} className="text-emerald-400" />
+                  <card.icon size={24} className="text-emerald-400" />
                 </div>
                 <div className="text-mag-text font-bold text-[15px] mb-2">{card.title}</div>
                 <div className="text-[13px] leading-relaxed text-mag-text-muted">{card.body}</div>

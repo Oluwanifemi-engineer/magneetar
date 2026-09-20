@@ -829,7 +829,7 @@ export function MapView() {
             }`}
             title="Pin your position"
           >
-            <MapPin size={10} />
+            <MapPin size={12} />
             {pinning ? 'Tap...' : 'Pin'}
           </button>
 

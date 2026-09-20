@@ -84,7 +84,7 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
 
         {successId ? (
           <div className="px-5 py-8 flex flex-col items-center gap-3 text-center">
-            <CheckCircle2 size={28} className="text-mag-primary" />
+            <CheckCircle2 size={32} className="text-mag-primary" />
             <div className="text-sm font-bold text-mag-text">Device linked</div>
             <div className="text-[11px] font-mono text-mag-text-dim break-all">{successId}</div>
           </div>
@@ -92,7 +92,7 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
           <form onSubmit={submit} className="p-5 space-y-4">
             {/* How-to hint */}
             <div className="flex items-start gap-2.5 rounded-xl border border-mag-border/30 bg-mag-bg/40 p-3">
-              <Smartphone size={13} className="text-mag-primary-bright shrink-0 mt-0.5" />
+              <Smartphone size={14} className="text-mag-primary-bright shrink-0 mt-0.5" />
               <p className="text-[11px] font-mono text-mag-text-dim leading-relaxed">
                 On the phone, open the Magneetar app → Home screen shows the
                 <span className="text-mag-primary"> Device ID</span> and
@@ -143,7 +143,7 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
               disabled={claiming}
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-gray-900 hover:bg-gray-900 disabled:opacity-50 text-white text-xs font-bold transition-all"
             >
-              {claiming ? <Loader2 size={13} className="animate-spin" /> : <Link2 size={13} />}
+              {claiming ? <Loader2 size={14} className="animate-spin" /> : <Link2 size={14} />}
               {claiming ? 'Linking…' : 'Link Device'}
             </button>
             <p className="text-[11px] font-mono text-mag-text-dim text-center">

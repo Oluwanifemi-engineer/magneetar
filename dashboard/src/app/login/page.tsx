@@ -16,6 +16,8 @@ import {
   Eye,
   EyeOff,
   Check,
+  AlertCircle,
+  Loader2,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -192,7 +194,7 @@ export default function LoginPage() {
                   MAGNEETAR — COMMAND CENTER
                 </span>
                 <span className="ml-auto flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-mag-surface border-mag-border">
-                  <Radar size={9} className="text-amber-400" />
+                  <Radar size={12} className="text-amber-400" />
                   <span className="text-[11px] font-mono font-bold tracking-wider text-amber-400">DEMO</span>
                 </span>
               </div>
@@ -221,7 +223,7 @@ export default function LoginPage() {
                   <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-dim">6.5244° N, 3.3792° E</span>
                 </div>
                 <div className="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-lg bg-mag-bg/80 border-mag-border/50 backdrop-blur-md flex items-center gap-1.5">
-                  <MapPin size={10} className="text-mag-text-muted" />
+                  <MapPin size={12} className="text-mag-text-muted" />
                   <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-dim">12 m · 38 km/h</span>
                 </div>
               </div>
@@ -280,7 +282,7 @@ export default function LoginPage() {
             </div>
             <div className="absolute -bottom-4 -left-3 sm:-left-6 px-3.5 py-2 rounded-xl border-mag-border/50 bg-mag-surface shadow-xl shadow-black/50 animate-float-slow flex items-center gap-2" style={{ animationDelay: '-2.5s' }}>
               <span className="w-4 h-4 rounded-full bg-emerald-500/[0.1] border border-emerald-500/20 flex items-center justify-center">
-                <Check size={9} className="text-emerald-400" />
+                <Check size={12} className="text-emerald-400" />
               </span>
               <span className="text-[11px] font-mono font-bold text-mag-text-dim">Recovery enabled</span>
             </div>
@@ -325,7 +327,7 @@ export default function LoginPage() {
                   <div className="animate-fade-in">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-10 h-10 rounded-xl bg-mag-surface border-mag-border flex items-center justify-center">
-                        <ShieldCheck size={17} className="text-emerald-400" />
+                        <ShieldCheck size={18} className="text-emerald-400" />
                       </div>
                       <div>
                         <h3 className="text-[15px] font-display font-extrabold tracking-tight text-mag-text">Two-factor authentication</h3>
@@ -358,9 +360,7 @@ export default function LoginPage() {
 
                         {error && (
                           <div key={error} className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake" role="alert">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="shrink-0" aria-hidden="true">
-                              <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
-                            </svg>
+                            <AlertCircle size={14} className="shrink-0" aria-hidden="true" />
                             <span>{error}</span>
                           </div>
                         )}
@@ -369,7 +369,7 @@ export default function LoginPage() {
                           className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-mag-primary text-white shadow-glow-md hover:bg-mag-primary-dim hover:shadow-glow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden">
                           {loading ? (
                             <span className="flex items-center justify-center gap-2.5">
-                              <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+                              <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                               Verifying...
                             </span>
                           ) : (
@@ -415,7 +415,7 @@ export default function LoginPage() {
                             <div className="space-y-1.5">
                               <label htmlFor="login-email" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">Email</label>
                               <div className="relative">
-                                <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                                <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                                 <input id="login-email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                                   placeholder="you@example.com" autoComplete="email" className={inputClass} />
                               </div>
@@ -427,7 +427,7 @@ export default function LoginPage() {
                                 <Link href="/forgot-password" className="text-[11px] font-mono text-mag-text-muted hover:text-mag-text font-bold transition-colors">Forgot password?</Link>
                               </div>
                               <div className="relative">
-                                <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                                <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                                 <input id="login-password" name="password" type={showPassword ? 'text' : 'password'} value={password}
                                   onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password"
                                   className={cn(inputClass, 'pr-11')} />                                  <button type="button" onClick={() => setShowPassword((v) => !v)}
@@ -442,7 +442,7 @@ export default function LoginPage() {
                           <div className="space-y-1.5">
                             <label htmlFor="api-key-input" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">API Key</label>
                             <div className="relative">
-                              <KeyRound size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                              <KeyRound size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                               <input id="api-key-input" name="apiKey" type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)}
                                 placeholder="Enter your master API key" autoComplete="off" className={inputClass} />
                             </div>
@@ -451,9 +451,7 @@ export default function LoginPage() {
 
                         {error && (
                           <div key={error} className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake" role="alert">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="shrink-0" aria-hidden="true">
-                              <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
-                            </svg>
+                            <AlertCircle size={14} className="shrink-0" aria-hidden="true" />
                             <span>{error}</span>
                           </div>
                         )}
@@ -464,7 +462,7 @@ export default function LoginPage() {
                           <span className="relative flex items-center justify-center gap-2.5">
                             {loading ? (
                               <>
-                                <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+                                <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                                 <span>Authenticating...</span>
                               </>
                             ) : (
@@ -498,7 +496,7 @@ export default function LoginPage() {
                 { icon: ShieldCheck, label: 'RATE-LIMITED' },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted">
-                  <item.icon size={10} />
+                  <item.icon size={12} />
                   <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted">{item.label}</span>
                 </div>
               ))}

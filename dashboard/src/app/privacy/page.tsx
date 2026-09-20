@@ -115,7 +115,7 @@ export default function PrivacyPage() {
           href="/"
           className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-mag-text-muted hover:text-mag-text transition-colors"
         >
-          <ArrowLeft size={13} />
+          <ArrowLeft size={14} />
           BACK TO HOME
         </Link>
 
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
               VERSION 1.1
             </span>
             <span className="px-3 py-1.5 rounded-lg border border-emerald-500/20 bg-emerald-500/[0.05] text-[11px] font-mono font-bold text-emerald-300 flex items-center gap-1.5">
-              <CheckCircle2 size={11} />
+              <CheckCircle2 size={12} />
               GDPR-ALIGNED CONTROLS
             </span>
           </div>
@@ -160,7 +160,7 @@ export default function PrivacyPage() {
             >
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 shrink-0 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-center">
-                  <section.icon size={17} className="text-gray-900" />
+                  <section.icon size={18} className="text-gray-900" />
                 </div>
                 <div className="flex-1">
                   <h2 className="text-lg font-display font-bold tracking-tight text-gray-900">{section.title}</h2>

@@ -252,7 +252,7 @@ export function DevicePanel() {
                 disabled={nameSaving}
                 type="submit"
               >
-                <Check size={13} />
+                <Check size={14} />
               </MagButton>
               <MagButton
                 variant="ghost"
@@ -260,7 +260,7 @@ export function DevicePanel() {
                 type="button"
                 onClick={() => setEditingName(false)}
               >
-                <X size={13} />
+                <X size={14} />
               </MagButton>
             </form>
           ) : (
@@ -415,14 +415,14 @@ export function DevicePanel() {
                     variant="primary"
                     type="submit"
                     disabled={shareSaving}
-                    startIcon={<UserPlus size={13} />}
+                    startIcon={<UserPlus size={14} />}
                   >
                     {shareSaving ? 'Sharing...' : 'Share device'}
                   </MagButton>
                   {shareError && <div className="text-[11px] font-mono text-red-400">{shareError}</div>}
                   {shareMsg && (
                     <div className="flex items-start gap-1.5 text-[11px] font-mono text-emerald-400 leading-relaxed">
-                      <ShieldCheck size={11} className="shrink-0 mt-0.5" />
+                      <ShieldCheck size={12} className="shrink-0 mt-0.5" />
                       {shareMsg}
                     </div>
                   )}
@@ -567,7 +567,7 @@ export function DevicePanel() {
                   variant="primary"
                   onClick={saveAlertSettings}
                   disabled={saving}
-                  startIcon={<Save size={11} />}
+                  startIcon={<Save size={12} />}
                 >
                   {saving ? 'SAVING...' : saved ? 'SAVED ✓' : 'Save Alert Settings'}
                 </MagButton>
@@ -620,7 +620,7 @@ export function DevicePanel() {
                 variant="primary"
                 onClick={saveSmsSettings}
                 disabled={smsSaving}
-                startIcon={<Save size={11} />}
+                startIcon={<Save size={12} />}
               >
                 {smsSaving ? 'SAVING...' : smsSaved ? 'SAVED ✓' : 'Save SMS Settings'}
               </MagButton>

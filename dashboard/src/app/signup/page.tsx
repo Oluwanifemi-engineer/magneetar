@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent, type FormEvent } from 're
 import Link from 'next/link';
 import { useStore } from '@/store/useStore';
 import { extractErrorMessage } from '@/lib/api';
-import { Mail, Lock, User, ArrowRight, Check, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, Check, Eye, EyeOff, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const PERKS = [
@@ -92,7 +92,7 @@ export default function SignupPage() {
   const inputClass =
     'w-full pl-10 pr-4 py-3 bg-mag-surface border-mag-border rounded-xl text-mag-text text-sm ' +
     'placeholder:text-mag-text-muted focus:outline-none focus:border-mag-primary-bright focus:bg-mag-surface-raised ' +
-    'focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200';
+    'focus:ring-1 focus:ring-mag-primary-bright transition-all duration-200';
 
   return (
     <div className="min-h-screen bg-mag-bg text-mag-text relative overflow-hidden">
@@ -205,7 +205,7 @@ export default function SignupPage() {
                         Display Name <span className="text-mag-text-muted normal-case">(optional)</span>
                       </label>
                       <div className="relative">
-                        <User size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                        <User size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                         <input
                           id="signup-name"
                           name="displayName"
@@ -225,7 +225,7 @@ export default function SignupPage() {
                         Email
                       </label>
                       <div className="relative">
-                        <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />                          <input
+                        <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />                          <input
                           id="signup-email"
                           name="email"
                           type="email"
@@ -244,7 +244,7 @@ export default function SignupPage() {
                         Password
                       </label>
                       <div className="relative">
-                        <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                        <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                         <input
                           id="signup-password"
                           name="password"
@@ -271,7 +271,7 @@ export default function SignupPage() {
                         Confirm Password
                       </label>
                       <div className="relative">
-                        <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                        <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                         <input
                           id="signup-confirm"
                           name="confirm"
@@ -292,9 +292,7 @@ export default function SignupPage() {
                         className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake"
                         role="alert"
                       >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="shrink-0" aria-hidden="true">
-                          <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
-                        </svg>
+                        <AlertCircle size={14} className="shrink-0" aria-hidden="true" />
                         <span>{error}</span>
                       </div>
                     )}
@@ -309,7 +307,7 @@ export default function SignupPage() {
                       <span className="relative flex items-center justify-center gap-2.5">
                         {loading ? (
                           <>
-                            <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+                            <Loader2 size={14} className="animate-spin" aria-hidden="true" />
                             <span>Creating account...</span>
                           </>
                         ) : (
@@ -341,7 +339,7 @@ export default function SignupPage() {
                 { icon: Mail, label: 'AUDITED' },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted">
-                  <item.icon size={10} />
+                  <item.icon size={12} />
                   <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted">{item.label}</span>
                 </div>
               ))}

@@ -58,6 +58,23 @@ export const RHYTHM = {
   spaceUnit: 4,
 } as const;
 
+/**
+ * Icon size scale — the only values an icon may be rendered at.
+ *
+ * Icons previously shipped at seventeen distinct sizes, including the
+ * near-duplicates 13/14, 15/16, 17/18 and 8/9/10/11/12. With no scale, two icons
+ * of the same kind rendered at different weights on the same screen, which is
+ * what made the iconography read as unfinished. Guarded by legibility.test.ts.
+ *
+ *  12 → inline glyph beside 11px text    |  20 → prominent control
+ *  14 → compact control                   |  24 → feature / modal mark
+ *  16 → default (buttons, list rows)      |  32, 40 → hero and empty states
+ */
+export const ICON_SIZES = [12, 14, 16, 18, 20, 24, 32, 40] as const;
+
+/** Lucide's own default. Any override is a drift signal — do not add one. */
+export const ICON_STROKE_WIDTH = 2;
+
 /** CSS custom properties mirroring this module (see globals.css :root). */
 export const ACCENT_CSS_VARS = {
   accent: 'var(--mag-accent)',

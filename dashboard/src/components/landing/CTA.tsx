@@ -32,19 +32,19 @@ export function CTA({ authed }: { authed: boolean }) {
             <MagneticButton as="a" href="/dashboard" className="btn-emerald !px-8 !py-4">
               <ShieldCheck size={16} />
               Open Command Center
-              <ArrowRight size={15} />
+              <ArrowRight size={16} />
             </MagneticButton>
           ) : (
             <MagneticButton as="a" href="/signup" className="btn-emerald !px-8 !py-4">
               Get Started Free
-              <ArrowRight size={15} />
+              <ArrowRight size={16} />
             </MagneticButton>
           )}
           <MagneticButton as="a" href="/login" className="btn-ghost !px-6 !py-4">
             I have an account
           </MagneticButton>
           <MagneticButton as="a" href="/download" className="btn-ghost !px-6 !py-4">
-            <Download size={15} />
+            <Download size={16} />
             Download APK
           </MagneticButton>
         </div>

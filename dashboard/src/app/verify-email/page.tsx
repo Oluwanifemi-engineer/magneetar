@@ -71,7 +71,7 @@ function VerifyEmailForm() {
           <Link href="/" className="inline-flex items-center gap-2.5 mb-8">
             <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
             <div className="leading-none">
-              <div className="text-white text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
+              <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
               <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
             </div>
           </Link>
@@ -81,7 +81,7 @@ function VerifyEmailForm() {
               <div className="animate-fade-in">
                 {header(
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center">
-                    <Loader2 size={17} className="text-emerald-400 animate-spin" />
+                    <Loader2 size={18} className="text-emerald-400 animate-spin" />
                   </div>,
                   'Verifying your email',
                   'ACCOUNT SECURITY'
@@ -118,7 +118,7 @@ function VerifyEmailForm() {
               <div className="animate-fade-in">
                 {header(
                   <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center">
-                    <KeyRound size={17} className="text-red-400" />
+                    <KeyRound size={18} className="text-red-400" />
                   </div>,
                   'Broken verification link',
                   'INVALID LINK'
@@ -131,7 +131,7 @@ function VerifyEmailForm() {
                   href="/login"
                   className="inline-flex items-center gap-2 py-2 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors"
                 >
-                  <ArrowLeft size={13} />
+                  <ArrowLeft size={14} />
                   Back to sign in
                 </Link>
               </div>
@@ -141,7 +141,7 @@ function VerifyEmailForm() {
               <div className="animate-fade-in">
                 {header(
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center">
-                    <KeyRound size={17} className="text-amber-400" />
+                    <KeyRound size={18} className="text-amber-400" />
                   </div>,
                   'Link expired',
                   'REQUEST A NEW ONE'
@@ -154,7 +154,7 @@ function VerifyEmailForm() {
                   href="/login"
                   className="inline-flex items-center gap-2 py-2 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors"
                 >
-                  <ArrowLeft size={13} />
+                  <ArrowLeft size={14} />
                   Back to sign in
                 </Link>
               </div>
@@ -164,7 +164,7 @@ function VerifyEmailForm() {
               <div className="animate-fade-in">
                 {header(
                   <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center">
-                    <ShieldCheck size={17} className="text-red-400" />
+                    <ShieldCheck size={18} className="text-red-400" />
                   </div>,
                   'Could not verify',
                   'TRY AGAIN'
@@ -176,7 +176,7 @@ function VerifyEmailForm() {
                   href="/login"
                   className="inline-flex items-center gap-2 py-2 text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 transition-colors"
                 >
-                  <ArrowLeft size={13} />
+                  <ArrowLeft size={14} />
                   Back to sign in
                 </Link>
               </div>

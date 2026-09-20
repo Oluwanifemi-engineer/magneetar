@@ -165,7 +165,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                 <div className={`w-10 h-10 rounded-lg border flex items-center justify-center mb-5 ${
                   tier.bestValue ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-mag-border bg-mag-surface'
                 }`}>
-                  <tier.icon size={17} className={tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'} />
+                  <tier.icon size={18} className={tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'} />
                 </div>                 <div className={`font-bold text-sm tracking-wide ${tier.bestValue ? 'text-white' : 'text-mag-text-muted'}`}>
                   {tier.name}
                 </div>
@@ -190,7 +190,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                 <ul className="mt-5 space-y-2.5 flex-1">
                   {tier.features.map((f) => (
                     <li key={f} className={`flex gap-2.5 text-[12px] leading-relaxed ${tier.bestValue ? 'text-mag-text-dim' : 'text-mag-text-muted'}`}>
-                      <Check size={13} className={`${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'} mt-0.5 shrink-0`} />
+                      <Check size={14} className={`${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'} mt-0.5 shrink-0`} />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -203,7 +203,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                     className="group mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider border-mag-border/50 text-mag-text-muted hover:bg-mag-surface hover:border-mag-border hover:text-mag-text transition-all duration-300"
                   >
                     {tier.cta.label}
-                    <ExternalLink size={11} className="opacity-50" />
+                    <ExternalLink size={12} className="opacity-50" />
                   </a>
                 ) : isFree ? (
                   authed ? (
@@ -219,7 +219,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                       className="group mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-mag-primary text-white hover:bg-mag-primary-dim shadow-glow-md hover:shadow-glow-lg transition-all duration-300"
                     >
                       Get Started Free
-                      <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   )
                 ) : (
@@ -232,7 +232,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                     }`}
                   >
                     {authed ? 'Upgrade Now' : 'Get Started'}
-                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                   </button>
                 )}
               </div>

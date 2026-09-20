@@ -30,6 +30,25 @@ interface DashboardStats {
   alerts_today: number;
 }
 
+/** Concentric-circles mark for the Circles section. One definition, shared by the
+    section header and the collapsed rail, so the two cannot drift apart. */
+function CirclesMark({ size = 12, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="1" />
+    </svg>
+  );
+}
+
 function useIsMobile() {
   const [mobile, setMobile] = useState(false);
   useEffect(() => {
@@ -49,6 +68,23 @@ export function Sidebar() {
   } = useStore();
   const isMobile = useIsMobile();
   const sidebarVisible = sidebarOpen;
+
+  // The collapsed rail cannot scroll to a section that is not rendered yet, so
+  // expand first and scroll once it is on screen.
+  const revealSection = useCallback((id: string) => {
+    setSidebarOpen(true);
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  }, [setSidebarOpen]);
+
+  // What the collapsed rail offers. Order mirrors the expanded sidebar so the
+  // two views agree about where things are.
+  const railItems = [
+    { id: 'sidebar-overview', label: 'Overview', Icon: BarChart3 },
+    { id: 'sidebar-circles', label: 'Circles', Icon: null },
+    { id: 'sidebar-devices', label: 'Devices', Icon: Smartphone },
+  ] as const;
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [showClaimModal, setShowClaimModal] = useState(false);
   const [confirmPurge, setConfirmPurge] = useState(false);
@@ -196,6 +232,34 @@ export function Sidebar() {
         )}
       </button>
 
+      {/* Collapsed rail — this is the default state on desktop, and it used to be
+          a 48px strip containing nothing but the toggle above, so a new account's
+          dashboard had no navigation at all. Icon-only controls carry both a
+          title and an aria-label, since a glyph alone is not a label. */}
+      {!isMobile && !sidebarOpen && (
+        <nav aria-label="Sidebar navigation" className="flex flex-col items-center gap-1 py-2">
+          {railItems.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              onClick={() => revealSection(id)}
+              title={label}
+              aria-label={`Expand sidebar and show ${label}`}
+              className="w-8 h-8 flex items-center justify-center rounded-lg text-mag-text-muted hover:text-mag-text hover:bg-mag-surface-raised transition-colors"
+            >
+              {Icon ? <Icon size={16} aria-hidden="true" /> : <CirclesMark size={16} />}
+            </button>
+          ))}
+          <button
+            onClick={logout}
+            title="Disconnect"
+            aria-label="Disconnect"
+            className="w-8 h-8 flex items-center justify-center rounded-lg text-mag-text-muted hover:text-red-400 hover:bg-red-500/[0.06] transition-colors"
+          >
+            <LogOut size={16} aria-hidden="true" />
+          </button>
+        </nav>
+      )}
+
       {sidebarOpen && (
         <>
           {/* Brand Bar with LIVE status + E2E trust + Admin badge */}
@@ -232,7 +296,7 @@ export function Sidebar() {
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all hover:bg-mag-surface-raised text-mag-text-muted hover:text-mag-text-dim"
                 title="Command Center"
               >
-                <Smartphone size={9} />
+                <Smartphone size={12} />
                 <span>Dashboard</span>
               </Link>
               {isAdmin && (
@@ -241,7 +305,7 @@ export function Sidebar() {
                   className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all hover:bg-amber-500/10 text-amber-400 hover:text-amber-300 border border-amber-500/15 hover:border-amber-500/30"
                   title="Admin Panel"
                 >
-                  <Shield size={9} />
+                  <Shield size={12} />
                   <span>Admin</span>
                 </Link>
               )}
@@ -251,9 +315,9 @@ export function Sidebar() {
 
           {/* Hero KPI Card */}
           {stats && (
-            <div className="px-3 py-3 border-b border-mag-border shrink-0">
+            <div id="sidebar-overview" className="px-3 py-3 border-b border-mag-border shrink-0">
               <div className="flex items-center gap-1.5 mb-3">
-                <BarChart3 size={10} className="text-mag-text-muted" />
+                <BarChart3 size={12} className="text-mag-text-muted" />
                 <span className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.15em] font-bold">Overview</span>
               </div>
 
@@ -266,7 +330,7 @@ export function Sidebar() {
                   </div>
                   <div className="text-right">
                     <div className="flex items-center gap-1.5 justify-end">
-                      <Wifi size={10} className="text-emerald-400" />
+                      <Wifi size={12} className="text-emerald-400" />
                       <span className="font-mono text-sm font-bold text-emerald-400 tabular-nums">{stats.active_devices}</span>
                     </div>
                     <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider mt-0.5">Active</div>
@@ -297,11 +361,9 @@ export function Sidebar() {
           )}
 
           {/* Circles Section */}
-          <div className="px-3 py-2 border-b border-mag-border shrink-0">
+          <div id="sidebar-circles" className="px-3 py-2 border-b border-mag-border shrink-0">
             <div className="flex items-center gap-2 mb-2">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-mag-text-muted">
-                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>
-              </svg>
+              <CirclesMark className="text-mag-text-muted" />
               <span className="text-[11px] font-mono text-mag-text-2 uppercase tracking-[0.2em] font-bold">Circles</span>
               <span className="ml-auto text-[11px] font-mono text-mag-text-3 font-bold tabular-nums">{circles.length}</span>
             </div>
@@ -342,23 +404,26 @@ export function Sidebar() {
           </div>
 
           {/* Devices Section Header */}
-          <div className="px-4 py-2.5 border-b border-mag-border shrink-0">
+          <div id="sidebar-devices" className="px-4 py-2.5 border-b border-mag-border shrink-0">
             <div className="flex items-center gap-2">
-              <Smartphone size={11} className="text-mag-text-muted" />
+              <Smartphone size={12} className="text-mag-text-muted" />
               <span className="text-[11px] font-mono text-mag-text-2 uppercase tracking-[0.2em] font-bold">Devices</span>
-              <span className="ml-auto flex items-center gap-2 text-[11px] font-mono font-bold tabular-nums">
-                {archivedDevices.length > 0 && (
-                  <span className="text-amber-400">{archivedDevices.length} archived</span>
-                )}
-                <span className="text-mag-text-2">{activeDevices.length}</span>
-              </span>
+              {/* The plain device count used to appear here, in the Overview card
+                  (DEVICES LINKED / ACTIVE) and again in the footer (N online / N
+                  offline) — one fact stated three times. The Overview keeps it;
+                  only the archived figure is unique at this point in the list. */}
+              {archivedDevices.length > 0 && (
+                <span className="ml-auto text-[11px] font-mono font-bold tabular-nums text-amber-400">
+                  {archivedDevices.length} archived
+                </span>
+              )}
               <button
                 onClick={() => setShowClaimModal(true)}
                 title="Link a device"
                 aria-label="Link a device"
                 className="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 border border-emerald-500/15 hover:border-emerald-500/30 transition-all"
               >
-                <Link2 size={9} />
+                <Link2 size={12} />
                 Link
               </button>
             </div>
@@ -503,7 +568,7 @@ export function Sidebar() {
               className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-mono font-bold text-mag-text-muted hover:text-red-400 hover:bg-red-500/[0.06] transition-all active:scale-95 border border-transparent hover:border-red-500/15"
               title="Disconnect"
             >
-              <LogOut size={11} />
+              <LogOut size={12} />
               <span>EXIT</span>
             </button>
           </div>
@@ -530,7 +595,7 @@ export function Sidebar() {
                     onChange={e => setCircleName(e.target.value)}
                     placeholder="e.g. Family, Roommates"
                     autoFocus
-                    className="w-full bg-mag-surface border-mag-border rounded-xl px-3 py-2.5 text-xs font-mono text-mag-text placeholder:text-mag-text-muted focus:outline-none focus:border-emerald-500/50 transition-colors"
+                    className="w-full bg-mag-surface border-mag-border rounded-xl px-3 py-2.5 text-xs font-mono text-mag-text placeholder:text-mag-text-muted focus:outline-none focus:border-mag-primary-bright transition-colors"
                     onKeyDown={e => { if (e.key === 'Enter' && !circleLoading) handleCreateCircle(); }}
                   />
                 </div>

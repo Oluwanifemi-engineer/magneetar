@@ -50,7 +50,7 @@ export function Africa() {
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-500/20 bg-red-500/5 mb-5">
-            <TrendingDown size={10} className="text-red-400" />
+            <TrendingDown size={12} className="text-red-400" />
             <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-red-400">THE PROBLEM</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
@@ -101,7 +101,7 @@ export function Africa() {
         </div>
 
         <div className="mt-10 flex items-center justify-center gap-2 text-[11px] font-mono text-mag-text-muted">
-          <Smartphone size={11} />
+          <Smartphone size={12} />
           <span>Source: National Bureau of Statistics — Crime Experience &amp; Security Perception Survey, 2024</span>
         </div>
       </div>
