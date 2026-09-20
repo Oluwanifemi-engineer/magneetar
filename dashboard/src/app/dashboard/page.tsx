@@ -242,7 +242,8 @@ export default function DashboardPage() {
                       setActiveTab(tab.id);
                       setMobileMenuOpen(false);
                       setMobileSheetState('half');
-                    }}                     className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-surface-hover transition-colors text-left"
+                    }}
+                    className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-surface-hover transition-colors text-left"
                   >
                     <Icon size={12} className="text-mag-text-muted" />
                     <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">{tab.label}</span>
@@ -313,7 +314,8 @@ export default function DashboardPage() {
                     setActiveTab(tab.id);
                     setDesktopMenuOpen(false);
                     setRightPanelOpen(true);
-                  }}                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-surface-hover transition-colors text-left"
+                  }}
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-surface-hover transition-colors text-left"
                 >
                   <Icon size={14} className="text-mag-text-muted" />
                   <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">{tab.label}</span>
