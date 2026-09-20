@@ -1,0 +1,28 @@
+# Formatting-only commits, ignored by `git blame`.
+#
+# Adopting a formatter rewrote every file it touched in one commit. Without
+# this file, that commit becomes the most recent change to thousands of lines
+# that nobody actually authored, and `git blame` turns useless for all of them.
+#
+# GitHub honours this file automatically. To make local `git blame` honour it:
+#
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+#
+# (Or per-invocation: `git blame --ignore-revs-file .git-blame-ignore-revs`.)
+#
+# Rules for adding entries here:
+#   * The commit must be formatting ONLY — no behaviour, no renames beyond
+#     what the formatter itself caused.
+#   * One line per commit: the full 40-character SHA, nothing after it.
+#
+# Entries below.
+
+# chore(dashboard): adopt prettier and format the codebase
+# 149 files. printWidth 100, trailingComma "all" (see dashboard/prettier.config.js).
+# Verified behaviour-preserving before it was committed: every statically
+# exported page was rendered from both the pre- and post-reformat builds and
+# compared element by element — page text, and per leaf element its tag, font
+# size, colour and weight, plus scroll width/height. All 11 pages matched, with
+# the only differences being sub-pixel animation phase, which a control run
+# (post-format build compared against itself) reproduced identically.
+fc96960ac8b72e2a521f568c8d10c3f4047152bd
