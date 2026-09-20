@@ -5,7 +5,17 @@ import { useStore } from '@/store/useStore';
 import { getAPI } from '@/lib/api';
 import { cn, formatCoordinate } from '@/lib/utils';
 import { MagInput, MagButton, MagStatusPill } from '@/components/ui/MagPrimitives';
-import { Fence, MapPin, Plus, Trash2, ShieldAlert, Camera, Volume2, Loader, Check } from 'lucide-react';
+import {
+  Fence,
+  MapPin,
+  Plus,
+  Trash2,
+  ShieldAlert,
+  Camera,
+  Volume2,
+  Loader,
+  Check,
+} from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import type { Geofence, GeofenceAutoAction } from '@/types';
 
@@ -24,8 +34,9 @@ function policyLabel(action: GeofenceAutoAction): string {
 export function GeofencePanel() {
   const { selectedDeviceId, latestLocation, devices } = useStore();
   const { toast } = useToast();
-  const selectedDevice = devices.find(d => d.id === selectedDeviceId);
-  const accessRole: 'owner' | 'admin' | 'viewer' | 'device_only' = selectedDevice?.access_role ?? 'owner';
+  const selectedDevice = devices.find((d) => d.id === selectedDeviceId);
+  const accessRole: 'owner' | 'admin' | 'viewer' | 'device_only' =
+    selectedDevice?.access_role ?? 'owner';
   const canManage = accessRole === 'owner' || accessRole === 'admin';
 
   const [zones, setZones] = useState<Geofence[] | null>(null);
@@ -76,46 +87,47 @@ export function GeofencePanel() {
 
   const createZone = async (e: FormEvent) => {
     e.preventDefault();
-    if (!selectedDeviceId || creating) return;      const centerLat = Number(lat);
-      const centerLng = Number(lng);
-      const radiusMeters = Number(radius);
-      if (!Number.isFinite(centerLat) || centerLat < -90 || centerLat > 90) {
-        // The latitude input already shows the inline message via its error prop.
-        const latField = formRef.current?.querySelector<HTMLInputElement>('#zone-lat');
-        latField?.focus();
-        return;
-      }
-      if (!Number.isFinite(centerLng) || centerLng < -180 || centerLng > 180) {
-        setError('Enter a valid longitude (-180 to 180).');
-        return;
-      }
-      if (!Number.isFinite(radiusMeters) || radiusMeters <= 0 || radiusMeters > 50000) {
-        setError('Enter a radius between 1 and 50,000 meters.');
-        return;
-      }
-      setCreating(true);
-      setError('');
-      setNameError('');
-      try {
-        await getAPI().createGeofence({
-          device_id: selectedDeviceId,
-          name: name.trim() || undefined,
-          center_lat: centerLat,
-          center_lng: centerLng,
-          radius_meters: radiusMeters,
-          is_safe_zone: isSafeZone,
-          auto_action: autoAction,
-        });
-        toast('Geofence zone created', 'success');
-        setName('');
-        setFormOpen(false);
-        await fetchZones();
-      } catch (err: any) {
-        setError(err?.message || 'Failed to create geofence');
-      } finally {
-        setCreating(false);
-      }
-    };
+    if (!selectedDeviceId || creating) return;
+    const centerLat = Number(lat);
+    const centerLng = Number(lng);
+    const radiusMeters = Number(radius);
+    if (!Number.isFinite(centerLat) || centerLat < -90 || centerLat > 90) {
+      // The latitude input already shows the inline message via its error prop.
+      const latField = formRef.current?.querySelector<HTMLInputElement>('#zone-lat');
+      latField?.focus();
+      return;
+    }
+    if (!Number.isFinite(centerLng) || centerLng < -180 || centerLng > 180) {
+      setError('Enter a valid longitude (-180 to 180).');
+      return;
+    }
+    if (!Number.isFinite(radiusMeters) || radiusMeters <= 0 || radiusMeters > 50000) {
+      setError('Enter a radius between 1 and 50,000 meters.');
+      return;
+    }
+    setCreating(true);
+    setError('');
+    setNameError('');
+    try {
+      await getAPI().createGeofence({
+        device_id: selectedDeviceId,
+        name: name.trim() || undefined,
+        center_lat: centerLat,
+        center_lng: centerLng,
+        radius_meters: radiusMeters,
+        is_safe_zone: isSafeZone,
+        auto_action: autoAction,
+      });
+      toast('Geofence zone created', 'success');
+      setName('');
+      setFormOpen(false);
+      await fetchZones();
+    } catch (err: any) {
+      setError(err?.message || 'Failed to create geofence');
+    } finally {
+      setCreating(false);
+    }
+  };
 
   const deleteZone = async (zone: Geofence) => {
     if (deletingId !== null) return;
@@ -139,7 +151,7 @@ export function GeofencePanel() {
     } else {
       setConfirmDeleteId(zone.id);
       setTimeout(() => {
-        setConfirmDeleteId(cur => (cur === zone.id ? null : cur));
+        setConfirmDeleteId((cur) => (cur === zone.id ? null : cur));
       }, 2500);
     }
   };
@@ -172,7 +184,9 @@ export function GeofencePanel() {
         <div className="ml-auto flex items-center gap-2">
           {canManage && (
             <span className="text-[11px] font-mono text-mag-text-muted">
-              {zones && zones.length ? `${zones.length} zone${zones.length === 1 ? '' : 's'}` : 'No zones'}
+              {zones && zones.length
+                ? `${zones.length} zone${zones.length === 1 ? '' : 's'}`
+                : 'No zones'}
             </span>
           )}
         </div>
@@ -195,16 +209,15 @@ export function GeofencePanel() {
             </div>
           </div>
         ) : (
-          zones.map(zone => (
-            <div
-              key={zone.id}
-              className="mag-row"
-            >
+          zones.map((zone) => (
+            <div key={zone.id} className="mag-row">
               <div className="flex items-center gap-2">
-                <div className={cn(
-                  'w-1.5 h-1.5 rounded-full shrink-0',
-                  zone.is_safe_zone ? 'bg-emerald-500' : 'bg-amber-500'
-                )} />
+                <div
+                  className={cn(
+                    'w-1.5 h-1.5 rounded-full shrink-0',
+                    zone.is_safe_zone ? 'bg-emerald-500' : 'bg-amber-500',
+                  )}
+                />
                 <div className="text-[11px] font-bold text-mag-text truncate flex-1 min-w-0">
                   {zone.name || `Zone #${zone.id}`}
                 </div>
@@ -217,7 +230,8 @@ export function GeofencePanel() {
               </div>
 
               <div className="text-[11px] font-mono text-mag-text-muted leading-relaxed">
-                {formatCoordinate(zone.center_lat, 'lat')}, {formatCoordinate(zone.center_lng, 'lng')}
+                {formatCoordinate(zone.center_lat, 'lat')},{' '}
+                {formatCoordinate(zone.center_lng, 'lng')}
                 <span className="text-mag-text-muted"> · {Math.round(zone.radius_meters)}m</span>
               </div>
 
@@ -251,7 +265,7 @@ export function GeofencePanel() {
                       'mag-chip border transition-colors disabled:opacity-40 shrink-0',
                       confirmDeleteId === zone.id
                         ? 'border-red-500/30 bg-red-500/10 text-red-400'
-                        : 'border-mag-border text-mag-text-muted hover:text-red-400 hover:border-red-500/20'
+                        : 'border-mag-border text-mag-text-muted hover:text-red-400 hover:border-red-500/20',
                     )}
                   >
                     {deletingId === zone.id ? (
@@ -277,7 +291,11 @@ export function GeofencePanel() {
         <MagButton
           variant="ghost"
           fullWidth
-          onClick={() => { setFormOpen(true); setError(''); setNameError(''); }}
+          onClick={() => {
+            setFormOpen(true);
+            setError('');
+            setNameError('');
+          }}
           icon={<Plus size={14} />}
         >
           Add Zone
@@ -291,7 +309,10 @@ export function GeofencePanel() {
           <MagInput
             label="Name (optional)"
             value={name}
-            onChange={e => { setName(e.target.value); setNameError(''); }}
+            onChange={(e) => {
+              setName(e.target.value);
+              setNameError('');
+            }}
             maxLength={60}
             placeholder="e.g. Home, School, Office"
             aria-label="Zone name"
@@ -302,37 +323,55 @@ export function GeofencePanel() {
             <MagInput
               label="Latitude"
               value={lat}
-              onChange={e => setLat(e.target.value)}
+              onChange={(e) => setLat(e.target.value)}
               inputMode="decimal"
               aria-label="Zone latitude"
               id="zone-lat"
-              error={lat ? (Number(lat) < -90 || Number(lat) > 90 ? 'Enter a valid latitude (-90 to 90).' : false) : false}
+              error={
+                lat
+                  ? Number(lat) < -90 || Number(lat) > 90
+                    ? 'Enter a valid latitude (-90 to 90).'
+                    : false
+                  : false
+              }
             />
             <MagInput
               label="Longitude"
               value={lng}
-              onChange={e => setLng(e.target.value)}
+              onChange={(e) => setLng(e.target.value)}
               inputMode="decimal"
               aria-label="Zone longitude"
-              error={lat && lng ? (Number(lng) < -180 || Number(lng) > 180 ? 'Enter a valid longitude (-180 to 180).' : false) : false}
+              error={
+                lat && lng
+                  ? Number(lng) < -180 || Number(lng) > 180
+                    ? 'Enter a valid longitude (-180 to 180).'
+                    : false
+                  : false
+              }
             />
           </div>
 
           <MagInput
             label="Radius (meters)"
             value={radius}
-            onChange={e => setRadius(e.target.value)}
+            onChange={(e) => setRadius(e.target.value)}
             inputMode="numeric"
             aria-label="Zone radius meters"
             type="number"
-            error={radius ? (Number(radius) <= 0 || Number(radius) > 50000 ? 'Enter a radius between 1 and 50,000 meters.' : false) : false}
+            error={
+              radius
+                ? Number(radius) <= 0 || Number(radius) > 50000
+                  ? 'Enter a radius between 1 and 50,000 meters.'
+                  : false
+                : false
+            }
           />
 
           <label className="flex items-center gap-2 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={isSafeZone}
-              onChange={e => setIsSafeZone(e.target.checked)}
+              onChange={(e) => setIsSafeZone(e.target.checked)}
               aria-label="Safe zone"
               className="accent-emerald-500 w-4 h-4"
             />
@@ -344,14 +383,14 @@ export function GeofencePanel() {
           <div>
             <div className="mag-field-label mb-1.5">Auto-action on exit</div>
             <div className="space-y-1.5">
-              {POLICY_OPTIONS.map(opt => (
+              {POLICY_OPTIONS.map((opt) => (
                 <label
                   key={opt.label}
                   className={cn(
                     'flex items-start gap-2 p-2 rounded-lg border cursor-pointer transition-all select-none',
                     autoAction === opt.value
                       ? 'border-emerald-500/20 bg-emerald-500/5'
-                      : 'border-mag-border bg-mag-surface/30 hover:border-mag-border/80'
+                      : 'border-mag-border bg-mag-surface/30 hover:border-mag-border/80',
                   )}
                 >
                   <input
@@ -363,17 +402,19 @@ export function GeofencePanel() {
                     className="accent-emerald-500 mt-0.5"
                   />
                   <div className="flex flex-col">
-                    <span className="block text-[11px] font-mono font-bold text-mag-text-dim">{opt.label}</span>
-                    <span className="block text-[11px] font-mono text-mag-text-muted leading-relaxed">{opt.hint}</span>
+                    <span className="block text-[11px] font-mono font-bold text-mag-text-dim">
+                      {opt.label}
+                    </span>
+                    <span className="block text-[11px] font-mono text-mag-text-muted leading-relaxed">
+                      {opt.hint}
+                    </span>
                   </div>
                 </label>
               ))}
             </div>
           </div>
 
-          {error && (
-            <div className="text-[11px] font-mono text-red-400">{error}</div>
-          )}
+          {error && <div className="text-[11px] font-mono text-red-400">{error}</div>}
 
           <div className="mag-actions">
             <MagButton
@@ -387,7 +428,11 @@ export function GeofencePanel() {
             <MagButton
               variant="ghost"
               type="button"
-              onClick={() => { setFormOpen(false); setError(''); setNameError(''); }}
+              onClick={() => {
+                setFormOpen(false);
+                setError('');
+                setNameError('');
+              }}
               disabled={creating}
             >
               Cancel

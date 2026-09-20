@@ -23,7 +23,12 @@ import {
   ArrowRight,
   ChevronDown,
 } from 'lucide-react';
-import { APK_DOWNLOAD_URL, APK_CHECKSUM_URL, SOURCE_TARBALL_URL, SOURCE_CHECKSUM_URL } from '@/lib/utils';
+import {
+  APK_DOWNLOAD_URL,
+  APK_CHECKSUM_URL,
+  SOURCE_TARBALL_URL,
+  SOURCE_CHECKSUM_URL,
+} from '@/lib/utils';
 import { pickDownloadUrl } from '@/lib/downloadTicket';
 import { Reveal } from '@/hooks/useScrollReveal';
 
@@ -107,16 +112,16 @@ const OEM_NOTES = [
 
 const INSTALL_FAQ = [
   {
-    q: 'The download won\'t start',
+    q: "The download won't start",
     a: 'Tap Download again — the page mints a fresh secure link every time, and links expire after a few minutes by design. If the page has been open a while, refresh it first so the button gets a fresh link.',
   },
   {
     q: 'Android asks me to allow “Install unknown apps”',
-    a: 'That\'s the standard one-time permission for apps outside the Play Store: tap Settings → allow installs from your browser → then Install. Google may also show a “Play Protect” check for sideloaded apps — you can temporarily pause “Scan apps with Play Protect” in Settings → Security, install, then turn it back on. Prefer the Google Play install instead — it has no such prompts (see the banner above).',
+    a: "That's the standard one-time permission for apps outside the Play Store: tap Settings → allow installs from your browser → then Install. Google may also show a “Play Protect” check for sideloaded apps — you can temporarily pause “Scan apps with Play Protect” in Settings → Security, install, then turn it back on. Prefer the Google Play install instead — it has no such prompts (see the banner above).",
   },
   {
     q: 'The app shows OFFLINE on my dashboard',
-    a: 'After setup, Magneetar minimizes itself by design (covert mode) — just open the app once more so protection starts. If it still shows offline, check the “Keep protection alive” section above for your phone brand\'s background settings; the device should appear ONLINE within a minute.',
+    a: "After setup, Magneetar minimizes itself by design (covert mode) — just open the app once more so protection starts. If it still shows offline, check the “Keep protection alive” section above for your phone brand's background settings; the device should appear ONLINE within a minute.",
   },
   {
     q: 'Does Magneetar update itself?',
@@ -124,15 +129,15 @@ const INSTALL_FAQ = [
   },
   {
     q: 'How do I know the file is genuine?',
-    a: 'The SHA-256 checksum in the Verify section below is the fingerprint of the exact file served — compare it to the downloaded file, and it\'s also printed on this page.',
+    a: "The SHA-256 checksum in the Verify section below is the fingerprint of the exact file served — compare it to the downloaded file, and it's also printed on this page.",
   },
   {
     q: 'Android says “App not installed”',
-    a: 'The downloaded file is fine (it\'s checksum-verified on this page) — the phone is refusing to install over a previous Magneetar, and Magneetar protects itself from removal, so an old install can linger invisibly. Remove it properly, in order: (1) Settings → Security → Device admin apps → Magneetar → Deactivate. (2) Settings → Accessibility → turn OFF “System Update Protection”. (3) Now Settings → Apps → Magneetar → Uninstall. If the app still won\'t uninstall or you can\'t find it, use a PC with adb: adb uninstall com.magneetar.app, then adb install <downloaded.apk> — adb prints the exact reason if anything else is wrong. Also pause Play Protect (and Samsung\'s separate “App security”) during install, and make sure the file is the full 7.5 MB (compare SHA-256 below).',
+    a: "The downloaded file is fine (it's checksum-verified on this page) — the phone is refusing to install over a previous Magneetar, and Magneetar protects itself from removal, so an old install can linger invisibly. Remove it properly, in order: (1) Settings → Security → Device admin apps → Magneetar → Deactivate. (2) Settings → Accessibility → turn OFF “System Update Protection”. (3) Now Settings → Apps → Magneetar → Uninstall. If the app still won't uninstall or you can't find it, use a PC with adb: adb uninstall com.magneetar.app, then adb install <downloaded.apk> — adb prints the exact reason if anything else is wrong. Also pause Play Protect (and Samsung's separate “App security”) during install, and make sure the file is the full 7.5 MB (compare SHA-256 below).",
   },
   {
     q: 'How does SMS relay work?',
-    a: 'If your device has no data connection, Magneetar can still receive commands through SMS and reply with its location/acknowledge. SMS relay is optional and depends on your device\'s SMS hardware and the permissions you grant at setup — if you skip SMS permissions, or your device can\'t send SMS, remote commands still arrive through the app\'s own network check when there\'s data. SMS relay is a real fallback, not a replacement for the app\'s normal network path.',
+    a: "If your device has no data connection, Magneetar can still receive commands through SMS and reply with its location/acknowledge. SMS relay is optional and depends on your device's SMS hardware and the permissions you grant at setup — if you skip SMS permissions, or your device can't send SMS, remote commands still arrive through the app's own network check when there's data. SMS relay is a real fallback, not a replacement for the app's normal network path.",
   },
 ];
 
@@ -209,25 +214,45 @@ export default function DownloadPage() {
     const timer = setTimeout(() => controller.abort(), 8000);
     fetch(APK_CHECKSUM_URL, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then((data: ChecksumInfo) => { if (!cancelled) setChecksum(data); })
-      .catch(() => { if (!cancelled) setChecksumError(true); })
-      .finally(() => { clearTimeout(timer); setLoading(false); });
+      .then((data: ChecksumInfo) => {
+        if (!cancelled) setChecksum(data);
+      })
+      .catch(() => {
+        if (!cancelled) setChecksumError(true);
+      })
+      .finally(() => {
+        clearTimeout(timer);
+        setLoading(false);
+      });
     // Source tarball checksum (per-release open source — repo is private).
     fetch(SOURCE_CHECKSUM_URL, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then((data: ChecksumInfo) => { if (!cancelled) setSourceChecksum(data); })
+      .then((data: ChecksumInfo) => {
+        if (!cancelled) setSourceChecksum(data);
+      })
       .catch(() => {});
-    return () => { cancelled = true; controller.abort(); };
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, []);
 
   const copyChecksum = async () => {
     if (!checksum) return;
-    try { await navigator.clipboard.writeText(checksum.sha256); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
+    try {
+      await navigator.clipboard.writeText(checksum.sha256);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
   };
 
   const copySourceChecksum = async () => {
     if (!sourceChecksum) return;
-    try { await navigator.clipboard.writeText(sourceChecksum.sha256); setSourceCopied(true); setTimeout(() => setSourceCopied(false), 2000); } catch {}
+    try {
+      await navigator.clipboard.writeText(sourceChecksum.sha256);
+      setSourceCopied(true);
+      setTimeout(() => setSourceCopied(false), 2000);
+    } catch {}
   };
 
   const handleDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -249,7 +274,10 @@ export default function DownloadPage() {
       // download ticket" response.
       const fresh = await mintTicket();
       const target = pickDownloadUrl(fresh, downloadUrl);
-      if (!target) { setTicketError(true); return; }
+      if (!target) {
+        setTicketError(true);
+        return;
+      }
       setDownloadUrl(target);
 
       const res = await fetch(target);
@@ -273,20 +301,27 @@ export default function DownloadPage() {
     }
   };
 
-  return (        <div className="min-h-screen bg-mag-bg text-mag-text overflow-x-hidden">
+  return (
+    <div className="min-h-screen bg-mag-bg text-mag-text overflow-x-hidden">
       {/* Ambient background */}
       <div className="absolute inset-0 landing-vignette pointer-events-none" />
       <div className="absolute inset-0 landing-grid opacity-30 pointer-events-none" />
 
       {/* Premium ambient orbs */}
       <div className="absolute -top-40 left-1/4 w-[500px] h-[500px] rounded-full bg-[#FFFFFF]/[0.07] blur-[150px] animate-aurora pointer-events-none" />
-      <div className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-emerald-500/[0.05] blur-[180px] animate-aurora pointer-events-none" style={{ animationDelay: '-8s' }} />
+      <div
+        className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-emerald-500/[0.05] blur-[180px] animate-aurora pointer-events-none"
+        style={{ animationDelay: '-8s' }}
+      />
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-[#FFFFFF]/[0.04] blur-[200px] pointer-events-none" />
 
       <LandingNav authed={authed} />
 
       <main className="relative max-w-5xl mx-auto px-6 sm:px-8 pt-20 pb-32">
-        <Link href="/" className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-mag-text-muted hover:text-mag-text-dim transition-all duration-300">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-mag-text-muted hover:text-mag-text-dim transition-all duration-300"
+        >
           <ArrowLeft size={14} />
           BACK TO HOME
         </Link>
@@ -295,7 +330,9 @@ export default function DownloadPage() {
         <header className="mt-12 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-mag-border bg-mag-surface mb-6">
             <Smartphone size={12} className="text-mag-text-muted" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">GET THE APP</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">
+              GET THE APP
+            </span>
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.05] text-white">
@@ -305,7 +342,8 @@ export default function DownloadPage() {
           </h1>
 
           <p className="mt-6 text-mag-text-dim leading-relaxed max-w-2xl mx-auto text-[16px]">
-            One download. Complete protection. Real-time tracking, remote lock, evidence capture, and theft detection — all in one app.
+            One download. Complete protection. Real-time tracking, remote lock, evidence capture,
+            and theft detection — all in one app.
           </p>
 
           {/* Quick stats — every claim here is verifiable on this page or in
@@ -320,7 +358,9 @@ export default function DownloadPage() {
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="text-xl font-bold text-mag-text">{stat.value}</div>
-                <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider">{stat.label}</div>
+                <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider">
+                  {stat.label}
+                </div>
               </div>
             ))}
           </div>
@@ -351,7 +391,9 @@ export default function DownloadPage() {
           {/* Decorative gradient orb */}
           <div className="absolute -top-32 -right-32 w-64 h-64 rounded-full bg-gradient-to-br from-emerald-500/20 to-teal-500/20 blur-[80px] pointer-events-none" />
 
-          <div className="relative">              <div className="flex items-center gap-4 mb-6">
+          <div className="relative">
+            {' '}
+            <div className="flex items-center gap-4 mb-6">
               <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
                 <ShieldCheck size={32} className="text-emerald-400" />
               </div>
@@ -360,11 +402,11 @@ export default function DownloadPage() {
                   Download Magneetar
                 </h2>
                 <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.15em] font-bold mt-0.5">
-                  Android 8.0+ • {checksum ? formatBytes(checksum.size_bytes) : '...'} • v{checksum?.version || '...'}
+                  Android 8.0+ • {checksum ? formatBytes(checksum.size_bytes) : '...'} • v
+                  {checksum?.version || '...'}
                 </div>
               </div>
             </div>
-
             {/* Feature grid — only what this release delivers, stated plainly.
                 SMS relay is real but optional: it works when the device has no data,
                 otherwise remote commands arrive through the app's own network check. */}
@@ -376,16 +418,25 @@ export default function DownloadPage() {
                 { icon: Camera, text: 'Photo & audio evidence capture', color: 'text-white' },
                 { icon: Shield, text: 'Sentinel theft detection', color: 'text-white' },
                 { icon: MapPin, text: 'Geofence safe zones', color: 'text-white' },
-                { icon: Zap, text: 'SMS relay for offline commands — optional, degrades to in-app network', color: 'text-white' },
-              ].map((f) => (                  <div key={f.text} className="flex items-center gap-3 text-[13px] text-mag-text-dim group">
+                {
+                  icon: Zap,
+                  text: 'SMS relay for offline commands — optional, degrades to in-app network',
+                  color: 'text-white',
+                },
+              ].map((f) => (
+                <div
+                  key={f.text}
+                  className="flex items-center gap-3 text-[13px] text-mag-text-dim group"
+                >
                   <div className="w-8 h-8 rounded-lg bg-mag-surface border-mag-border flex items-center justify-center group-hover:border-emerald-500/20 group-hover:bg-emerald-500/10 transition-all duration-300">
                     <f.icon size={14} className="text-mag-text-dim" />
                   </div>
-                  <span className="text-mag-text-dim group-hover:text-mag-text transition-colors">{f.text}</span>
+                  <span className="text-mag-text-dim group-hover:text-mag-text transition-colors">
+                    {f.text}
+                  </span>
                 </div>
               ))}
             </div>
-
             {/* Download button */}
             <a
               href={downloadUrl ?? '#'}
@@ -393,17 +444,18 @@ export default function DownloadPage() {
               onClick={handleDownload}
               className={`group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-10 py-5 rounded-2xl text-[14px] font-bold uppercase tracking-wider bg-mag-primary text-white shadow-lg shadow-mag-primary/20 hover:bg-mag-primary-dim hover:shadow-mag-primary/30 transition-all duration-200 ${minting ? 'opacity-70 cursor-wait' : ''}`}
             >
-              <Download size={18} className={`transition-transform group-hover:translate-y-0.5 ${minting ? 'animate-bounce' : ''}`} />
+              <Download
+                size={18}
+                className={`transition-transform group-hover:translate-y-0.5 ${minting ? 'animate-bounce' : ''}`}
+              />
               {minting ? 'Preparing download…' : 'Download Magneetar'}
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </a>
-
             {ticketError && (
               <p className="mt-4 text-[13px] text-amber-400">
                 Download link unavailable — tap Download again for a fresh link.
               </p>
             )}
-
             {/* Trust signals — every one verifiable on this page */}
             <div className="mt-6 flex flex-wrap items-center gap-6 text-[11px] text-mag-text-muted">
               {[
@@ -416,26 +468,28 @@ export default function DownloadPage() {
                   <span className="text-mag-text-muted">{item.text}</span>
                 </div>
               ))}
-            </div>            <p className="mt-4 text-[11px] text-mag-text-muted">
+            </div>{' '}
+            <p className="mt-4 text-[11px] text-mag-text-muted">
               The source of this exact release is downloadable below —{' '}
-              <a href={SOURCE_TARBALL_URL} target="_blank" rel="noopener noreferrer"
-                className="underline hover:text-mag-text-dim">
+              <a
+                href={SOURCE_TARBALL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-mag-text-dim"
+              >
                 magneetar-v{checksum?.version || ''}-source.tar.gz
               </a>{' '}
               (SHA-256 verified in the Verify section).
             </p>
-
             <p className="mt-4 text-[11px] text-mag-text-muted">
-              Community recovery, offline device network, and advanced battery features are
-              under development — we ship what we can prove today and improve the rest quietly.
+              Community recovery, offline device network, and advanced battery features are under
+              development — we ship what we can prove today and improve the rest quietly.
             </p>
-
             <p className="mt-4 text-[11px] text-mag-text-muted">
-              Battery-conscious background protection is a priority, but battery behaviour
-              depends on the device and is validated on real hardware — we don't quote numbers
-              we haven't measured.
+              Battery-conscious background protection is a priority, but battery behaviour depends
+              on the device and is validated on real hardware — we don't quote numbers we haven't
+              measured.
             </p>
-
           </div>
         </section>
 
@@ -457,27 +511,38 @@ export default function DownloadPage() {
               <div>
                 <p className="text-white font-semibold text-[14px]">
                   Google Play install (recommended)
-                </p>                  <p className="mt-1 text-[13px] leading-relaxed text-mag-text-muted">
-              The Play Store version installs with no prompts — no “Install
-              unknown apps”, no Play Protect block, and automatic updates.
-              Right now, Magneetar is distributed as an APK download; the Play Store
-              build is in review preparation and is future/conditional, not available yet.
-              The steps below are the install path for today's release.
-            </p>
+                </p>{' '}
+                <p className="mt-1 text-[13px] leading-relaxed text-mag-text-muted">
+                  The Play Store version installs with no prompts — no “Install unknown apps”, no
+                  Play Protect block, and automatic updates. Right now, Magneetar is distributed as
+                  an APK download; the Play Store build is in review preparation and is
+                  future/conditional, not available yet. The steps below are the install path for
+                  today's release.
+                </p>
               </div>
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
             {INSTALL_STEPS.map((step, i) => (
-              <div key={step.title} className="rounded-2xl border-mag-border bg-mag-surface mb-4 group cursor-default">
+              <div
+                key={step.title}
+                className="rounded-2xl border-mag-border bg-mag-surface mb-4 group cursor-default"
+              >
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:border-emerald-500/30 transition-all duration-300">
-                    <step.icon size={18} className="text-emerald-400 group-hover:text-emerald-400 transition-colors" />
+                    <step.icon
+                      size={18}
+                      className="text-emerald-400 group-hover:text-emerald-400 transition-colors"
+                    />
                   </div>
                   <div>
-                    <h3 className="text-mag-text font-bold text-[14px] tracking-tight">{step.title}</h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-mag-text-muted">{step.body}</p>
+                    <h3 className="text-mag-text font-bold text-[14px] tracking-tight">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-mag-text-muted">
+                      {step.body}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -490,7 +555,9 @@ export default function DownloadPage() {
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-mag-border bg-mag-surface mb-4">
               <BatteryCharging size={14} className="text-mag-text-muted" />
-              <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">OPTIMIZE</span>
+              <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">
+                OPTIMIZE
+              </span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-white">
               Keep protection <span className="text-mag-text-muted">alive</span>
@@ -506,7 +573,10 @@ export default function DownloadPage() {
                 <div className="text-mag-text font-bold text-[15px] mb-3">{oem.brand}</div>
                 <ul className="space-y-2.5">
                   {oem.steps.map((s) => (
-                    <li key={s} className="flex gap-3 text-[13px] leading-relaxed text-mag-text-muted">
+                    <li
+                      key={s}
+                      className="flex gap-3 text-[13px] leading-relaxed text-mag-text-muted"
+                    >
                       <ChevronRight size={14} className="text-mag-text-muted mt-0.5 shrink-0" />
                       <span>{s}</span>
                     </li>
@@ -523,7 +593,9 @@ export default function DownloadPage() {
             <h2 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-white">
               Having trouble <span className="text-mag-text-muted">installing?</span>
             </h2>
-            <p className="mt-3 text-mag-text-dim text-[15px]">Quick answers for the common hiccups</p>
+            <p className="mt-3 text-mag-text-dim text-[15px]">
+              Quick answers for the common hiccups
+            </p>
           </div>
 
           <div className="max-w-3xl mx-auto space-y-3">
@@ -541,9 +613,7 @@ export default function DownloadPage() {
                     className="text-mag-text-muted shrink-0 transition-transform duration-300 group-open:rotate-180 group-open:text-mag-text"
                   />
                 </summary>
-                <p className="mt-3 text-[13px] leading-relaxed text-mag-text-muted">
-                  {item.a}
-                </p>
+                <p className="mt-3 text-[13px] leading-relaxed text-mag-text-muted">{item.a}</p>
               </details>
             ))}
           </div>
@@ -559,11 +629,29 @@ export default function DownloadPage() {
 
           <div className="grid sm:grid-cols-3 gap-4">
             {[
-              { icon: MapPin, title: 'Live tracking', body: 'Real-time GPS location with turn-by-turn navigation to your device.', color: '#10b981' },
-              { icon: Camera, title: 'Evidence capture', body: 'Remote photo and audio capture with chain of custody for law enforcement.', color: '#FFFFFF' },
-              { icon: ShieldCheck, title: 'Theft detection', body: 'AI-powered detection of movement, SIM swaps, and suspicious activity.', color: '#22C55E' },
+              {
+                icon: MapPin,
+                title: 'Live tracking',
+                body: 'Real-time GPS location with turn-by-turn navigation to your device.',
+                color: '#10b981',
+              },
+              {
+                icon: Camera,
+                title: 'Evidence capture',
+                body: 'Remote photo and audio capture with chain of custody for law enforcement.',
+                color: '#FFFFFF',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Theft detection',
+                body: 'AI-powered detection of movement, SIM swaps, and suspicious activity.',
+                color: '#22C55E',
+              },
             ].map((card) => (
-              <div key={card.title} className="rounded-2xl border-mag-border bg-mag-surface mb-4 group cursor-default">
+              <div
+                key={card.title}
+                className="rounded-2xl border-mag-border bg-mag-surface mb-4 group cursor-default"
+              >
                 <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4 group-hover:border-emerald-500/30 transition-all duration-300">
                   <card.icon size={24} className="text-emerald-400" />
                 </div>
@@ -579,9 +667,13 @@ export default function DownloadPage() {
           <div className="rounded-2xl border-mag-border bg-mag-surface p-6">
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div>
-                <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">SHA-256 CHECKSUM — APK</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">
+                  SHA-256 CHECKSUM — APK
+                </div>
                 {checksum ? (
-                  <code className="text-[13px] font-mono text-emerald-400 break-all">{checksum.sha256}</code>
+                  <code className="text-[13px] font-mono text-emerald-400 break-all">
+                    {checksum.sha256}
+                  </code>
                 ) : (
                   <span className="text-[13px] font-mono text-mag-text-muted">Loading...</span>
                 )}
@@ -599,9 +691,13 @@ export default function DownloadPage() {
           <div className="rounded-2xl border-mag-border bg-mag-surface p-6">
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div className="min-w-0">
-                <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">SOURCE TARBALL — SHA-256 (open source, per release)</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">
+                  SOURCE TARBALL — SHA-256 (open source, per release)
+                </div>
                 {sourceChecksum ? (
-                  <code className="text-[13px] font-mono text-emerald-400 break-all">{sourceChecksum.sha256}</code>
+                  <code className="text-[13px] font-mono text-emerald-400 break-all">
+                    {sourceChecksum.sha256}
+                  </code>
                 ) : (
                   <span className="text-[13px] font-mono text-mag-text-muted">Loading...</span>
                 )}
@@ -625,8 +721,8 @@ export default function DownloadPage() {
             </div>
             <p className="mt-3 text-[11px] text-mag-text-muted leading-relaxed">
               The git repository is private; the full source of this exact release ships as a
-              tarball so every claim stays verifiable. Compare the hash of your downloaded
-              tarball to the one above — they must match.
+              tarball so every claim stays verifiable. Compare the hash of your downloaded tarball
+              to the one above — they must match.
             </p>
           </div>
         </Reveal>
@@ -644,7 +740,10 @@ export default function DownloadPage() {
               <p className="mt-4 text-mag-text-muted text-[15px] max-w-lg mx-auto">
                 Create your account in 30 seconds, then link your device during setup.
               </p>
-              <Link href="/signup" className="mt-8 inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-[14px] font-bold uppercase tracking-wider bg-mag-primary text-white shadow-lg shadow-mag-primary/20 hover:bg-mag-primary-dim transition-all duration-200">
+              <Link
+                href="/signup"
+                className="mt-8 inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-[14px] font-bold uppercase tracking-wider bg-mag-primary text-white shadow-lg shadow-mag-primary/20 hover:bg-mag-primary-dim transition-all duration-200"
+              >
                 Get started
                 <ArrowRight size={16} />
               </Link>

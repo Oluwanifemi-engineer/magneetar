@@ -14,12 +14,12 @@ describe('Magneetar Store Logic', () => {
 
       // Online: seen within last 5 minutes
       const lastSeen = fiveMinAgo;
-      const isOnline = (Date.now() - new Date(lastSeen).getTime()) < 300_000;
+      const isOnline = Date.now() - new Date(lastSeen).getTime() < 300_000;
       expect(isOnline).toBe(true);
 
       // Offline: not seen for 10 minutes
       const lastSeen2 = tenMinAgo;
-      const isOnline2 = (Date.now() - new Date(lastSeen2).getTime()) < 300_000;
+      const isOnline2 = Date.now() - new Date(lastSeen2).getTime() < 300_000;
       expect(isOnline2).toBe(false);
     });
 
@@ -30,11 +30,19 @@ describe('Magneetar Store Logic', () => {
   });
 
   describe('Tab Navigation', () => {
-    const validTabs = ['sentinel', 'commands', 'location', 'media', 'evidence', 'alerts', 'errors'] as const;
-    type TabId = typeof validTabs[number];
+    const validTabs = [
+      'sentinel',
+      'commands',
+      'location',
+      'media',
+      'evidence',
+      'alerts',
+      'errors',
+    ] as const;
+    type TabId = (typeof validTabs)[number];
 
     it('should accept all valid tab IDs', () => {
-      validTabs.forEach(tab => {
+      validTabs.forEach((tab) => {
         expect(validTabs.includes(tab)).toBe(true);
       });
     });

@@ -50,14 +50,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      {mounted && createPortal(
-        <div className="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none">
-          {toasts.map((t) => (
-            <ToastItem key={t.id} toast={t} onDismiss={() => dismiss(t.id)} />
-          ))}
-        </div>,
-        document.body
-      )}
+      {mounted &&
+        createPortal(
+          <div className="fixed bottom-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none">
+            {toasts.map((t) => (
+              <ToastItem key={t.id} toast={t} onDismiss={() => dismiss(t.id)} />
+            ))}
+          </div>,
+          document.body,
+        )}
     </ToastContext.Provider>
   );
 }
@@ -81,7 +82,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
     <div
       className={cn(
         'pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl border backdrop-blur-xl shadow-lg animate-slide-in-right min-w-[200px] max-w-sm',
-        colorMap[toast.type]
+        colorMap[toast.type],
       )}
       role="alert"
     >

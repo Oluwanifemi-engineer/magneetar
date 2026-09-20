@@ -42,14 +42,12 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <img
-                src="/magneetar-mhalf.svg"
-                alt="Magneetar"
-                className="w-9 h-9 rounded-lg"
-              />
+              <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
               <div className="leading-none">
                 <div className="text-mag-text text-sm font-bold tracking-[0.25em]">MAGNEETAR</div>
-                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">TRACK · PROTECT · RECOVER</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">
+                  TRACK · PROTECT · RECOVER
+                </div>
               </div>
             </div>
             <p className="mt-5 text-[13px] leading-relaxed text-mag-text-muted max-w-sm">
@@ -65,7 +63,8 @@ export function Footer() {
                 aria-label="Source code"
               >
                 <FileArchive size={16} />
-              </a>                <a
+              </a>{' '}
+              <a
                 href="https://api.magneetar.me/health"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -76,7 +75,9 @@ export function Footer() {
                   <span
                     className={`absolute inline-flex h-full w-full rounded-full opacity-60 animate-ping ${statusDotClass(status)}`}
                   />
-                  <span className={`relative inline-flex rounded-full w-1.5 h-1.5 ${statusDotClass(status)}`} />
+                  <span
+                    className={`relative inline-flex rounded-full w-1.5 h-1.5 ${statusDotClass(status)}`}
+                  />
                 </span>
                 ALL SYSTEMS OPERATIONAL
               </a>

@@ -7,7 +7,9 @@ import '@testing-library/jest-dom/jest-globals';
 
 jest.mock('next/link', () => {
   const Link = ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>{children}</a>
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
   return Link;
 });
@@ -41,7 +43,10 @@ describe('Forgot Password Page', () => {
   it('requests a reset link and shows the check-your-inbox state', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
-      json: async () => ({ status: 'ok', message: 'If that email is registered, a reset link is on its way.' }),
+      json: async () => ({
+        status: 'ok',
+        message: 'If that email is registered, a reset link is on its way.',
+      }),
     });
     await renderPage();
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'user@example.com' } });
@@ -54,7 +59,7 @@ describe('Forgot Password Page', () => {
       expect.objectContaining({
         method: 'POST',
         body: JSON.stringify({ email: 'user@example.com' }),
-      })
+      }),
     );
     // The success state must NOT claim an account exists (no enumeration).
     expect(await screen.findByText('Check your inbox')).toBeInTheDocument();

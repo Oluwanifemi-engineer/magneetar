@@ -4,8 +4,15 @@ import { useState, useEffect, useCallback } from 'react';
 import { useStore } from '@/store/useStore';
 import { getAPI } from '@/lib/api';
 import {
-  Shield, Smartphone, MapPin, Radio,
-  ArrowRight, Check, ChevronRight, Zap, X
+  Shield,
+  Smartphone,
+  MapPin,
+  Radio,
+  ArrowRight,
+  Check,
+  ChevronRight,
+  Zap,
+  X,
 } from 'lucide-react';
 
 // Onboarding state management
@@ -53,7 +60,8 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
     id: 1,
     icon: Smartphone,
     title: 'Install Magneetar',
-    description: 'Download the APK and install it on your Android device. Grant all permissions for full protection.',
+    description:
+      'Download the APK and install it on your Android device. Grant all permissions for full protection.',
     highlight: 'Takes less than 2 minutes',
     color: 'emerald',
   },
@@ -61,7 +69,8 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
     id: 2,
     icon: Shield,
     title: 'Activate theft detection',
-    description: 'Theft detection learns your phone patterns and spots theft automatically. It runs silently in the background.',
+    description:
+      'Theft detection learns your phone patterns and spots theft automatically. It runs silently in the background.',
     highlight: 'Zero battery impact',
     color: 'blue',
   },
@@ -94,7 +103,9 @@ export function OnboardingFlow({
       <button
         onClick={onSkip}
         className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-800 transition-colors"
-      >          <X size={20} className="text-mag-text-muted" />
+      >
+        {' '}
+        <X size={20} className="text-mag-text-muted" />
       </button>
 
       {/* Progress dots */}
@@ -116,19 +127,17 @@ export function OnboardingFlow({
       {/* Step content */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 text-center max-w-md mx-auto">
         {/* Icon */}
-        <div className={`w-20 h-20 rounded-2xl flex items-center justify-center mb-8 animate-fade-in bg-${step.color}-500/10 border border-${step.color}-500/20`}>
+        <div
+          className={`w-20 h-20 rounded-2xl flex items-center justify-center mb-8 animate-fade-in bg-${step.color}-500/10 border border-${step.color}-500/20`}
+        >
           <Icon size={32} className={`text-${step.color}-400`} />
         </div>
-
         {/* Title */}
-        <h2 className="text-2xl font-bold text-white mb-3 animate-fade-in">
-          {step.title}
-        </h2>
-
-        {/* Description */}          <p className="text-mag-text-muted text-base leading-relaxed mb-4 animate-fade-in">
+        <h2 className="text-2xl font-bold text-white mb-3 animate-fade-in">{step.title}</h2>
+        {/* Description */}{' '}
+        <p className="text-mag-text-muted text-base leading-relaxed mb-4 animate-fade-in">
           {step.description}
         </p>
-
         {/* Highlight badge */}
         {step.highlight && (
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-8 animate-fade-in">

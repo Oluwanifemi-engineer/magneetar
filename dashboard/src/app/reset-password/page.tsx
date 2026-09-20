@@ -47,7 +47,9 @@ function ResetPasswordForm() {
     }
     setLoading(true);
     setError('');
-    const baseUrl = (typeof window !== 'undefined' && sessionStorage.getItem('mt_server_url')) || 'https://api.magneetar.me';
+    const baseUrl =
+      (typeof window !== 'undefined' && sessionStorage.getItem('mt_server_url')) ||
+      'https://api.magneetar.me';
     try {
       const res = await fetch(`${baseUrl.replace(/\/+$/, '')}/api/auth/reset-password`, {
         method: 'POST',
@@ -57,7 +59,11 @@ function ResetPasswordForm() {
       if (!res.ok) {
         const body = await res.json().catch(() => null);
         const message = extractErrorMessage(body, 'Invalid or expired reset link');
-        setError(res.status === 401 ? 'This reset link is invalid or expired — request a new one.' : message);
+        setError(
+          res.status === 401
+            ? 'This reset link is invalid or expired — request a new one.'
+            : message,
+        );
         setLoading(false);
         return;
       }
@@ -88,7 +94,10 @@ function ResetPasswordForm() {
     <div className="min-h-screen bg-mag-bg text-mag-text relative overflow-hidden">
       <div className="absolute inset-0 landing-vignette pointer-events-none" />
       <div className="absolute inset-0 landing-grid opacity-40 pointer-events-none" />
-      <div className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-mag-primary/10 blur-[130px] animate-aurora pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-mag-primary/10 blur-[130px] animate-aurora pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="relative min-h-screen flex items-center justify-center px-5 sm:px-8 py-14">
         <div className="w-full max-w-md">
@@ -98,7 +107,9 @@ function ResetPasswordForm() {
             <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
             <div className="leading-none">
               <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-              <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
+              <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">
+                COMMAND CENTER
+              </div>
             </div>
           </Link>
 
@@ -109,11 +120,13 @@ function ResetPasswordForm() {
                   <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center">
                     <KeyRound size={18} className="text-red-400" />
                   </div>
-                  <h2 className="text-lg font-display font-extrabold tracking-tight text-mag-text">Broken reset link</h2>
+                  <h2 className="text-lg font-display font-extrabold tracking-tight text-mag-text">
+                    Broken reset link
+                  </h2>
                 </div>
                 <p className="text-[13px] text-mag-text-muted leading-relaxed mb-6">
-                  This link is missing its reset token. Request a fresh one — old links expire
-                  after 30 minutes and can only be used once.
+                  This link is missing its reset token. Request a fresh one — old links expire after
+                  30 minutes and can only be used once.
                 </p>
                 <Link
                   href="/forgot-password"
@@ -129,7 +142,9 @@ function ResetPasswordForm() {
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center">
                     <CheckCircle2 size={18} className="text-emerald-400" />
                   </div>
-                  <h2 className="text-lg font-display font-extrabold tracking-tight text-mag-text">Password updated</h2>
+                  <h2 className="text-lg font-display font-extrabold tracking-tight text-mag-text">
+                    Password updated
+                  </h2>
                 </div>
                 <p className="text-[13px] text-mag-text-muted leading-relaxed mb-6">
                   You&apos;re signed in with your new password. Taking you to your command center…
@@ -148,22 +163,32 @@ function ResetPasswordForm() {
                     <Lock size={18} className="text-mag-primary-bright" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-display font-extrabold tracking-tight text-mag-text">Choose a new password</h2>
-                    <div className="text-[11px] font-mono text-mag-text-dim font-bold mt-0.5 uppercase tracking-[0.2em]">SECURE RECOVERY</div>
+                    <h2 className="text-lg font-display font-extrabold tracking-tight text-mag-text">
+                      Choose a new password
+                    </h2>
+                    <div className="text-[11px] font-mono text-mag-text-dim font-bold mt-0.5 uppercase tracking-[0.2em]">
+                      SECURE RECOVERY
+                    </div>
                   </div>
                 </div>
                 <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
-                  For <span className="text-mag-text font-semibold">{email}</span>. Use at least 8 characters
-                  with a mix of letters and numbers.
+                  For <span className="text-mag-text font-semibold">{email}</span>. Use at least 8
+                  characters with a mix of letters and numbers.
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="rp-password" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                    <label
+                      htmlFor="rp-password"
+                      className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold"
+                    >
                       New password
                     </label>
                     <div className="relative">
-                      <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                      <Lock
+                        size={14}
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none"
+                      />
                       <input
                         id="rp-password"
                         name="new_password"
@@ -187,11 +212,17 @@ function ResetPasswordForm() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="rp-confirm" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                    <label
+                      htmlFor="rp-confirm"
+                      className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold"
+                    >
                       Confirm password
                     </label>
                     <div className="relative">
-                      <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                      <Lock
+                        size={14}
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none"
+                      />
                       <input
                         id="rp-confirm"
                         name="confirm"

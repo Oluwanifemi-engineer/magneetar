@@ -15,10 +15,10 @@ export interface RouteStep {
 }
 
 export interface NavigationRoute {
-  distance: number;       // meters
-  duration: number;       // seconds
+  distance: number; // meters
+  duration: number; // seconds
   steps: RouteStep[];
-  geometry: [number, number][];  // [lat, lng] pairs
+  geometry: [number, number][]; // [lat, lng] pairs
 }
 
 /**
@@ -29,7 +29,7 @@ export async function getOSRMRoute(
   originLat: number,
   originLng: number,
   destLat: number,
-  destLng: number
+  destLng: number,
 ): Promise<NavigationRoute | null> {
   try {
     // Public OSRM demo server (free, no key needed)
@@ -46,9 +46,10 @@ export async function getOSRMRoute(
 
     // Parse steps
     const steps: RouteStep[] = leg.steps.map((step: any) => ({
-      instruction: step.maneuver?.type === 'arrive'
-        ? 'Arrive at destination'
-        : `${capitalize(step.maneuver?.modifier || '')} onto ${step.name || 'road'}`,
+      instruction:
+        step.maneuver?.type === 'arrive'
+          ? 'Arrive at destination'
+          : `${capitalize(step.maneuver?.modifier || '')} onto ${step.name || 'road'}`,
       distance: step.distance,
       duration: step.duration,
       maneuver: step.maneuver,
@@ -57,7 +58,7 @@ export async function getOSRMRoute(
 
     // Parse geometry (GeoJSON coordinates are [lng, lat])
     const geometry: [number, number][] = (route.geometry?.coordinates || []).map(
-      (coord: number[]) => [coord[1], coord[0]]
+      (coord: number[]) => [coord[1], coord[0]],
     );
 
     return {
@@ -113,13 +114,13 @@ function getManeuverIcon(type: string, modifier?: string): string {
   if (type === 'depart') return '🚀';
 
   const modifierIcons: Record<string, string> = {
-    'uturn': '🔄',
+    uturn: '🔄',
     'sharp right': '↗️',
-    'right': '➡️',
+    right: '➡️',
     'slight right': '↗',
-    'straight': '⬆️',
+    straight: '⬆️',
     'slight left': '↖',
-    'left': '⬅️',
+    left: '⬅️',
     'sharp left': '↖️',
   };
 

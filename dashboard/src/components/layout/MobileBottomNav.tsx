@@ -75,7 +75,7 @@ export function MobileBottomNav() {
                       'active:scale-[0.97]',
                       isActive
                         ? 'bg-mag-surface text-mag-text'
-                        : 'bg-mag-surface hover:bg-mag-surface-raised text-mag-text-muted hover:text-mag-text-dim'
+                        : 'bg-mag-surface hover:bg-mag-surface-raised text-mag-text-muted hover:text-mag-text-dim',
                     )}
                   >
                     <Icon size={16} />
@@ -105,7 +105,7 @@ export function MobileBottomNav() {
               'active:scale-[0.92]',
               sidebarOpen
                 ? 'text-mag-text bg-mag-surface-raised'
-                : 'text-mag-text-muted active:bg-mag-surface-raised'
+                : 'text-mag-text-muted active:bg-mag-surface-raised',
             )}
           >
             <Menu size={18} aria-hidden="true" />
@@ -126,7 +126,7 @@ export function MobileBottomNav() {
                   'active:scale-[0.92]',
                   isActive
                     ? 'text-emerald-400 bg-emerald-500/[0.08]'
-                    : 'text-mag-text-muted active:bg-mag-surface-raised'
+                    : 'text-mag-text-muted active:bg-mag-surface-raised',
                 )}
               >
                 <Icon size={18} aria-hidden="true" />
@@ -146,7 +146,7 @@ export function MobileBottomNav() {
               'active:scale-[0.92]',
               showMore
                 ? 'text-mag-text bg-mag-surface-raised'
-                : 'text-mag-text-muted active:bg-mag-surface-raised'
+                : 'text-mag-text-muted active:bg-mag-surface-raised',
             )}
           >
             <Settings size={18} aria-hidden="true" />

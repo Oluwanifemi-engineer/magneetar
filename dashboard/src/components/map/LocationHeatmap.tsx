@@ -7,11 +7,15 @@ import { MapPin, Clock, Download, Filter, Layers } from 'lucide-react';
 import { BASEMAP, DARK_TILE_CLASS } from '@/lib/mapTiles';
 
 // Dynamic imports for SSR safety
-const MapContainer = dynamic(() => import('react-leaflet').then(m => m.MapContainer), { ssr: false });
-const TileLayer = dynamic(() => import('react-leaflet').then(m => m.TileLayer), { ssr: false });
-const CircleMarker = dynamic(() => import('react-leaflet').then(m => m.CircleMarker), { ssr: false });
-const Polyline = dynamic(() => import('react-leaflet').then(m => m.Polyline), { ssr: false });
-const Popup = dynamic(() => import('react-leaflet').then(m => m.Popup), { ssr: false });
+const MapContainer = dynamic(() => import('react-leaflet').then((m) => m.MapContainer), {
+  ssr: false,
+});
+const TileLayer = dynamic(() => import('react-leaflet').then((m) => m.TileLayer), { ssr: false });
+const CircleMarker = dynamic(() => import('react-leaflet').then((m) => m.CircleMarker), {
+  ssr: false,
+});
+const Polyline = dynamic(() => import('react-leaflet').then((m) => m.Polyline), { ssr: false });
+const Popup = dynamic(() => import('react-leaflet').then((m) => m.Popup), { ssr: false });
 
 interface LocationPoint {
   lat: number;
@@ -31,10 +35,14 @@ type TimeFilter = '24h' | '7d' | '30d' | 'all';
 
 function getTimeFilterMs(filter: TimeFilter): number | null {
   switch (filter) {
-    case '24h': return 24 * 60 * 60 * 1000;
-    case '7d': return 7 * 24 * 60 * 60 * 1000;
-    case '30d': return 30 * 24 * 60 * 60 * 1000;
-    case 'all': return null;
+    case '24h':
+      return 24 * 60 * 60 * 1000;
+    case '7d':
+      return 7 * 24 * 60 * 60 * 1000;
+    case '30d':
+      return 30 * 24 * 60 * 60 * 1000;
+    case 'all':
+      return null;
   }
 }
 
@@ -42,7 +50,7 @@ function getHeatColor(index: number, total: number): string {
   // Gradient from blue (old) → green → yellow → red (recent)
   const ratio = total > 1 ? index / (total - 1) : 0;
   if (ratio < 0.25) return '#3b82f6'; // blue
-  if (ratio < 0.5) return '#22c55e';  // green
+  if (ratio < 0.5) return '#22c55e'; // green
   if (ratio < 0.75) return '#eab308'; // yellow
   return '#ef4444'; // red
 }
@@ -89,16 +97,15 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
     if (!filterMs) return locations;
 
     const cutoff = Date.now() - filterMs;
-    return locations.filter(loc =>
-      new Date(loc.server_timestamp).getTime() > cutoff
-    );
+    return locations.filter((loc) => new Date(loc.server_timestamp).getTime() > cutoff);
   }, [locations, timeFilter]);
 
-  const sortedLocations = useMemo(() =>
-    [...filteredLocations].sort((a, b) =>
-      new Date(a.server_timestamp).getTime() - new Date(b.server_timestamp).getTime()
-    ),
-    [filteredLocations]
+  const sortedLocations = useMemo(
+    () =>
+      [...filteredLocations].sort(
+        (a, b) => new Date(a.server_timestamp).getTime() - new Date(b.server_timestamp).getTime(),
+      ),
+    [filteredLocations],
   );
 
   const center = useMemo(() => {
@@ -112,15 +119,17 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
     if (sortedLocations.length === 0) return null;
     const first = sortedLocations[0];
     const last = sortedLocations[sortedLocations.length - 1];
-    const timeSpan = new Date(last.server_timestamp).getTime() - new Date(first.server_timestamp).getTime();
+    const timeSpan =
+      new Date(last.server_timestamp).getTime() - new Date(first.server_timestamp).getTime();
 
     return {
       count: sortedLocations.length,
-      timeSpan: timeSpan < 3600000
-        ? `${Math.round(timeSpan / 60000)} min`
-        : timeSpan < 86400000
-          ? `${Math.round(timeSpan / 3600000)} hours`
-          : `${Math.round(timeSpan / 86400000)} days`,
+      timeSpan:
+        timeSpan < 3600000
+          ? `${Math.round(timeSpan / 60000)} min`
+          : timeSpan < 86400000
+            ? `${Math.round(timeSpan / 3600000)} hours`
+            : `${Math.round(timeSpan / 86400000)} days`,
       firstSeen: first.server_timestamp,
       lastSeen: last.server_timestamp,
     };
@@ -129,9 +138,10 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
   const handleExport = useCallback(() => {
     const csv = [
       'timestamp,lat,lng,battery,speed,accuracy',
-      ...sortedLocations.map(loc =>
-        `${loc.server_timestamp},${loc.lat},${loc.lng},${loc.battery_percent || ''},${loc.speed || ''},${loc.accuracy_horizontal || ''}`
-      )
+      ...sortedLocations.map(
+        (loc) =>
+          `${loc.server_timestamp},${loc.lat},${loc.lng},${loc.battery_percent || ''},${loc.speed || ''},${loc.accuracy_horizontal || ''}`,
+      ),
     ].join('\n');
 
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -145,7 +155,9 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
 
   if (loading) {
     return (
-      <div className={cn('flex items-center justify-center h-64 bg-mag-surface rounded-lg', className)}>
+      <div
+        className={cn('flex items-center justify-center h-64 bg-mag-surface rounded-lg', className)}
+      >
         <div className="text-mag-text-muted animate-pulse">Loading location history...</div>
       </div>
     );
@@ -153,7 +165,9 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
 
   if (error) {
     return (
-      <div className={cn('flex items-center justify-center h-64 bg-mag-surface rounded-lg', className)}>
+      <div
+        className={cn('flex items-center justify-center h-64 bg-mag-surface rounded-lg', className)}
+      >
         <div className="text-red-400">{error}</div>
       </div>
     );
@@ -165,7 +179,7 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
       <div className="absolute top-2 left-2 z-[1000] flex flex-wrap gap-2">
         {/* Time Filter */}
         <div className="flex bg-mag-surface-raised/80 backdrop-blur rounded-lg p-1">
-          {(['24h', '7d', '30d', 'all'] as TimeFilter[]).map(filter => (
+          {(['24h', '7d', '30d', 'all'] as TimeFilter[]).map((filter) => (
             <button
               key={filter}
               onClick={() => setTimeFilter(filter)}
@@ -173,7 +187,7 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
                 'px-2 py-1 text-xs font-medium rounded transition-colors',
                 timeFilter === filter
                   ? 'bg-mag-primary text-white'
-                  : 'text-mag-text-muted hover:text-white'
+                  : 'text-mag-text-muted hover:text-white',
               )}
             >
               {filter === 'all' ? 'All' : filter}
@@ -187,7 +201,7 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
             onClick={() => setShowTrail(!showTrail)}
             className={cn(
               'p-1.5 rounded transition-colors',
-              showTrail ? 'bg-blue-600 text-white' : 'text-mag-text-muted hover:text-white'
+              showTrail ? 'bg-blue-600 text-white' : 'text-mag-text-muted hover:text-white',
             )}
             title="Show trail"
           >
@@ -197,7 +211,7 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
             onClick={() => setShowHeat(!showHeat)}
             className={cn(
               'p-1.5 rounded transition-colors',
-              showHeat ? 'bg-orange-600 text-white' : 'text-mag-text-muted hover:text-white'
+              showHeat ? 'bg-orange-600 text-white' : 'text-mag-text-muted hover:text-white',
             )}
             title="Show heatmap"
           >
@@ -255,7 +269,7 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
         {/* Trail */}
         {showTrail && sortedLocations.length > 1 && (
           <Polyline
-            positions={sortedLocations.map(loc => [loc.lat, loc.lng])}
+            positions={sortedLocations.map((loc) => [loc.lat, loc.lng])}
             pathOptions={{
               color: '#3b82f6',
               weight: 2,
@@ -266,32 +280,35 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
         )}
 
         {/* Heatmap points */}
-        {showHeat && sortedLocations.map((loc, i) => (
-          <CircleMarker
-            key={`${loc.server_timestamp}-${i}`}
-            center={[loc.lat, loc.lng]}
-            radius={4}
-            pathOptions={{
-              color: getHeatColor(i, sortedLocations.length),
-              fillColor: getHeatColor(i, sortedLocations.length),
-              fillOpacity: 0.7,
-              weight: 1,
-            }}
-          >
-            <Popup>
-              <div className="text-sm">
-                <div className="font-medium">{formatTimeAgo(loc.server_timestamp)}</div>
-                <div className="text-mag-text-muted text-xs">{loc.server_timestamp}</div>
-                {loc.battery_percent && (
-                  <div className="text-xs mt-1">Battery: {loc.battery_percent}%</div>
-                )}
-                {loc.speed && loc.speed > 0 && (
-                  <div className="text-mag-text text-xs">Speed: {Math.round(loc.speed * 3.6)} km/h</div>
-                )}
-              </div>
-            </Popup>
-          </CircleMarker>
-        ))}
+        {showHeat &&
+          sortedLocations.map((loc, i) => (
+            <CircleMarker
+              key={`${loc.server_timestamp}-${i}`}
+              center={[loc.lat, loc.lng]}
+              radius={4}
+              pathOptions={{
+                color: getHeatColor(i, sortedLocations.length),
+                fillColor: getHeatColor(i, sortedLocations.length),
+                fillOpacity: 0.7,
+                weight: 1,
+              }}
+            >
+              <Popup>
+                <div className="text-sm">
+                  <div className="font-medium">{formatTimeAgo(loc.server_timestamp)}</div>
+                  <div className="text-mag-text-muted text-xs">{loc.server_timestamp}</div>
+                  {loc.battery_percent && (
+                    <div className="text-xs mt-1">Battery: {loc.battery_percent}%</div>
+                  )}
+                  {loc.speed && loc.speed > 0 && (
+                    <div className="text-mag-text text-xs">
+                      Speed: {Math.round(loc.speed * 3.6)} km/h
+                    </div>
+                  )}
+                </div>
+              </Popup>
+            </CircleMarker>
+          ))}
       </MapContainer>
     </div>
   );

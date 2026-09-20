@@ -101,7 +101,11 @@ describe('SettingsModal — portal + danger zone', () => {
     });
     mockEnableTwoFactor.mockResolvedValue({ status: 'ok', totp_enabled: true });
     mockDisableTwoFactor.mockResolvedValue({ status: 'ok', totp_enabled: false });
-    mockResendVerification.mockResolvedValue({ status: 'ok', message: 'Verification email sent', delivered: true });
+    mockResendVerification.mockResolvedValue({
+      status: 'ok',
+      message: 'Verification email sent',
+      delivered: true,
+    });
     mockGetApiKeys.mockResolvedValue({ api_keys: [] });
     sessionStorage.clear();
   });
@@ -156,7 +160,10 @@ describe('SettingsModal — portal + danger zone', () => {
     // 1 of 1 device → at the free limit → upgrade prompt + pricing link.
     expect(screen.getByText('1 / 1')).toBeInTheDocument();
     expect(screen.getByText(/Device limit reached/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /see plans & pricing/i })).toHaveAttribute('href', '/#pricing');
+    expect(screen.getByRole('link', { name: /see plans & pricing/i })).toHaveAttribute(
+      'href',
+      '/#pricing',
+    );
   });
 
   it('closes when the backdrop is clicked', () => {
@@ -195,15 +202,18 @@ describe('SettingsModal — portal + danger zone', () => {
     fireEvent.click(await screen.findByText('ENABLE'));
     await waitFor(() => expect(mockSetupTwoFactor).toHaveBeenCalled());
     expect(await screen.findByText('ABCDEFGHIJKLMNOP')).toBeInTheDocument();
-    expect(screen.getByAltText('TOTP setup QR code')).toHaveAttribute('src', 'data:image/svg+xml;base64,PHN2Zz4=');
+    expect(screen.getByAltText('TOTP setup QR code')).toHaveAttribute(
+      'src',
+      'data:image/svg+xml;base64,PHN2Zz4=',
+    );
 
-    fireEvent.change(screen.getByPlaceholderText('Account password'), { target: { value: 'StrongPass1' } });
+    fireEvent.change(screen.getByPlaceholderText('Account password'), {
+      target: { value: 'StrongPass1' },
+    });
     fireEvent.change(screen.getByPlaceholderText('6-digit code'), { target: { value: '123456' } });
     fireEvent.click(screen.getByText('Confirm & Enable'));
 
-    await waitFor(() =>
-      expect(mockEnableTwoFactor).toHaveBeenCalledWith('StrongPass1', '123456')
-    );
+    await waitFor(() => expect(mockEnableTwoFactor).toHaveBeenCalledWith('StrongPass1', '123456'));
     expect(await screen.findByText('ENABLED')).toBeInTheDocument();
   });
 
@@ -223,7 +233,9 @@ describe('SettingsModal — portal + danger zone', () => {
     });
     render(<SettingsModal onClose={onClose} />);
 
-    fireEvent.change(await screen.findByPlaceholderText('Account password'), { target: { value: 'StrongPass1' } });
+    fireEvent.change(await screen.findByPlaceholderText('Account password'), {
+      target: { value: 'StrongPass1' },
+    });
     fireEvent.click(screen.getByText('Disable'));
     await waitFor(() => expect(mockDisableTwoFactor).toHaveBeenCalledWith('StrongPass1'));
   });

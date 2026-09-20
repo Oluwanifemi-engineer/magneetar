@@ -60,11 +60,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -72,9 +68,10 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="application-name" content="MAGNEETAR" />
         <link rel="manifest" href="/manifest.json" />
-
       </head>
-      <body className={`bg-mag-bg text-mag-text min-h-screen antialiased ${inter.variable} ${jetbrainsMono.variable}`}>
+      <body
+        className={`bg-mag-bg text-mag-text min-h-screen antialiased ${inter.variable} ${jetbrainsMono.variable}`}
+      >
         {/* WCAG 2.4.1: Skip navigation for keyboard users */}
         <SkipNav />
         {/* WCAG 2.4.7/2.4.11: Focus indicators + target size + reduced motion */}

@@ -5,7 +5,18 @@ import { useStore } from '@/store/useStore';
 import { getAPI } from '@/lib/api';
 import { ErrorLogEntry } from '@/types';
 import { cn } from '@/lib/utils';
-import { AlertTriangle, Bug, CheckCircle, XCircle, ChevronDown, ChevronUp, RefreshCw, Clock, Wifi, ShieldCheck } from 'lucide-react';
+import {
+  AlertTriangle,
+  Bug,
+  CheckCircle,
+  XCircle,
+  ChevronDown,
+  ChevronUp,
+  RefreshCw,
+  Clock,
+  Wifi,
+  ShieldCheck,
+} from 'lucide-react';
 import { MagStatusPill, MagButton } from '@/components/ui/MagPrimitives';
 import { ErrorSkeleton } from '@/components/ui/Skeleton';
 import { useToast } from '@/components/ui/Toast';
@@ -64,7 +75,12 @@ export function ErrorPanel() {
       if (diff < 60) return 'just now';
       if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
       if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      return d.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
     } catch {
       return ts;
     }
@@ -75,13 +91,13 @@ export function ErrorPanel() {
       <div className="mag-panel-header justify-between">
         <div className="flex items-center gap-2">
           <Bug size={14} className="text-mag-text" />
-          <span className="text-sm font-bold text-mag-text font-display tracking-wider">ERROR LOG</span>
+          <span className="text-sm font-bold text-mag-text font-display tracking-wider">
+            ERROR LOG
+          </span>
         </div>
         <div className="flex items-center gap-2">
           {unresolvedCount > 0 && (
-            <MagStatusPill variant="danger">
-              {unresolvedCount} open
-            </MagStatusPill>
+            <MagStatusPill variant="danger">{unresolvedCount} open</MagStatusPill>
           )}
           <button
             onClick={fetchErrors}
@@ -102,9 +118,7 @@ export function ErrorPanel() {
         >
           Unresolved only
         </MagButton>
-        <span className="text-[11px] font-mono text-mag-text-muted">
-          {totalCount} total
-        </span>
+        <span className="text-[11px] font-mono text-mag-text-muted">{totalCount} total</span>
       </div>
 
       {/* Error Message */}
@@ -116,9 +130,7 @@ export function ErrorPanel() {
       )}
 
       {/* Loading */}
-      {loading && errors.length === 0 && (
-        <ErrorSkeleton />
-      )}
+      {loading && errors.length === 0 && <ErrorSkeleton />}
 
       {/* Empty State */}
       {!loading && errors.length === 0 && (
@@ -126,9 +138,7 @@ export function ErrorPanel() {
           <div className="mag-empty-icon">
             <ShieldCheck size={24} className="text-emerald-400" />
           </div>
-          <div className="mag-empty-head">
-            {showUnresolvedOnly ? 'All resolved' : 'All clear'}
-          </div>
+          <div className="mag-empty-head">{showUnresolvedOnly ? 'All resolved' : 'All clear'}</div>
           <div className="mag-empty-sub">
             {showUnresolvedOnly
               ? 'All errors have been resolved. Toggle the filter to see the full history.'
@@ -144,9 +154,7 @@ export function ErrorPanel() {
             key={error.id}
             className={cn(
               'rounded-lg transition-all duration-200',
-              error.resolved
-                ? 'mag-row opacity-60'
-                : 'mag-row hover:bg-mag-surface-raised/40',
+              error.resolved ? 'mag-row opacity-60' : 'mag-row hover:bg-mag-surface-raised/40',
             )}
           >
             {/* Error Header */}
@@ -178,9 +186,7 @@ export function ErrorPanel() {
                     <ChevronDown size={12} className="text-mag-text-muted flex-shrink-0" />
                   )}
                 </div>
-                <div className="text-xs text-mag-text font-medium truncate">
-                  {error.message}
-                </div>
+                <div className="text-xs text-mag-text font-medium truncate">{error.message}</div>
                 <div className="flex items-center gap-3 mt-1">
                   <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted">
                     <Clock size={12} className="text-mag-text-muted" />
@@ -198,34 +204,49 @@ export function ErrorPanel() {
 
             {/* Expanded Details */}
             {expandedId === error.id && (
-              <div className="px-3 pb-3 space-y-2 animate-fade-in border-t" style={{ borderColor: 'rgba(31,41,55,0.4)' }}>
+              <div
+                className="px-3 pb-3 space-y-2 animate-fade-in border-t"
+                style={{ borderColor: 'rgba(31,41,55,0.4)' }}
+              >
                 {error.request_method && (
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-mono text-mag-text-muted w-16">Method:</span>
-                    <span className="text-[11px] font-mono text-mag-text font-bold">{error.request_method}</span>
+                    <span className="text-[11px] font-mono text-mag-text font-bold">
+                      {error.request_method}
+                    </span>
                   </div>
                 )}
                 {error.request_path && (
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-mono text-mag-text-muted w-16">Path:</span>
-                    <span className="text-[11px] font-mono text-mag-text-muted truncate">{error.request_path}</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted truncate">
+                      {error.request_path}
+                    </span>
                   </div>
                 )}
                 {error.request_ip && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono text-mag-text-muted w-16">Client IP:</span>
-                    <span className="text-[11px] font-mono text-mag-text-muted">{error.request_ip}</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted w-16">
+                      Client IP:
+                    </span>
+                    <span className="text-[11px] font-mono text-mag-text-muted">
+                      {error.request_ip}
+                    </span>
                   </div>
                 )}
                 {error.device_id && (
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-mono text-mag-text-muted w-16">Device:</span>
-                    <span className="text-[11px] font-mono text-mag-text font-bold">{error.device_id}</span>
+                    <span className="text-[11px] font-mono text-mag-text font-bold">
+                      {error.device_id}
+                    </span>
                   </div>
                 )}
                 {error.traceback && (
                   <div className="mt-2">
-                    <span className="text-[11px] font-mono text-mag-text-muted block mb-1">Traceback:</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted block mb-1">
+                      Traceback:
+                    </span>
                     <pre className="text-[11px] font-mono text-mag-text-muted bg-mag-surface/40 border border-mag-border rounded p-2 overflow-x-auto max-h-32 leading-relaxed">
                       {error.traceback}
                     </pre>
@@ -235,7 +256,8 @@ export function ErrorPanel() {
                   <div className="flex items-center gap-2 pt-1">
                     <CheckCircle size={12} className="text-mag-text" />
                     <span className="text-[11px] font-mono text-mag-text">
-                      Resolved by {error.resolved_by || 'unknown'} {error.resolved_at ? formatTimestamp(error.resolved_at) : ''}
+                      Resolved by {error.resolved_by || 'unknown'}{' '}
+                      {error.resolved_at ? formatTimestamp(error.resolved_at) : ''}
                     </span>
                   </div>
                 )}

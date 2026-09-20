@@ -32,7 +32,10 @@ export function useLiveServerInfo(): LiveServerInfo {
     // the build-time fallback rather than crashing the landing page.
     if (typeof fetch !== 'function') return;
     let cancelled = false;
-    const base = (process.env.NEXT_PUBLIC_API_URL || 'https://api.magneetar.me').replace(/\/+$/, '');
+    const base = (process.env.NEXT_PUBLIC_API_URL || 'https://api.magneetar.me').replace(
+      /\/+$/,
+      '',
+    );
     fetch(`${base}/health`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((h: { status?: string; version?: string }) => {
@@ -92,7 +95,9 @@ export function VersionBadge() {
         />
         <span className={`relative inline-flex rounded-full w-2 h-2 ${statusDotClass(status)}`} />
       </span>
-      <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted">{label}</span>
+      <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted">
+        {label}
+      </span>
     </div>
   );
 }

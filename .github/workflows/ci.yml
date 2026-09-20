@@ -336,6 +336,16 @@ jobs:
           cd dashboard
           npm run lint -- --max-warnings=0
 
+      - name: Format check
+        # BLOCKING, mirroring the flake8 + black split on the server side.
+        # Report-only: fixing is `npm run format` (or `make dashboard-format`).
+        # Without this, hand-edited formatting drift accumulates the way it did
+        # before prettier was adopted: whole-line attribute joins, mixed
+        # indentation, and stray runs of spaces that no other gate looks at.
+        run: |
+          cd dashboard
+          npm run format:check
+
       - name: Run tests
         run: |
           cd dashboard

@@ -45,10 +45,7 @@ export function KeyboardShortcutsHelp() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't trigger in input fields
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
-      ) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
         return;
       }
 
@@ -70,7 +67,7 @@ export function KeyboardShortcutsHelp() {
 
   if (!isOpen) return null;
 
-  const categories = [...new Set(SHORTCUTS.map(s => s.category))];
+  const categories = [...new Set(SHORTCUTS.map((s) => s.category))];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-mag-bg/70 backdrop-blur-sm">
@@ -82,8 +79,12 @@ export function KeyboardShortcutsHelp() {
               <Keyboard size={20} className="text-mag-text" />
             </div>
             <div>
-              <h2 className="text-lg font-display font-extrabold text-mag-text">Keyboard Shortcuts</h2>
-              <p className="text-[11px] font-mono text-mag-text-muted">Navigate faster with shortcuts</p>
+              <h2 className="text-lg font-display font-extrabold text-mag-text">
+                Keyboard Shortcuts
+              </h2>
+              <p className="text-[11px] font-mono text-mag-text-muted">
+                Navigate faster with shortcuts
+              </p>
             </div>
           </div>
           <button
@@ -102,7 +103,7 @@ export function KeyboardShortcutsHelp() {
                 {category}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {SHORTCUTS.filter(s => s.category === category).map((shortcut, i) => (
+                {SHORTCUTS.filter((s) => s.category === category).map((shortcut, i) => (
                   <div
                     key={i}
                     className="flex items-center justify-between py-2 px-3 rounded-lg bg-mag-surface/30 border border-mag-border/50"
@@ -130,7 +131,15 @@ export function KeyboardShortcutsHelp() {
         {/* Footer */}
         <div className="mt-6 pt-4 border-t border-mag-border/50 text-center">
           <p className="text-[11px] font-mono text-mag-text-muted">
-            Press <kbd className="px-1.5 py-0.5 rounded bg-mag-surface-raised border border-mag-border text-mag-text font-mono text-[11px] font-bold">?</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-mag-surface-raised border border-mag-border text-mag-text font-mono text-[11px] font-bold">K</kbd> to toggle this panel
+            Press{' '}
+            <kbd className="px-1.5 py-0.5 rounded bg-mag-surface-raised border border-mag-border text-mag-text font-mono text-[11px] font-bold">
+              ?
+            </kbd>{' '}
+            or{' '}
+            <kbd className="px-1.5 py-0.5 rounded bg-mag-surface-raised border border-mag-border text-mag-text font-mono text-[11px] font-bold">
+              K
+            </kbd>{' '}
+            to toggle this panel
           </p>
         </div>
       </div>
@@ -143,10 +152,7 @@ export function useKeyboardShortcuts(handlers: Record<string, () => void>) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't trigger in input fields
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
-      ) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
         return;
       }
 

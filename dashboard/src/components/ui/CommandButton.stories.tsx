@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { CommandButton } from "./CommandButton";
+import type { Meta, StoryObj } from '@storybook/react';
+import { CommandButton } from './CommandButton';
 
 /**
  * CommandButton component for issuing anti-theft commands.
@@ -14,29 +14,29 @@ import { CommandButton } from "./CommandButton";
  * ```
  */
 const meta = {
-  title: "Commands/CommandButton",
+  title: 'Commands/CommandButton',
   component: CommandButton,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
     command: {
-      control: "select",
-      options: ["lock", "siren", "locate", "capture_photo", "capture_audio", "wipe"],
-      description: "Command type to execute",
+      control: 'select',
+      options: ['lock', 'siren', 'locate', 'capture_photo', 'capture_audio', 'wipe'],
+      description: 'Command type to execute',
     },
     requiresConfirmation: {
-      control: "boolean",
-      description: "Whether to show confirmation dialog",
+      control: 'boolean',
+      description: 'Whether to show confirmation dialog',
     },
     disabled: {
-      control: "boolean",
-      description: "Whether the button is disabled",
+      control: 'boolean',
+      description: 'Whether the button is disabled',
     },
     loading: {
-      control: "boolean",
-      description: "Whether the command is being sent",
+      control: 'boolean',
+      description: 'Whether the command is being sent',
     },
   },
 } satisfies Meta<typeof CommandButton>;
@@ -49,8 +49,8 @@ type Story = StoryObj<typeof meta>;
  */
 export const Lock: Story = {
   args: {
-    command: "lock",
-    deviceId: "mt-test1234",
+    command: 'lock',
+    deviceId: 'mt-test1234',
   },
 };
 
@@ -59,8 +59,8 @@ export const Lock: Story = {
  */
 export const Alarm: Story = {
   args: {
-    command: "siren",
-    deviceId: "mt-test1234",
+    command: 'siren',
+    deviceId: 'mt-test1234',
   },
 };
 
@@ -69,8 +69,8 @@ export const Alarm: Story = {
  */
 export const Locate: Story = {
   args: {
-    command: "locate",
-    deviceId: "mt-test1234",
+    command: 'locate',
+    deviceId: 'mt-test1234',
   },
 };
 
@@ -79,8 +79,8 @@ export const Locate: Story = {
  */
 export const CapturePhoto: Story = {
   args: {
-    command: "capture_photo",
-    deviceId: "mt-test1234",
+    command: 'capture_photo',
+    deviceId: 'mt-test1234',
   },
 };
 
@@ -89,8 +89,8 @@ export const CapturePhoto: Story = {
  */
 export const CaptureAudio: Story = {
   args: {
-    command: "capture_audio",
-    deviceId: "mt-test1234",
+    command: 'capture_audio',
+    deviceId: 'mt-test1234',
   },
 };
 
@@ -99,8 +99,8 @@ export const CaptureAudio: Story = {
  */
 export const Wipe: Story = {
   args: {
-    command: "wipe",
-    deviceId: "mt-test1234",
+    command: 'wipe',
+    deviceId: 'mt-test1234',
     requiresConfirmation: true,
   },
 };
@@ -110,8 +110,8 @@ export const Wipe: Story = {
  */
 export const Disabled: Story = {
   args: {
-    command: "lock",
-    deviceId: "mt-test1234",
+    command: 'lock',
+    deviceId: 'mt-test1234',
     disabled: true,
   },
 };
@@ -121,8 +121,8 @@ export const Disabled: Story = {
  */
 export const Loading: Story = {
   args: {
-    command: "lock",
-    deviceId: "mt-test1234",
+    command: 'lock',
+    deviceId: 'mt-test1234',
     loading: true,
   },
 };
@@ -148,8 +148,8 @@ export const AllCommands: Story = {
  */
 export const WithConfirmation: Story = {
   args: {
-    command: "wipe",
-    deviceId: "mt-test1234",
+    command: 'wipe',
+    deviceId: 'mt-test1234',
     requiresConfirmation: true,
   },
 };

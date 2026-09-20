@@ -24,10 +24,26 @@ import { cn } from '@/lib/utils';
 type LoginMode = 'account' | 'apikey';
 
 const BRAND_POINTS = [
-  { icon: Radar, title: 'Live real-time tracking', text: 'WebSocket streaming to your command center' },
-  { icon: Camera, title: 'Remote evidence capture', text: 'Photo & audio you can take to the police' },
-  { icon: ShieldCheck, title: 'Theft detection', text: 'Automatic theft scoring with false-positive prevention' },
-  { icon: MapPin, title: 'Geofencing & alerts', text: 'Instant exit alerts via push, email & SMS (WhatsApp in development)' },
+  {
+    icon: Radar,
+    title: 'Live real-time tracking',
+    text: 'WebSocket streaming to your command center',
+  },
+  {
+    icon: Camera,
+    title: 'Remote evidence capture',
+    text: 'Photo & audio you can take to the police',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Theft detection',
+    text: 'Automatic theft scoring with false-positive prevention',
+  },
+  {
+    icon: MapPin,
+    title: 'Geofencing & alerts',
+    text: 'Instant exit alerts via push, email & SMS (WhatsApp in development)',
+  },
 ];
 
 const TICKER_LINES = [
@@ -55,9 +71,9 @@ export default function LoginPage() {
   const [code, setCode] = useState('');
   const cardRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setMounted(true); }, []);
-
-
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleCardMove = (e: MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
@@ -69,69 +85,108 @@ export default function LoginPage() {
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
-    setLoading(true); setError('');
+    setLoading(true);
+    setError('');
     const baseUrl = serverUrl.replace(/\/+$/, '');
     try {
       if (mode === 'account') {
-        if (!email || !password) { setError('Please enter your email and password.'); setLoading(false); return; }
+        if (!email || !password) {
+          setError('Please enter your email and password.');
+          setLoading(false);
+          return;
+        }
         const res = await fetch(`${baseUrl}/api/auth/user/login`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password }),
         });
-        if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Invalid email or password'));
+        if (!res.ok)
+          throw new Error(
+            extractErrorMessage(await res.json().catch(() => null), 'Invalid email or password'),
+          );
         const data = await res.json();
         if (data.requires_2fa && data.two_factor_token) {
-          setTwoFactorToken(data.two_factor_token); setCode(''); setStep2fa(true); setLoading(false); return;
+          setTwoFactorToken(data.two_factor_token);
+          setCode('');
+          setStep2fa(true);
+          setLoading(false);
+          return;
         }
         sessionStorage.setItem('mt_server_url', baseUrl);
         sessionStorage.setItem('mt_api_key', data.token);
         sessionStorage.setItem('mt_refresh_token', data.refresh_token || '');
         sessionStorage.setItem('mt_auth_mode', 'user');
-        setCredentials(baseUrl, data.token); setConnected(true);
+        setCredentials(baseUrl, data.token);
+        setConnected(true);
       } else {
-        if (!apiKey) { setError('Please enter your API key.'); setLoading(false); return; }
+        if (!apiKey) {
+          setError('Please enter your API key.');
+          setLoading(false);
+          return;
+        }
         const res = await fetch(`${baseUrl}/api/auth/login`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ api_key: apiKey }),
         });
-        if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Server unreachable or invalid API key'));
+        if (!res.ok)
+          throw new Error(
+            extractErrorMessage(
+              await res.json().catch(() => null),
+              'Server unreachable or invalid API key',
+            ),
+          );
         const data = await res.json();
         sessionStorage.setItem('mt_server_url', baseUrl);
         sessionStorage.setItem('mt_api_key', data.token || '');
         sessionStorage.setItem('mt_refresh_token', data.refresh_token || '');
         sessionStorage.setItem('mt_auth_mode', 'apikey');
-        setCredentials(baseUrl, data.token || ''); setConnected(true);
+        setCredentials(baseUrl, data.token || '');
+        setConnected(true);
       }
       window.location.href = '/dashboard';
-    } catch (err: any) { setError(err.message || 'Connection failed. Check your credentials.'); }
-    finally { setLoading(false); }
+    } catch (err: any) {
+      setError(err.message || 'Connection failed. Check your credentials.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleTwoFactorSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!/^\d{6}$/.test(code.trim())) { setError('Enter the 6-digit code from your authenticator app.'); return; }
-    setLoading(true); setError('');
+    if (!/^\d{6}$/.test(code.trim())) {
+      setError('Enter the 6-digit code from your authenticator app.');
+      return;
+    }
+    setLoading(true);
+    setError('');
     const baseUrl = serverUrl.replace(/\/+$/, '');
     try {
       const res = await fetch(`${baseUrl}/api/auth/user/login/2fa`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ two_factor_token: twoFactorToken, code: code.trim() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
         if (res.status === 429) setError('Too many attempts. Wait a few minutes and try again.');
         else setError(extractErrorMessage(body, 'Invalid or expired code — try again.'));
-        setLoading(false); return;
+        setLoading(false);
+        return;
       }
       const data = await res.json();
       sessionStorage.setItem('mt_server_url', baseUrl);
       sessionStorage.setItem('mt_api_key', data.token);
       sessionStorage.setItem('mt_refresh_token', data.refresh_token || '');
       sessionStorage.setItem('mt_auth_mode', 'user');
-      setCredentials(baseUrl, data.token); setConnected(true);
+      setCredentials(baseUrl, data.token);
+      setConnected(true);
       window.location.href = '/dashboard';
-    } catch (err: any) { setError(err.message || 'Connection failed. Check your credentials.'); }
-    finally { setLoading(false); }
+    } catch (err: any) {
+      setError(err.message || 'Connection failed. Check your credentials.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const inputClass =
@@ -144,16 +199,31 @@ export default function LoginPage() {
       {/* Ambient background */}
       <div className="absolute inset-0 landing-vignette pointer-events-none" />
       <div className="absolute inset-0 landing-grid opacity-20 pointer-events-none" />
-      <div className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-emerald-500/[0.04] blur-[130px] animate-aurora pointer-events-none" aria-hidden="true" />
-      <div className="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-teal-500/[0.03] blur-[120px] animate-aurora pointer-events-none" style={{ animationDelay: '-6s' }} aria-hidden="true" />
-      <div className="absolute -bottom-40 -left-24 w-[520px] h-[380px] rounded-full bg-cyan-500/[0.03] blur-[130px] animate-aurora pointer-events-none" style={{ animationDelay: '-11s' }} aria-hidden="true" />
+      <div
+        className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-emerald-500/[0.04] blur-[130px] animate-aurora pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-teal-500/[0.03] blur-[120px] animate-aurora pointer-events-none"
+        style={{ animationDelay: '-6s' }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-40 -left-24 w-[520px] h-[380px] rounded-full bg-cyan-500/[0.03] blur-[130px] animate-aurora pointer-events-none"
+        style={{ animationDelay: '-11s' }}
+        aria-hidden="true"
+      />
       {/* Floating particles */}
       {[0, 1, 2, 3, 4].map((i) => (
         <div
           key={i}
           aria-hidden="true"
           className="absolute w-1 h-1 rounded-full bg-emerald-500/30 animate-float-particle"
-          style={{ left: `${8 + i * 20}%`, top: `${20 + (i % 3) * 28}%`, animationDelay: `${i * 1.9}s` }}
+          style={{
+            left: `${8 + i * 20}%`,
+            top: `${20 + (i % 3) * 28}%`,
+            animationDelay: `${i * 1.9}s`,
+          }}
         />
       ))}
 
@@ -167,17 +237,27 @@ export default function LoginPage() {
             <Link href="/" className="inline-flex items-center gap-2.5 group">
               <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
               <div className="leading-none">
-                <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
+                <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">
+                  MAGNEETAR
+                </div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">
+                  COMMAND CENTER
+                </div>
               </div>
             </Link>
 
-            <h1 className="mt-14 text-4xl xl:text-[42px] font-display font-extrabold tracking-tight leading-[1.12] animate-fade-slide" style={{ animationDelay: '0.05s' }}>
+            <h1
+              className="mt-14 text-4xl xl:text-[42px] font-display font-extrabold tracking-tight leading-[1.12] animate-fade-slide"
+              style={{ animationDelay: '0.05s' }}
+            >
               Your devices,
               <br />
               <span className="text-mag-text-muted">under your command.</span>
             </h1>
-            <p className="mt-5 text-mag-text-muted leading-relaxed max-w-md text-[15px] animate-fade-slide" style={{ animationDelay: '0.1s' }}>
+            <p
+              className="mt-5 text-mag-text-muted leading-relaxed max-w-md text-[15px] animate-fade-slide"
+              style={{ animationDelay: '0.1s' }}
+            >
               Sign in to track, protect, and recover every device in your fleet — with intelligent
               detection and forensic-grade evidence.
             </p>
@@ -186,7 +266,8 @@ export default function LoginPage() {
           {/* Live Command-Center Telemetry */}
           <div className="relative my-10 animate-fade-slide" style={{ animationDelay: '0.15s' }}>
             <div className="relative rounded-2xl border-mag-border/50 bg-mag-surface shadow-2xl shadow-black/60 overflow-hidden">
-              {/* Window chrome */}                <div className="flex items-center gap-2 px-4 py-3 border-b border-mag-border/50 bg-mag-surface">
+              {/* Window chrome */}{' '}
+              <div className="flex items-center gap-2 px-4 py-3 border-b border-mag-border/50 bg-mag-surface">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
@@ -195,21 +276,42 @@ export default function LoginPage() {
                 </span>
                 <span className="ml-auto flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-mag-surface border-mag-border">
                   <Radar size={12} className="text-amber-400" />
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-amber-400">DEMO</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-amber-400">
+                    DEMO
+                  </span>
                 </span>
               </div>
-
               {/* Map area */}
               <div className="relative h-44 overflow-hidden">
                 <div className="absolute inset-0 landing-grid opacity-60" />
-                <div className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent animate-scan-line" aria-hidden="true" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14" aria-hidden="true">
+                <div
+                  className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent animate-scan-line"
+                  aria-hidden="true"
+                />
+                <div
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14"
+                  aria-hidden="true"
+                >
                   <span className="absolute inset-0 rounded-full border border-emerald-400/40 animate-radar-ping" />
-                  <span className="absolute inset-0 rounded-full border border-emerald-400/25 animate-radar-ping" style={{ animationDelay: '1.2s' }} />
+                  <span
+                    className="absolute inset-0 rounded-full border border-emerald-400/25 animate-radar-ping"
+                    style={{ animationDelay: '1.2s' }}
+                  />
                   <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-[0_0_16px_rgba(16,185,129,0.8)]" />
                 </div>
-                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 220" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M40 180 C 120 150, 160 90, 240 110 S 360 60, 380 50" stroke="url(#route-grad-dk)" strokeWidth="1.5" className="dash-flow" />
+                <svg
+                  className="absolute inset-0 w-full h-full"
+                  viewBox="0 0 400 220"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M40 180 C 120 150, 160 90, 240 110 S 360 60, 380 50"
+                    stroke="url(#route-grad-dk)"
+                    strokeWidth="1.5"
+                    className="dash-flow"
+                  />
                   <circle cx="40" cy="180" r="3" fill="#10b981" />
                   <circle cx="380" cy="50" r="3" fill="#6B7280" />
                   <defs>
@@ -220,25 +322,32 @@ export default function LoginPage() {
                   </defs>
                 </svg>
                 <div className="absolute top-3 left-3 px-2.5 py-1.5 rounded-lg bg-mag-bg/80 border-mag-border/50 backdrop-blur-md">
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-dim">6.5244° N, 3.3792° E</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-dim">
+                    6.5244° N, 3.3792° E
+                  </span>
                 </div>
                 <div className="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-lg bg-mag-bg/80 border-mag-border/50 backdrop-blur-md flex items-center gap-1.5">
                   <MapPin size={12} className="text-mag-text-muted" />
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-dim">12 m · 38 km/h</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-dim">
+                    12 m · 38 km/h
+                  </span>
                 </div>
               </div>
-
               {/* Readouts */}
               <div className="grid grid-cols-3 gap-px bg-mag-surface border-t border-mag-border/50">
                 <div className="bg-mag-surface px-4 py-3">
-                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">THREAT</div>
+                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">
+                    THREAT
+                  </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]" />
                     <span className="text-mag-text-dim text-sm font-bold font-mono">SAFE</span>
                   </div>
                 </div>
                 <div className="bg-mag-surface px-4 py-3">
-                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">SENTINEL</div>
+                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">
+                    SENTINEL
+                  </div>
                   <div className="flex items-center gap-2">
                     <span className="text-mag-text text-sm font-bold font-mono">12</span>
                     <div className="flex-1 h-1 rounded-full border-mag-border/50 overflow-hidden">
@@ -247,21 +356,25 @@ export default function LoginPage() {
                   </div>
                 </div>
                 <div className="bg-mag-surface px-4 py-3">
-                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">EVIDENCE</div>
+                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">
+                    EVIDENCE
+                  </div>
                   <div className="flex items-center gap-1.5">
                     <Camera size={12} className="text-mag-text-muted" />
                     <span className="text-mag-text-dim text-sm font-bold font-mono">3 files</span>
                   </div>
                 </div>
               </div>
-
               {/* Live ticker */}
               <div className="border-t border-mag-border/50 bg-mag-surface/25 overflow-hidden h-7">
                 <div className="ticker-scroll">
                   {[0, 1].map((copy) => (
                     <div key={copy}>
                       {TICKER_LINES.map((line) => (
-                        <div key={`${copy}-${line}`} className="px-4 py-1 text-[11px] font-mono text-mag-text-muted tracking-wider whitespace-nowrap leading-[18px]">
+                        <div
+                          key={`${copy}-${line}`}
+                          className="px-4 py-1 text-[11px] font-mono text-mag-text-muted tracking-wider whitespace-nowrap leading-[18px]"
+                        >
                           <span className="text-emerald-500 mr-1.5">▸</span>
                           {line}
                         </div>
@@ -278,26 +391,42 @@ export default function LoginPage() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
                 <span className="relative inline-flex rounded-full w-2 h-2 bg-emerald-500" />
               </span>
-              <span className="text-[11px] font-mono font-bold text-mag-text-dim">Galaxy S24 · Demo device</span>
+              <span className="text-[11px] font-mono font-bold text-mag-text-dim">
+                Galaxy S24 · Demo device
+              </span>
             </div>
-            <div className="absolute -bottom-4 -left-3 sm:-left-6 px-3.5 py-2 rounded-xl border-mag-border/50 bg-mag-surface shadow-xl shadow-black/50 animate-float-slow flex items-center gap-2" style={{ animationDelay: '-2.5s' }}>
+            <div
+              className="absolute -bottom-4 -left-3 sm:-left-6 px-3.5 py-2 rounded-xl border-mag-border/50 bg-mag-surface shadow-xl shadow-black/50 animate-float-slow flex items-center gap-2"
+              style={{ animationDelay: '-2.5s' }}
+            >
               <span className="w-4 h-4 rounded-full bg-emerald-500/[0.1] border border-emerald-500/20 flex items-center justify-center">
                 <Check size={12} className="text-emerald-400" />
               </span>
-              <span className="text-[11px] font-mono font-bold text-mag-text-dim">Recovery enabled</span>
+              <span className="text-[11px] font-mono font-bold text-mag-text-dim">
+                Recovery enabled
+              </span>
             </div>
           </div>
         </div>
 
         {/* Right — Form */}
         <div className="flex items-center justify-center px-5 sm:px-8 py-14">
-          <div className={cn('w-full max-w-md transition-all duration-700', mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4')}>
+          <div
+            className={cn(
+              'w-full max-w-md transition-all duration-700',
+              mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
+            )}
+          >
             {/* Mobile brand */}
             <Link href="/" className="lg:hidden inline-flex items-center gap-2.5 mb-10">
               <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
               <div className="leading-none">
-                <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
+                <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">
+                  MAGNEETAR
+                </div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">
+                  COMMAND CENTER
+                </div>
               </div>
             </Link>
 
@@ -308,9 +437,13 @@ export default function LoginPage() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
                   <span className="relative inline-flex rounded-full w-1.5 h-1.5 bg-emerald-500" />
                 </span>
-                <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">SECURE ACCESS</span>
+                <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">
+                  SECURE ACCESS
+                </span>
               </div>
-              <h2 className="text-2xl font-display font-extrabold tracking-tight text-mag-text">Welcome back</h2>
+              <h2 className="text-2xl font-display font-extrabold tracking-tight text-mag-text">
+                Welcome back
+              </h2>
               <p className="mt-2 text-mag-text-muted text-sm">
                 Sign in to access your command center.
               </p>
@@ -330,19 +463,28 @@ export default function LoginPage() {
                         <ShieldCheck size={18} className="text-emerald-400" />
                       </div>
                       <div>
-                        <h3 className="text-[15px] font-display font-extrabold tracking-tight text-mag-text">Two-factor authentication</h3>
-                        <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5">SECOND FACTOR REQUIRED</div>
+                        <h3 className="text-[15px] font-display font-extrabold tracking-tight text-mag-text">
+                          Two-factor authentication
+                        </h3>
+                        <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5">
+                          SECOND FACTOR REQUIRED
+                        </div>
                       </div>
                     </div>
                     <p className="text-[12px] text-mag-text-muted leading-relaxed mb-6">
                       Enter the 6-digit code from your authenticator app
-                      <span className="block mt-1 text-mag-text-muted font-mono text-[11px]">for {email}</span>
+                      <span className="block mt-1 text-mag-text-muted font-mono text-[11px]">
+                        for {email}
+                      </span>
                     </p>
 
                     <form onSubmit={handleTwoFactorSubmit} noValidate>
                       <div className="space-y-4">
                         <div className="space-y-1.5">
-                          <label htmlFor="login-2fa-code" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                          <label
+                            htmlFor="login-2fa-code"
+                            className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold"
+                          >
                             Authenticator code
                           </label>
                           <input
@@ -353,20 +495,30 @@ export default function LoginPage() {
                             value={code}
                             onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                             placeholder="000000"
-                            className={cn('mag-field-strong pl-4 text-center tracking-[0.5em] font-mono text-lg', 'text-lg')}
+                            className={cn(
+                              'mag-field-strong pl-4 text-center tracking-[0.5em] font-mono text-lg',
+                              'text-lg',
+                            )}
                             autoFocus
                           />
                         </div>
 
                         {error && (
-                          <div key={error} className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake" role="alert">
+                          <div
+                            key={error}
+                            className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake"
+                            role="alert"
+                          >
                             <AlertCircle size={14} className="shrink-0" aria-hidden="true" />
                             <span>{error}</span>
                           </div>
                         )}
 
-                        <button type="submit" disabled={loading}
-                          className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-mag-primary text-white shadow-glow-md hover:bg-mag-primary-dim hover:shadow-glow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden">
+                        <button
+                          type="submit"
+                          disabled={loading}
+                          className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-mag-primary text-white shadow-glow-md hover:bg-mag-primary-dim hover:shadow-glow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden"
+                        >
                           {loading ? (
                             <span className="flex items-center justify-center gap-2.5">
                               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
@@ -380,8 +532,17 @@ export default function LoginPage() {
                           )}
                         </button>
 
-                        <button type="button" onClick={() => { setStep2fa(false); setTwoFactorToken(''); setCode(''); setError(''); }} disabled={loading}
-                          className="w-full py-2 text-[11px] font-mono font-bold uppercase tracking-wider text-mag-text-muted hover:text-mag-text transition-colors">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setStep2fa(false);
+                            setTwoFactorToken('');
+                            setCode('');
+                            setError('');
+                          }}
+                          disabled={loading}
+                          className="w-full py-2 text-[11px] font-mono font-bold uppercase tracking-wider text-mag-text-muted hover:text-mag-text transition-colors"
+                        >
                           ← Back to sign in
                         </button>
                       </div>
@@ -390,20 +551,48 @@ export default function LoginPage() {
                 ) : (
                   <>
                     {/* Mode toggle */}
-                    <div role="group" aria-label="Login mode" className="relative flex bg-mag-surface rounded-xl p-1 mb-7 border-mag-border/50">
+                    <div
+                      role="group"
+                      aria-label="Login mode"
+                      className="relative flex bg-mag-surface rounded-xl p-1 mb-7 border-mag-border/50"
+                    >
                       <div
                         aria-hidden="true"
                         className={cn(
                           'absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-mag-surface-raised border-mag-border shadow-sm transition-transform duration-300 ease-out',
-                          mode === 'apikey' ? 'translate-x-full' : 'translate-x-0'
+                          mode === 'apikey' ? 'translate-x-full' : 'translate-x-0',
                         )}
                       />
-                      <button type="button" aria-pressed={mode === 'account'} onClick={() => { setMode('account'); setError(''); }}
-                        className={cn('relative flex-1 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 font-mono', mode === 'account' ? 'text-mag-text' : 'text-mag-text-muted hover:text-mag-text-dim')}>
+                      <button
+                        type="button"
+                        aria-pressed={mode === 'account'}
+                        onClick={() => {
+                          setMode('account');
+                          setError('');
+                        }}
+                        className={cn(
+                          'relative flex-1 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 font-mono',
+                          mode === 'account'
+                            ? 'text-mag-text'
+                            : 'text-mag-text-muted hover:text-mag-text-dim',
+                        )}
+                      >
                         Account
                       </button>
-                      <button type="button" aria-pressed={mode === 'apikey'} onClick={() => { setMode('apikey'); setError(''); }}
-                        className={cn('relative flex-1 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 font-mono', mode === 'apikey' ? 'text-mag-text' : 'text-mag-text-muted hover:text-mag-text-dim')}>
+                      <button
+                        type="button"
+                        aria-pressed={mode === 'apikey'}
+                        onClick={() => {
+                          setMode('apikey');
+                          setError('');
+                        }}
+                        className={cn(
+                          'relative flex-1 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 font-mono',
+                          mode === 'apikey'
+                            ? 'text-mag-text'
+                            : 'text-mag-text-muted hover:text-mag-text-dim',
+                        )}
+                      >
                         API Key
                       </button>
                     </div>
@@ -413,26 +602,66 @@ export default function LoginPage() {
                         {mode === 'account' ? (
                           <>
                             <div className="space-y-1.5">
-                              <label htmlFor="login-email" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">Email</label>
+                              <label
+                                htmlFor="login-email"
+                                className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold"
+                              >
+                                Email
+                              </label>
                               <div className="relative">
-                                <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
-                                <input id="login-email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                                  placeholder="you@example.com" autoComplete="email" className={inputClass} />
+                                <Mail
+                                  size={14}
+                                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none"
+                                />
+                                <input
+                                  id="login-email"
+                                  name="email"
+                                  type="email"
+                                  value={email}
+                                  onChange={(e) => setEmail(e.target.value)}
+                                  placeholder="you@example.com"
+                                  autoComplete="email"
+                                  className={inputClass}
+                                />
                               </div>
                             </div>
 
                             <div className="space-y-1.5">
                               <div className="flex items-center justify-between">
-                                <label htmlFor="login-password" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">Password</label>
-                                <Link href="/forgot-password" className="text-[11px] font-mono text-mag-text-muted hover:text-mag-text font-bold transition-colors">Forgot password?</Link>
+                                <label
+                                  htmlFor="login-password"
+                                  className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold"
+                                >
+                                  Password
+                                </label>
+                                <Link
+                                  href="/forgot-password"
+                                  className="text-[11px] font-mono text-mag-text-muted hover:text-mag-text font-bold transition-colors"
+                                >
+                                  Forgot password?
+                                </Link>
                               </div>
                               <div className="relative">
-                                <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
-                                <input id="login-password" name="password" type={showPassword ? 'text' : 'password'} value={password}
-                                  onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password"
-                                  className={cn(inputClass, 'pr-11')} />                                  <button type="button" onClick={() => setShowPassword((v) => !v)}
+                                <Lock
+                                  size={14}
+                                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none"
+                                />
+                                <input
+                                  id="login-password"
+                                  name="password"
+                                  type={showPassword ? 'text' : 'password'}
+                                  value={password}
+                                  onChange={(e) => setPassword(e.target.value)}
+                                  placeholder="Enter your password"
+                                  autoComplete="current-password"
+                                  className={cn(inputClass, 'pr-11')}
+                                />{' '}
+                                <button
+                                  type="button"
+                                  onClick={() => setShowPassword((v) => !v)}
                                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                                  className="absolute right-3 top-1/2 -translate-y-1/2 text-mag-text-muted hover:text-mag-text transition-colors">
+                                  className="absolute right-3 top-1/2 -translate-y-1/2 text-mag-text-muted hover:text-mag-text transition-colors"
+                                >
                                   {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
                                 </button>
                               </div>
@@ -440,24 +669,47 @@ export default function LoginPage() {
                           </>
                         ) : (
                           <div className="space-y-1.5">
-                            <label htmlFor="api-key-input" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">API Key</label>
+                            <label
+                              htmlFor="api-key-input"
+                              className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold"
+                            >
+                              API Key
+                            </label>
                             <div className="relative">
-                              <KeyRound size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
-                              <input id="api-key-input" name="apiKey" type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)}
-                                placeholder="Enter your master API key" autoComplete="off" className={inputClass} />
+                              <KeyRound
+                                size={14}
+                                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none"
+                              />
+                              <input
+                                id="api-key-input"
+                                name="apiKey"
+                                type="password"
+                                value={apiKey}
+                                onChange={(e) => setApiKey(e.target.value)}
+                                placeholder="Enter your master API key"
+                                autoComplete="off"
+                                className={inputClass}
+                              />
                             </div>
                           </div>
                         )}
 
                         {error && (
-                          <div key={error} className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake" role="alert">
+                          <div
+                            key={error}
+                            className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake"
+                            role="alert"
+                          >
                             <AlertCircle size={14} className="shrink-0" aria-hidden="true" />
                             <span>{error}</span>
                           </div>
                         )}
 
-                        <button type="submit" disabled={loading}
-                          className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-mag-primary text-white shadow-glow-md hover:bg-mag-primary-dim hover:shadow-glow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden">
+                        <button
+                          type="submit"
+                          disabled={loading}
+                          className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-mag-primary text-white shadow-glow-md hover:bg-mag-primary-dim hover:shadow-glow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden"
+                        >
                           <span className="absolute inset-y-0 -left-full w-1/2 bg-white/15 blur-md animate-shimmer" />
                           <span className="relative flex items-center justify-center gap-2.5">
                             {loading ? (
@@ -468,7 +720,10 @@ export default function LoginPage() {
                             ) : (
                               <>
                                 <span>Sign In</span>
-                                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                                <ArrowRight
+                                  size={14}
+                                  className="transition-transform group-hover:translate-x-0.5"
+                                />
                               </>
                             )}
                           </span>
@@ -483,7 +738,10 @@ export default function LoginPage() {
             {/* Signup prompt */}
             <p className="mt-7 text-center text-[13px] text-mag-text-muted">
               New to Magneetar?{' '}
-              <Link href="/signup" className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">
+              <Link
+                href="/signup"
+                className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+              >
                 Create an account
               </Link>
             </p>
@@ -497,7 +755,9 @@ export default function LoginPage() {
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted">
                   <item.icon size={12} />
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted">{item.label}</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted">
+                    {item.label}
+                  </span>
                 </div>
               ))}
             </div>

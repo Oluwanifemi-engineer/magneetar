@@ -18,10 +18,14 @@ interface CommandButtonProps {
 
 // Premium dark theme — bigger targets, smoother hover, stronger micro-interactions
 const TONE_STYLES: Record<CommandTone, string> = {
-  primary: 'border-emerald-500/15 text-emerald-400 hover:bg-emerald-500/12 hover:text-emerald-300 hover:border-emerald-500/30 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]',
-  accent: 'border-blue-500/15 text-blue-400 hover:bg-blue-500/12 hover:text-blue-300 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.1)]',
-  warning: 'border-amber-500/15 text-amber-400 hover:bg-amber-500/12 hover:text-amber-300 hover:border-amber-500/30 hover:shadow-[0_0_20px_rgba(245,158,11,0.1)]',
-  danger: 'border-red-500/15 text-red-400 hover:bg-red-500/12 hover:text-red-300 hover:border-red-500/30 hover:shadow-[0_0_20px_rgba(239,68,68,0.1)]',
+  primary:
+    'border-emerald-500/15 text-emerald-400 hover:bg-emerald-500/12 hover:text-emerald-300 hover:border-emerald-500/30 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]',
+  accent:
+    'border-blue-500/15 text-blue-400 hover:bg-blue-500/12 hover:text-blue-300 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.1)]',
+  warning:
+    'border-amber-500/15 text-amber-400 hover:bg-amber-500/12 hover:text-amber-300 hover:border-amber-500/30 hover:shadow-[0_0_20px_rgba(245,158,11,0.1)]',
+  danger:
+    'border-red-500/15 text-red-400 hover:bg-red-500/12 hover:text-red-300 hover:border-red-500/30 hover:shadow-[0_0_20px_rgba(239,68,68,0.1)]',
 };
 
 const TONE_ICON_BG: Record<CommandTone, string> = {
@@ -57,11 +61,13 @@ export function CommandButton({
       {loading ? (
         <div className="w-8 h-8 rounded-full border-2 border-current border-t-transparent animate-spin" />
       ) : (
-        <div className={cn(
-          'w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200',
-          'group-hover:scale-110 group-hover:rotate-3',
-          TONE_ICON_BG[tone],
-        )}>
+        <div
+          className={cn(
+            'w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200',
+            'group-hover:scale-110 group-hover:rotate-3',
+            TONE_ICON_BG[tone],
+          )}
+        >
           <Icon size={18} />
         </div>
       )}

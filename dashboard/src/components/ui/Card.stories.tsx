@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { Card } from "./Card";
+import type { Meta, StoryObj } from '@storybook/react';
+import { Card } from './Card';
 
 /**
  * Card component for Magneetar dashboard.
@@ -14,26 +14,26 @@ import { Card } from "./Card";
  * ```
  */
 const meta = {
-  title: "UI/Card",
+  title: 'UI/Card',
   component: Card,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
     variant: {
-      control: "select",
-      options: ["default", "elevated", "outlined", "interactive"],
-      description: "Visual style of the card",
+      control: 'select',
+      options: ['default', 'elevated', 'outlined', 'interactive'],
+      description: 'Visual style of the card',
     },
     padding: {
-      control: "select",
-      options: ["none", "sm", "md", "lg"],
-      description: "Internal padding",
+      control: 'select',
+      options: ['none', 'sm', 'md', 'lg'],
+      description: 'Internal padding',
     },
     hoverable: {
-      control: "boolean",
-      description: "Whether the card responds to hover",
+      control: 'boolean',
+      description: 'Whether the card responds to hover',
     },
   },
 } satisfies Meta<typeof Card>;
@@ -46,7 +46,7 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   args: {
-    children: "This is a basic card with some content inside.",
+    children: 'This is a basic card with some content inside.',
   },
 };
 
@@ -55,16 +55,12 @@ export const Default: Story = {
  */
 export const WithTitle: Story = {
   args: {
-    title: "Device Status",
-    subtitle: "Last seen 5 minutes ago",
+    title: 'Device Status',
+    subtitle: 'Last seen 5 minutes ago',
     children: (
       <div className="space-y-2">
-        <p className="text-sm text-muted-foreground">
-          Battery: 85% • Signal: Strong
-        </p>
-        <p className="text-sm text-muted-foreground">
-          Location: Lagos, Nigeria
-        </p>
+        <p className="text-sm text-muted-foreground">Battery: 85% • Signal: Strong</p>
+        <p className="text-sm text-muted-foreground">Location: Lagos, Nigeria</p>
       </div>
     ),
   },
@@ -75,9 +71,9 @@ export const WithTitle: Story = {
  */
 export const Elevated: Story = {
   args: {
-    title: "Elevated Card",
-    variant: "elevated",
-    children: "This card has a shadow elevation effect.",
+    title: 'Elevated Card',
+    variant: 'elevated',
+    children: 'This card has a shadow elevation effect.',
   },
 };
 
@@ -86,9 +82,9 @@ export const Elevated: Story = {
  */
 export const Outlined: Story = {
   args: {
-    title: "Outlined Card",
-    variant: "outlined",
-    children: "This card has a visible border.",
+    title: 'Outlined Card',
+    variant: 'outlined',
+    children: 'This card has a visible border.',
   },
 };
 
@@ -97,10 +93,10 @@ export const Outlined: Story = {
  */
 export const Interactive: Story = {
   args: {
-    title: "Interactive Card",
-    variant: "interactive",
+    title: 'Interactive Card',
+    variant: 'interactive',
     hoverable: true,
-    children: "Hover over me to see the effect!",
+    children: 'Hover over me to see the effect!',
   },
 };
 
@@ -109,8 +105,8 @@ export const Interactive: Story = {
  */
 export const NoPadding: Story = {
   args: {
-    title: "No Padding",
-    padding: "none",
+    title: 'No Padding',
+    padding: 'none',
     children: (
       <div className="bg-gradient-to-r from-blue-500 to-purple-500 p-4 text-white">
         Full-bleed content with custom padding
@@ -171,9 +167,7 @@ export const AlertCard: Story = {
           <p className="text-sm text-muted-foreground mt-1">
             Device moved outside safe zone at 14:32 UTC
           </p>
-          <p className="text-xs text-muted-foreground mt-2">
-            Location: Victoria Island, Lagos
-          </p>
+          <p className="text-xs text-muted-foreground mt-2">Location: Victoria Island, Lagos</p>
         </div>
       </div>
     </Card>

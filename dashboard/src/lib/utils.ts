@@ -61,7 +61,7 @@ export function cn(...inputs: ClassValue[]) {
  * model, and only fall back to a generic label.
  */
 export function deviceDisplayName(
-  device: { alias?: string | null; model?: string | null } | null | undefined
+  device: { alias?: string | null; model?: string | null } | null | undefined,
 ): string {
   if (!device) return 'Device';
   if (device.alias && device.alias.trim()) return device.alias;
@@ -96,11 +96,14 @@ export function parseTimestamp(ts: string | null | undefined): Date | null {
  * `loc.timestamp` directly was undefined → "Invalid Date".
  */
 export function locationTimestamp(
-  loc: {
-    timestamp?: string | null;
-    server_timestamp?: string | null;
-    device_timestamp?: string | null;
-  } | null | undefined
+  loc:
+    | {
+        timestamp?: string | null;
+        server_timestamp?: string | null;
+        device_timestamp?: string | null;
+      }
+    | null
+    | undefined,
 ): string | null {
   if (!loc) return null;
   return loc.server_timestamp || loc.device_timestamp || loc.timestamp || null;
@@ -160,11 +163,16 @@ export const LIVE_FIX_GOOD_ACCURACY_M = 100;
 export const LIVE_FIX_FRESH_WINDOW_MS = 15 * 60 * 1000;
 
 /** True when a fix is trustworthy enough to move the live pin. */
-export function isGoodLocationFix(loc: {
-  confidence_level?: string | null;
-  accuracy_horizontal?: number | null;
-  accuracy?: number | null;
-} | null | undefined): boolean {
+export function isGoodLocationFix(
+  loc:
+    | {
+        confidence_level?: string | null;
+        accuracy_horizontal?: number | null;
+        accuracy?: number | null;
+      }
+    | null
+    | undefined,
+): boolean {
   if (!loc) return false;
   const conf = (loc.confidence_level || '').toUpperCase();
   if (conf === 'HIGH' || conf === 'MEDIUM') return true;
@@ -194,25 +202,18 @@ export function pickLiveLocation(locations: Location[]): Location | null {
 
 // ─── Distance Utilities ──────────────────────────────────────────────────────
 
-export function calculateDistance(
-  lat1: number, lng1: number,
-  lat2: number, lng2: number
-): number {
+export function calculateDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 6371000; // Earth's radius in meters
   const dLat = toRad(lat2 - lat1);
   const dLng = toRad(lng2 - lng1);
   const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-    Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 }
 
-export function calculateBearing(
-  lat1: number, lng1: number,
-  lat2: number, lng2: number
-): number {
+export function calculateBearing(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const dLng = toRad(lng2 - lng1);
   const y = Math.sin(dLng) * Math.cos(toRad(lat2));
   const x =
@@ -248,9 +249,7 @@ export function formatCoordinate(value: number, type: 'lat' | 'lng'): string {
   const deg = Math.floor(abs);
   const min = Math.floor((abs - deg) * 60);
   const sec = ((abs - deg - min / 60) * 3600).toFixed(1);
-  const dir = type === 'lat'
-    ? (value >= 0 ? 'N' : 'S')
-    : (value >= 0 ? 'E' : 'W');
+  const dir = type === 'lat' ? (value >= 0 ? 'N' : 'S') : value >= 0 ? 'E' : 'W';
   return `${deg}°${min}'${sec}"${dir}`;
 }
 
@@ -264,7 +263,7 @@ export function openGoogleMapsDirections(
   destLat: number,
   destLng: number,
   originLat?: number,
-  originLng?: number
+  originLng?: number,
 ): void {
   let url: string;
   if (originLat !== undefined && originLng !== undefined) {

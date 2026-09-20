@@ -1,7 +1,13 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, SelectHTMLAttributes, forwardRef } from 'react';
+import {
+  ReactNode,
+  ButtonHTMLAttributes,
+  InputHTMLAttributes,
+  SelectHTMLAttributes,
+  forwardRef,
+} from 'react';
 import { Loader2 } from 'lucide-react';
 
 /**
@@ -80,7 +86,14 @@ export const MagButton = forwardRef<HTMLButtonElement, MagButtonProps>(
     return (
       <button
         ref={ref}
-        className={cn(base, variants[variant], sizes[size], state, fullWidth && 'w-full', className)}
+        className={cn(
+          base,
+          variants[variant],
+          sizes[size],
+          state,
+          fullWidth && 'w-full',
+          className,
+        )}
         disabled={disabled || loading}
         {...props}
       >
@@ -124,7 +137,9 @@ export const MagInput = forwardRef<HTMLInputElement, MagInputProps>(
           id={inputId}
           className={cn(
             'mag-field',
-            variant === 'danger' && !error && 'border-red-500/40 bg-red-500/5 focus:border-red-500/60',
+            variant === 'danger' &&
+              !error &&
+              'border-red-500/40 bg-red-500/5 focus:border-red-500/60',
             error && 'border-red-500/60 bg-red-500/10 focus:border-red-500/80',
             className,
           )}
@@ -298,7 +313,12 @@ export const MagRow = function MagRow({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & { align?: 'left' | 'between' | 'center' }) {
-  const alignClass = align === 'between' ? 'justify-between' : align === 'center' ? 'justify-center' : 'justify-start';
+  const alignClass =
+    align === 'between'
+      ? 'justify-between'
+      : align === 'center'
+        ? 'justify-center'
+        : 'justify-start';
   return (
     <div className={cn('mag-row', alignClass, className)} {...props}>
       {children}

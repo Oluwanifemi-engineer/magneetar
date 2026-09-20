@@ -102,7 +102,13 @@ describe('GeofencePanel — zone policy UI', () => {
   it('renders existing zones with their auto-action policy', async () => {
     mockZones = [
       baseZone(),
-      baseZone({ id: 2, name: 'School', is_safe_zone: false, auto_action: 'siren', radius_meters: 500 }),
+      baseZone({
+        id: 2,
+        name: 'School',
+        is_safe_zone: false,
+        auto_action: 'siren',
+        radius_meters: 500,
+      }),
       baseZone({ id: 3, name: 'Office', auto_action: null }),
     ];
     render(<GeofencePanel />);

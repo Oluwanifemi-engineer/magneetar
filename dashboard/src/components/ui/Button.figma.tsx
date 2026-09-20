@@ -13,81 +13,83 @@
  *   3. View in Figma: Components panel shows connected code
  */
 
-import figma from "@figma/code-connect";
-import { Button } from "./Button";
+import figma from '@figma/code-connect';
+import { Button } from './Button';
 
 /**
  * Connect Figma Button component to React Button component
  */
-export const ButtonConnect = figma(
-  "<Button>"
-)
-  .displayName("Button")
-  .description("Interactive button component for user actions")
+export const ButtonConnect = figma('<Button>')
+  .displayName('Button')
+  .description('Interactive button component for user actions')
 
   // Link to Figma component
-  .link("https://www.figma.com/file/YOUR_FIGMA_FILE/Button?node-id=1-2")
+  .link('https://www.figma.com/file/YOUR_FIGMA_FILE/Button?node-id=1-2')
 
   // Map Figma properties to React props
   .props({
     // Variant mapping
-    variant: figma.enum("variant", {
-      "Primary": "primary",
-      "Secondary": "secondary",
-      "Danger": "danger",
-      "Ghost": "ghost",
-      "Outline": "outline",
-    }).default("primary"),
+    variant: figma
+      .enum('variant', {
+        Primary: 'primary',
+        Secondary: 'secondary',
+        Danger: 'danger',
+        Ghost: 'ghost',
+        Outline: 'outline',
+      })
+      .default('primary'),
 
     // Size mapping
-    size: figma.enum("size", {
-      "Small": "sm",
-      "Medium": "md",
-      "Large": "lg",
-    }).default("md"),
+    size: figma
+      .enum('size', {
+        Small: 'sm',
+        Medium: 'md',
+        Large: 'lg',
+      })
+      .default('md'),
 
     // Text content
-    children: figma.string("label").default("Button"),
+    children: figma.string('label').default('Button'),
 
     // Boolean props
-    disabled: figma.boolean("disabled").default(false),
-    loading: figma.boolean("loading").default(false),
-    fullWidth: figma.boolean("fullWidth").default(false),
+    disabled: figma.boolean('disabled').default(false),
+    loading: figma.boolean('loading').default(false),
+    fullWidth: figma.boolean('fullWidth').default(false),
 
     // Click handler
-    onClick: figma.function("onClick", () => {
-      console.log("Button clicked");
+    onClick: figma.function('onClick', () => {
+      console.log('Button clicked');
     }),
   })
 
   // Example variants
-  .variant("Primary", {
-    variant: "primary",
-    children: "Primary Button",
+  .variant('Primary', {
+    variant: 'primary',
+    children: 'Primary Button',
   })
-  .variant("Secondary", {
-    variant: "secondary",
-    children: "Secondary Button",
+  .variant('Secondary', {
+    variant: 'secondary',
+    children: 'Secondary Button',
   })
-  .variant("Danger", {
-    variant: "danger",
-    children: "Delete",
+  .variant('Danger', {
+    variant: 'danger',
+    children: 'Delete',
   })
-  .variant("Small", {
-    size: "sm",
-    children: "Small",
+  .variant('Small', {
+    size: 'sm',
+    children: 'Small',
   })
-  .variant("Large", {
-    size: "lg",
-    children: "Large",
+  .variant('Large', {
+    size: 'lg',
+    children: 'Large',
   })
-  .variant("Disabled", {
+  .variant('Disabled', {
     disabled: true,
-    children: "Disabled",
+    children: 'Disabled',
   })
-  .variant("Loading", {
+  .variant('Loading', {
     loading: true,
-    children: "Loading...",
+    children: 'Loading...',
   });
 
 export default ButtonConnect;

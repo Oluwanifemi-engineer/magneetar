@@ -21,8 +21,14 @@ test.describe('Command Execution', () => {
   test.beforeEach(async ({ page }) => {
     // Login before each test
     await page.goto('/login');
-    await page.fill('input[type="email"], input[name="email"]', process.env.TEST_USER_EMAIL || 'test@example.com');
-    await page.fill('input[type="password"], input[name="password"]', process.env.TEST_USER_PASSWORD || 'TestPassword123!');
+    await page.fill(
+      'input[type="email"], input[name="email"]',
+      process.env.TEST_USER_EMAIL || 'test@example.com',
+    );
+    await page.fill(
+      'input[type="password"], input[name="password"]',
+      process.env.TEST_USER_PASSWORD || 'TestPassword123!',
+    );
     await page.click('button[type="submit"]');
     await expect(page).toHaveURL(/.*dashboard/);
   });
@@ -140,8 +146,14 @@ test.describe('Evidence Capture', () => {
   test.beforeEach(async ({ page }) => {
     // Login before each test
     await page.goto('/login');
-    await page.fill('input[type="email"], input[name="email"]', process.env.TEST_USER_EMAIL || 'test@example.com');
-    await page.fill('input[type="password"], input[name="password"]', process.env.TEST_USER_PASSWORD || 'TestPassword123!');
+    await page.fill(
+      'input[type="email"], input[name="email"]',
+      process.env.TEST_USER_EMAIL || 'test@example.com',
+    );
+    await page.fill(
+      'input[type="password"], input[name="password"]',
+      process.env.TEST_USER_PASSWORD || 'TestPassword123!',
+    );
     await page.click('button[type="submit"]');
     await expect(page).toHaveURL(/.*dashboard/);
   });
@@ -194,7 +206,9 @@ test.describe('Evidence Capture', () => {
 
       // Generate PDF button should be visible
       try {
-        await expect(page.locator('button:has-text("Generate PDF"), [data-testid="generate-pdf"]')).toBeVisible();
+        await expect(
+          page.locator('button:has-text("Generate PDF"), [data-testid="generate-pdf"]'),
+        ).toBeVisible();
       } catch (e) {
         // Feature may not be available yet
       }

@@ -69,11 +69,16 @@ async function tinyText(page: Page): Promise<TinyText[]> {
       const rect = el.getBoundingClientRect();
       if (rect.width < 1 || rect.height < 1) continue;
       const cs = getComputedStyle(el);
-      if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) === 0) continue;
+      if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) === 0)
+        continue;
       if (el.closest('[aria-hidden="true"]')) continue;
       const px = parseFloat(cs.fontSize);
       if (px < floor) {
-        out.push({ px, text: text.slice(0, 40), cls: (el.getAttribute('class') || '').slice(0, 50) });
+        out.push({
+          px,
+          text: text.slice(0, 40),
+          cls: (el.getAttribute('class') || '').slice(0, 50),
+        });
       }
     }
     return out;
@@ -135,7 +140,10 @@ test.describe('Design system (rendered)', () => {
           sessionStorage.setItem('mt_server_url', url);
           localStorage.setItem(
             'magneetar-storage',
-            JSON.stringify({ state: { serverUrl: url, apiKey: t, isAuthenticated: true, sidebarOpen: true }, version: 0 }),
+            JSON.stringify({
+              state: { serverUrl: url, apiKey: t, isAuthenticated: true, sidebarOpen: true },
+              version: 0,
+            }),
           );
         },
         { t: token, url: apiUrl },

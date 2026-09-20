@@ -31,29 +31,47 @@ export default function HomePage() {
         <Hero authed={authed} />
 
         {/* 2. Product screenshots — what it looks like (honest, not mockups) */}
-        <Reveal><ProductShowcase /></Reveal>
+        <Reveal>
+          <ProductShowcase />
+        </Reveal>
 
         {/* 3. Comparison — why it's better than alternatives */}
-        <Reveal><ComparisonTable /></Reveal>
+        <Reveal>
+          <ComparisonTable />
+        </Reveal>
 
         {/* 4. Social proof — verifiable claims, not fictional testimonials */}
-        <Reveal><SocialProof /></Reveal>
+        <Reveal>
+          <SocialProof />
+        </Reveal>
 
         {/* 5. Built for Africa — the problem */}
-        <Reveal><Africa /></Reveal>
+        <Reveal>
+          <Africa />
+        </Reveal>
 
         {/* 6. Our Story — why this was built */}
-        <Reveal><OurStory /></Reveal>
+        <Reveal>
+          <OurStory />
+        </Reveal>
 
         {/* 7. Features — what it does */}
-        <Reveal><Features /></Reveal>
+        <Reveal>
+          <Features />
+        </Reveal>
 
         {/* 8. Security — how it's protected */}
-        <Reveal><Security /></Reveal>
+        <Reveal>
+          <Security />
+        </Reveal>
 
         {/* 9. Pricing → CTA → Footer */}
-        <Reveal><Pricing authed={authed} /></Reveal>
-        <Reveal><CTA authed={authed} /></Reveal>
+        <Reveal>
+          <Pricing authed={authed} />
+        </Reveal>
+        <Reveal>
+          <CTA authed={authed} />
+        </Reveal>
       </main>
       <Footer />
     </div>

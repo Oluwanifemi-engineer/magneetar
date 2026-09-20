@@ -55,7 +55,9 @@ test.describe('Settings Management', () => {
     await page.click('button:has-text("Edit Profile"), [data-testid="edit-profile"]');
 
     // Edit form should be visible
-    await expect(page.locator('input[name="display-name"], input[placeholder*="name"]')).toBeVisible();
+    await expect(
+      page.locator('input[name="display-name"], input[placeholder*="name"]'),
+    ).toBeVisible();
 
     // Update display name
     await page.fill('input[name="display-name"], input[placeholder*="name"]', 'Test User Updated');
@@ -84,7 +86,9 @@ test.describe('Settings Management', () => {
       await page.click('button:has-text("Enable 2FA"), [data-testid="enable-2fa"]');
 
       // 2FA setup should start (QR code or manual entry)
-      await expect(page.locator('[data-testid="2fa-setup"], .2fa-setup, text=Scan QR')).toBeVisible();
+      await expect(
+        page.locator('[data-testid="2fa-setup"], .2fa-setup, text=Scan QR'),
+      ).toBeVisible();
     } catch (e) {
       // 2FA may already be enabled or not available
     }
@@ -99,7 +103,9 @@ test.describe('Settings Management', () => {
       await page.click('button:has-text("Notifications"), a:has-text("Notifications")');
 
       // Notification preferences should be visible
-      await expect(page.locator('[data-testid="notification-settings"], .notification-settings')).toBeVisible();
+      await expect(
+        page.locator('[data-testid="notification-settings"], .notification-settings'),
+      ).toBeVisible();
     } catch (e) {
       // Settings may be on same page
     }

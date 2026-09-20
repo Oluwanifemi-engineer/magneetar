@@ -21,14 +21,7 @@ export function SkeletonLine({
   height?: string;
 }) {
   return (
-    <div
-      className={cn(
-        'rounded-md bg-mag-surface/60 animate-pulse',
-        height,
-        width,
-        className
-      )}
-    />
+    <div className={cn('rounded-md bg-mag-surface/60 animate-pulse', height, width, className)} />
   );
 }
 
@@ -39,15 +32,7 @@ export function SkeletonCircle({
   className?: string;
   size?: string;
 }) {
-  return (
-    <div
-      className={cn(
-        'rounded-full bg-mag-surface/60 animate-pulse',
-        size,
-        className
-      )}
-    />
-  );
+  return <div className={cn('rounded-full bg-mag-surface/60 animate-pulse', size, className)} />;
 }
 
 export function SkeletonCard({ className }: { className?: string }) {
@@ -55,7 +40,7 @@ export function SkeletonCard({ className }: { className?: string }) {
     <div
       className={cn(
         'rounded-xl border border-mag-border/20 bg-mag-surface/20 p-4 space-y-3',
-        className
+        className,
       )}
     >
       <SkeletonLine width="w-1/3" height="h-3" />
@@ -81,7 +66,10 @@ export function SentinelSkeleton() {
       {/* Device info grid */}
       <div className="grid grid-cols-2 gap-3">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="bg-mag-surface/30 border border-mag-border/30 rounded-lg p-3 space-y-1.5">
+          <div
+            key={i}
+            className="bg-mag-surface/30 border border-mag-border/30 rounded-lg p-3 space-y-1.5"
+          >
             <SkeletonLine width="w-12" height="h-2" />
             <SkeletonLine width="w-10" height="h-4" />
           </div>
@@ -98,7 +86,10 @@ export function CommandSkeleton() {
       <SkeletonLine width="w-24" height="h-3" />
       <div className="grid grid-cols-4 gap-2">
         {[...Array(8)].map((_, i) => (
-          <div key={i} className="rounded-xl border border-mag-border/20 bg-mag-surface/20 p-3 flex flex-col items-center gap-2">
+          <div
+            key={i}
+            className="rounded-xl border border-mag-border/20 bg-mag-surface/20 p-3 flex flex-col items-center gap-2"
+          >
             <SkeletonCircle size="w-8 h-8" />
             <SkeletonLine width="w-10" height="h-2" />
           </div>
@@ -107,7 +98,10 @@ export function CommandSkeleton() {
       <SkeletonLine width="w-28" height="h-3" />
       <div className="space-y-2">
         {[...Array(3)].map((_, i) => (
-          <div key={i} className="flex items-center gap-3 py-2 px-2 rounded-lg bg-mag-surface/20 border border-mag-border/20">
+          <div
+            key={i}
+            className="flex items-center gap-3 py-2 px-2 rounded-lg bg-mag-surface/20 border border-mag-border/20"
+          >
             <SkeletonCircle size="w-2 h-2" />
             <div className="flex-1 space-y-1">
               <SkeletonLine width="w-20" height="h-3" />
@@ -131,7 +125,10 @@ export function MediaSkeleton() {
       </div>
       <div className="grid grid-cols-2 gap-2">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="rounded-xl border border-mag-border/20 bg-mag-surface/20 p-3 space-y-2">
+          <div
+            key={i}
+            className="rounded-xl border border-mag-border/20 bg-mag-surface/20 p-3 space-y-2"
+          >
             <SkeletonLine width="w-full" height="h-16" className="rounded-lg" />
             <SkeletonLine width="w-16" height="h-3" />
             <SkeletonLine width="w-20" height="h-2" />
@@ -180,7 +177,10 @@ export function EvidenceSkeleton() {
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="bg-mag-bg/40 border border-mag-border/30 rounded-lg p-2 text-center space-y-1">
+            <div
+              key={i}
+              className="bg-mag-bg/40 border border-mag-border/30 rounded-lg p-2 text-center space-y-1"
+            >
               <SkeletonLine width="w-8" height="h-5" className="mx-auto" />
               <SkeletonLine width="w-12" height="h-2" className="mx-auto" />
             </div>
@@ -203,7 +203,10 @@ export function ErrorSkeleton() {
       <SkeletonLine width="w-28" height="h-6" />
       <div className="space-y-2">
         {[...Array(3)].map((_, i) => (
-          <div key={i} className="border border-mag-border/20 bg-mag-surface/20 rounded-lg p-3 space-y-2">
+          <div
+            key={i}
+            className="border border-mag-border/20 bg-mag-surface/20 rounded-lg p-3 space-y-2"
+          >
             <div className="flex items-center gap-2">
               <SkeletonCircle size="w-3.5 h-3.5" />
               <SkeletonLine width="w-12" height="h-4" />

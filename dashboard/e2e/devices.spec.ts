@@ -21,8 +21,14 @@ test.describe('Device Management', () => {
   test.beforeEach(async ({ page }) => {
     // Login before each test
     await page.goto('/login');
-    await page.fill('input[type="email"], input[name="email"]', process.env.TEST_USER_EMAIL || 'test@example.com');
-    await page.fill('input[type="password"], input[name="password"]', process.env.TEST_USER_PASSWORD || 'TestPassword123!');
+    await page.fill(
+      'input[type="email"], input[name="email"]',
+      process.env.TEST_USER_EMAIL || 'test@example.com',
+    );
+    await page.fill(
+      'input[type="password"], input[name="password"]',
+      process.env.TEST_USER_PASSWORD || 'TestPassword123!',
+    );
     await page.click('button[type="submit"]');
     await expect(page).toHaveURL(/.*dashboard/);
   });
@@ -58,8 +64,12 @@ test.describe('Device Management', () => {
     await page.click('button:has-text("Claim Device"), a:has-text("Claim Device")');
 
     // Claim form should be visible
-    await expect(page.locator('input[name="device-id"], input[placeholder*="device"]')).toBeVisible();
-    await expect(page.locator('input[name="pairing-code"], input[placeholder*="code"]')).toBeVisible();
+    await expect(
+      page.locator('input[name="device-id"], input[placeholder*="device"]'),
+    ).toBeVisible();
+    await expect(
+      page.locator('input[name="pairing-code"], input[placeholder*="code"]'),
+    ).toBeVisible();
 
     // Fill in claim details
     await page.fill('input[name="device-id"], input[placeholder*="device"]', 'mt-newdevice');
@@ -167,8 +177,14 @@ test.describe('Device Map', () => {
   test.beforeEach(async ({ page }) => {
     // Login before each test
     await page.goto('/login');
-    await page.fill('input[type="email"], input[name="email"]', process.env.TEST_USER_EMAIL || 'test@example.com');
-    await page.fill('input[type="password"], input[name="password"]', process.env.TEST_USER_PASSWORD || 'TestPassword123!');
+    await page.fill(
+      'input[type="email"], input[name="email"]',
+      process.env.TEST_USER_EMAIL || 'test@example.com',
+    );
+    await page.fill(
+      'input[type="password"], input[name="password"]',
+      process.env.TEST_USER_PASSWORD || 'TestPassword123!',
+    );
     await page.click('button[type="submit"]');
     await expect(page).toHaveURL(/.*dashboard/);
   });

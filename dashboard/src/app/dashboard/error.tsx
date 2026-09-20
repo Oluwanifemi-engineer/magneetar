@@ -16,9 +16,7 @@ export default function DashboardError({
           {error.message || 'Unknown error'}
         </p>
         {error.digest && (
-          <p className="text-mag-text-muted text-xs font-mono mb-4">
-            Digest: {error.digest}
-          </p>
+          <p className="text-mag-text-muted text-xs font-mono mb-4">Digest: {error.digest}</p>
         )}
         <pre className="text-mag-text-muted text-xs font-mono text-left rounded-xl p-4 mb-4 overflow-auto max-h-40 mag-panel-elevated">
           {error.stack || 'No stack trace'}

@@ -7,7 +7,9 @@ import '@testing-library/jest-dom/jest-globals';
 
 jest.mock('next/link', () => {
   const Link = ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>{children}</a>
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
   return Link;
 });
@@ -60,7 +62,10 @@ describe('Reset Password Page', () => {
     mockParams = new URLSearchParams('');
     await renderPage();
     expect(await screen.findByText('Broken reset link')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /request a new link/i })).toHaveAttribute('href', '/forgot-password');
+    expect(screen.getByRole('link', { name: /request a new link/i })).toHaveAttribute(
+      'href',
+      '/forgot-password',
+    );
   });
 
   it('rejects a weak password', async () => {
@@ -77,7 +82,9 @@ describe('Reset Password Page', () => {
   it('rejects mismatched confirmation', async () => {
     await renderPage();
     fireEvent.change(screen.getByLabelText('New password'), { target: { value: 'StrongPass123' } });
-    fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'DifferentPass123' } });
+    fireEvent.change(screen.getByLabelText('Confirm password'), {
+      target: { value: 'DifferentPass123' },
+    });
     await act(async () => {
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);
     });
@@ -92,7 +99,9 @@ describe('Reset Password Page', () => {
     });
     await renderPage();
     fireEvent.change(screen.getByLabelText('New password'), { target: { value: 'StrongPass123' } });
-    fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'StrongPass123' } });
+    fireEvent.change(screen.getByLabelText('Confirm password'), {
+      target: { value: 'StrongPass123' },
+    });
     await act(async () => {
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);
     });
@@ -101,8 +110,12 @@ describe('Reset Password Page', () => {
       'https://api.magneetar.me/api/auth/reset-password',
       expect.objectContaining({
         method: 'POST',
-        body: JSON.stringify({ email: 'user@example.com', token: 'reset-token-123', new_password: 'StrongPass123' }),
-      })
+        body: JSON.stringify({
+          email: 'user@example.com',
+          token: 'reset-token-123',
+          new_password: 'StrongPass123',
+        }),
+      }),
     );
     expect(await screen.findByText('Password updated')).toBeInTheDocument();
     expect(sessionStorage.getItem('mt_api_key')).toBe('new-jwt');
@@ -118,7 +131,9 @@ describe('Reset Password Page', () => {
     });
     await renderPage();
     fireEvent.change(screen.getByLabelText('New password'), { target: { value: 'StrongPass123' } });
-    fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'StrongPass123' } });
+    fireEvent.change(screen.getByLabelText('Confirm password'), {
+      target: { value: 'StrongPass123' },
+    });
     await act(async () => {
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);
     });

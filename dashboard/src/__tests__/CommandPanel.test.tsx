@@ -38,10 +38,21 @@ jest.mock('@/lib/api', () => ({
 jest.mock('lucide-react', () => {
   const noop = () => null;
   return {
-    Radio: noop, Camera: noop, Webcam: noop, Mic: noop,
-    LocateFixed: noop, Lock: noop, Siren: noop, AlertTriangle: noop,
-    CheckCircle2: noop, Trash2: noop, X: noop,
-    MessageSquareText: noop, Zap: noop, ShieldAlert: noop, ChevronDown: noop,
+    Radio: noop,
+    Camera: noop,
+    Webcam: noop,
+    Mic: noop,
+    LocateFixed: noop,
+    Lock: noop,
+    Siren: noop,
+    AlertTriangle: noop,
+    CheckCircle2: noop,
+    Trash2: noop,
+    X: noop,
+    MessageSquareText: noop,
+    Zap: noop,
+    ShieldAlert: noop,
+    ChevronDown: noop,
   };
 });
 
@@ -85,29 +96,41 @@ describe('CommandPanel Component', () => {
   });
 
   it('shows an offline-SMS notice when the device is offline with SMS enabled', () => {
-    mockDevices = [{
-      id: 'device-001', is_online: false,
-      sms_commands_enabled: true, sms_phone: '+2348012345678',
-    }];
+    mockDevices = [
+      {
+        id: 'device-001',
+        is_online: false,
+        sms_commands_enabled: true,
+        sms_phone: '+2348012345678',
+      },
+    ];
     render(<CommandPanel />);
     expect(screen.getByText(/SMS mode/i)).toBeInTheDocument();
     expect(screen.getByText(/\+2348012345678/)).toBeInTheDocument();
   });
 
   it('hides the offline-SMS notice when the device is online', () => {
-    mockDevices = [{
-      id: 'device-001', is_online: true,
-      sms_commands_enabled: true, sms_phone: '+2348012345678',
-    }];
+    mockDevices = [
+      {
+        id: 'device-001',
+        is_online: true,
+        sms_commands_enabled: true,
+        sms_phone: '+2348012345678',
+      },
+    ];
     render(<CommandPanel />);
     expect(screen.queryByText(/SMS mode/i)).not.toBeInTheDocument();
   });
 
   it('hides the offline-SMS notice when SMS commands are not enabled', () => {
-    mockDevices = [{
-      id: 'device-001', is_online: false,
-      sms_commands_enabled: false, sms_phone: null,
-    }];
+    mockDevices = [
+      {
+        id: 'device-001',
+        is_online: false,
+        sms_commands_enabled: false,
+        sms_phone: null,
+      },
+    ];
     render(<CommandPanel />);
     expect(screen.queryByText(/SMS mode/i)).not.toBeInTheDocument();
   });
@@ -184,10 +207,17 @@ describe('CommandPanel Component', () => {
     fireEvent.click(confirmBtn);
     expect(screen.getByText('Enter your password to confirm the wipe.')).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText('Confirm wipe password'), { target: { value: 'master-key' } });
+    fireEvent.change(screen.getByLabelText('Confirm wipe password'), {
+      target: { value: 'master-key' },
+    });
     fireEvent.click(confirmBtn);
     await waitFor(() => {
-      expect(mockIssueCommand).toHaveBeenCalledWith('device-001', 'wipe', 'CONFIRMED_WIPE', 'master-key');
+      expect(mockIssueCommand).toHaveBeenCalledWith(
+        'device-001',
+        'wipe',
+        'CONFIRMED_WIPE',
+        'master-key',
+      );
     });
   });
 
@@ -204,10 +234,17 @@ describe('CommandPanel Component', () => {
     render(<CommandPanel />);
     fireEvent.click(screen.getByLabelText('Danger commands'));
     fireEvent.click(screen.getByTestId('cmd-btn-wipe'));
-    fireEvent.change(screen.getByLabelText('Confirm wipe password'), { target: { value: 's3cret' } });
+    fireEvent.change(screen.getByLabelText('Confirm wipe password'), {
+      target: { value: 's3cret' },
+    });
     fireEvent.keyDown(screen.getByLabelText('Confirm wipe password'), { key: 'Enter' });
     await waitFor(() => {
-      expect(mockIssueCommand).toHaveBeenCalledWith('device-001', 'wipe', 'CONFIRMED_WIPE', 's3cret');
+      expect(mockIssueCommand).toHaveBeenCalledWith(
+        'device-001',
+        'wipe',
+        'CONFIRMED_WIPE',
+        's3cret',
+      );
     });
   });
 
@@ -225,7 +262,12 @@ describe('CommandPanel Component', () => {
     fireEvent.click(screen.getByLabelText('Evidence commands'));
     fireEvent.click(screen.getByTestId('cmd-btn-capture_photo_front'));
     await waitFor(() => {
-      expect(mockIssueCommand).toHaveBeenCalledWith('device-001', 'capture_photo_front', '', undefined);
+      expect(mockIssueCommand).toHaveBeenCalledWith(
+        'device-001',
+        'capture_photo_front',
+        '',
+        undefined,
+      );
     });
   });
 
@@ -266,7 +308,9 @@ describe('CommandPanel — history deletion', () => {
       expect(screen.getAllByTitle('Delete')).toHaveLength(2);
     });
     fireEvent.click(screen.getAllByTitle('Delete')[0]);
-    const deleteBtn = screen.getAllByRole('button').find(b => b.textContent?.includes('Delete') && !b.textContent?.includes('Cancel'));
+    const deleteBtn = screen
+      .getAllByRole('button')
+      .find((b) => b.textContent?.includes('Delete') && !b.textContent?.includes('Cancel'));
     if (deleteBtn) fireEvent.click(deleteBtn);
     await waitFor(() => {
       expect(screen.getByText('Enter your password to confirm.')).toBeInTheDocument();
@@ -280,8 +324,12 @@ describe('CommandPanel — history deletion', () => {
       expect(screen.getAllByTitle('Delete')).toHaveLength(2);
     });
     fireEvent.click(screen.getAllByTitle('Delete')[0]);
-    fireEvent.change(screen.getByLabelText('Confirm deletion password'), { target: { value: 's3cret' } });
-    const deleteBtn = screen.getAllByRole('button').find(b => b.textContent?.includes('Delete') && !b.textContent?.includes('Cancel'));
+    fireEvent.change(screen.getByLabelText('Confirm deletion password'), {
+      target: { value: 's3cret' },
+    });
+    const deleteBtn = screen
+      .getAllByRole('button')
+      .find((b) => b.textContent?.includes('Delete') && !b.textContent?.includes('Cancel'));
     if (deleteBtn) fireEvent.click(deleteBtn);
     await waitFor(() => {
       expect(mockDeleteCommand).toHaveBeenCalledWith(2, 's3cret');
@@ -295,8 +343,12 @@ describe('CommandPanel — history deletion', () => {
       expect(screen.getAllByTitle('Delete')).toHaveLength(2);
     });
     fireEvent.click(screen.getAllByTitle('Delete')[0]);
-    fireEvent.change(screen.getByLabelText('Confirm deletion password'), { target: { value: 'wrong' } });
-    const deleteBtn = screen.getAllByRole('button').find(b => b.textContent?.includes('Delete') && !b.textContent?.includes('Cancel'));
+    fireEvent.change(screen.getByLabelText('Confirm deletion password'), {
+      target: { value: 'wrong' },
+    });
+    const deleteBtn = screen
+      .getAllByRole('button')
+      .find((b) => b.textContent?.includes('Delete') && !b.textContent?.includes('Cancel'));
     if (deleteBtn) fireEvent.click(deleteBtn);
     await waitFor(() => {
       expect(screen.getByText('Invalid password')).toBeInTheDocument();

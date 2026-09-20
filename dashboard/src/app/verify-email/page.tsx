@@ -20,7 +20,9 @@ function VerifyEmailForm() {
       return;
     }
 
-    const baseUrl = (typeof window !== 'undefined' && sessionStorage.getItem('mt_server_url')) || 'https://api.magneetar.me';
+    const baseUrl =
+      (typeof window !== 'undefined' && sessionStorage.getItem('mt_server_url')) ||
+      'https://api.magneetar.me';
     (async () => {
       try {
         const res = await fetch(`${baseUrl.replace(/\/+$/, '')}/api/auth/verify-email`, {
@@ -55,7 +57,9 @@ function VerifyEmailForm() {
       {icon}
       <div>
         <h2 className="text-lg font-display font-extrabold tracking-tight text-white">{title}</h2>
-        <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5 uppercase tracking-[0.2em]">{subtitle}</div>
+        <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5 uppercase tracking-[0.2em]">
+          {subtitle}
+        </div>
       </div>
     </div>
   );
@@ -64,7 +68,10 @@ function VerifyEmailForm() {
     <div className="min-h-screen bg-mag-bg text-mag-text relative overflow-hidden">
       <div className="absolute inset-0 landing-vignette pointer-events-none" />
       <div className="absolute inset-0 landing-grid opacity-20 pointer-events-none" />
-      <div className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-emerald-500/[0.04] blur-[130px] animate-aurora pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-emerald-500/[0.04] blur-[130px] animate-aurora pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="relative min-h-screen flex items-center justify-center px-5 sm:px-8 py-14">
         <div className="w-full max-w-md">
@@ -72,7 +79,9 @@ function VerifyEmailForm() {
             <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
             <div className="leading-none">
               <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-              <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
+              <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">
+                COMMAND CENTER
+              </div>
             </div>
           </Link>
 
@@ -84,7 +93,7 @@ function VerifyEmailForm() {
                     <Loader2 size={18} className="text-emerald-400 animate-spin" />
                   </div>,
                   'Verifying your email',
-                  'ACCOUNT SECURITY'
+                  'ACCOUNT SECURITY',
                 )}
                 <p className="text-[13px] text-mag-text-dim leading-relaxed">
                   Confirming your verification link with the Magneetar server…
@@ -99,7 +108,7 @@ function VerifyEmailForm() {
                     <BadgeCheck size={18} className="text-emerald-400" />
                   </div>,
                   'Email verified',
-                  'SECURE ACCOUNT'
+                  'SECURE ACCOUNT',
                 )}
                 <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   Your email is confirmed. This strengthens account recovery and unlocks
@@ -121,7 +130,7 @@ function VerifyEmailForm() {
                     <KeyRound size={18} className="text-red-400" />
                   </div>,
                   'Broken verification link',
-                  'INVALID LINK'
+                  'INVALID LINK',
                 )}
                 <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   This link is missing its verification token. Sign in and request a fresh
@@ -144,11 +153,11 @@ function VerifyEmailForm() {
                     <KeyRound size={18} className="text-amber-400" />
                   </div>,
                   'Link expired',
-                  'REQUEST A NEW ONE'
+                  'REQUEST A NEW ONE',
                 )}
                 <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
-                  Verification links are single-use and expire after 24 hours. Sign in and
-                  resend a fresh verification email from Settings → Security.
+                  Verification links are single-use and expire after 24 hours. Sign in and resend a
+                  fresh verification email from Settings → Security.
                 </p>
                 <Link
                   href="/login"
@@ -167,7 +176,7 @@ function VerifyEmailForm() {
                     <ShieldCheck size={18} className="text-red-400" />
                   </div>,
                   'Could not verify',
-                  'TRY AGAIN'
+                  'TRY AGAIN',
                 )}
                 <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   {errorMsg || 'Something went wrong while verifying your email.'}

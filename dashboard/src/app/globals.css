@@ -34,7 +34,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-bold tracking-tight;
   }
 
@@ -44,18 +49,31 @@
   }
 
   /* Scrollbar — thin dark */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
 }
 
 /* ─── Dark Theme Panels (Landing) ─────────────────────────────────────── */
 @layer components {
   /* Glass card — frosted dark */
   .glass-card {
-    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-    border: 1px solid rgba(255,255,255,0.06);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(16px) saturate(180%);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
   }
@@ -63,18 +81,26 @@
   /* Glow border on hover */
   .glow-border {
     position: relative;
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .glow-border:hover {
     border-color: rgba(142, 42, 110, 0.35);
-    box-shadow: 0 0 24px rgba(142, 42, 110, 0.10), 0 4px 16px rgba(0,0,0,0.3);
+    box-shadow:
+      0 0 24px rgba(142, 42, 110, 0.1),
+      0 4px 16px rgba(0, 0, 0, 0.3);
   }
 
   /* Section container — with visual breaks */
-  .section-dark { @apply bg-gray-950; }
-  .section-darker { background: var(--mag-bg); }
-  .section-surface { background: linear-gradient(180deg, var(--mag-surface-raised) 0%, var(--mag-bg) 100%); }
+  .section-dark {
+    @apply bg-gray-950;
+  }
+  .section-darker {
+    background: var(--mag-bg);
+  }
+  .section-surface {
+    background: linear-gradient(180deg, var(--mag-surface-raised) 0%, var(--mag-bg) 100%);
+  }
 
   /* Premium button — Magneetar brand accent */
   .btn-mag-primary {
@@ -121,21 +147,23 @@
   /* Core panel chrome — the single surface pattern for dashboard content.
       Uses mag.token scale + glass-card; NOT hand-authored opacity literals. */
   .mag-panel {
-    background: linear-gradient(180deg, rgba(17,24,39,0.6) 0%, rgba(17,24,39,0.4) 100%);
-    border: 1px solid rgba(31,41,55,0.6);
+    background: linear-gradient(180deg, rgba(17, 24, 39, 0.6) 0%, rgba(17, 24, 39, 0.4) 100%);
+    border: 1px solid rgba(31, 41, 55, 0.6);
     backdrop-filter: blur(12px) saturate(160%);
     -webkit-backdrop-filter: blur(12px) saturate(160%);
   }
 
   .mag-panel-elevated {
     @apply mag-panel;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.04) inset;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.45),
+      0 1px 0 rgba(255, 255, 255, 0.04) inset;
   }
 
   /* Panel header — label + optional action row, consistent across panels */
   .mag-panel-header {
     @apply flex items-center gap-2 px-4 py-3 border-b;
-    border-color: rgba(31,41,55,0.5);
+    border-color: rgba(31, 41, 55, 0.5);
   }
   .mag-panel-label {
     @apply text-[11px] font-mono font-bold uppercase tracking-widest text-mag-text-dim;
@@ -145,10 +173,18 @@
   .mag-badge {
     @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[11px] font-mono font-bold uppercase tracking-wider;
   }
-  .mag-badge-secure   { @apply mag-badge border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-400; }
-  .mag-badge-elevated { @apply mag-badge border-amber-500/25 bg-amber-500/[0.08] text-amber-400; }
-  .mag-badge-danger   { @apply mag-badge border-red-500/25 bg-red-500/[0.08] text-red-400; }
-  .mag-badge-muted    { @apply mag-badge border-mag-border/50 bg-mag-surface text-mag-text-muted; }
+  .mag-badge-secure {
+    @apply mag-badge border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-400;
+  }
+  .mag-badge-elevated {
+    @apply mag-badge border-amber-500/25 bg-amber-500/[0.08] text-amber-400;
+  }
+  .mag-badge-danger {
+    @apply mag-badge border-red-500/25 bg-red-500/[0.08] text-red-400;
+  }
+  .mag-badge-muted {
+    @apply mag-badge border-mag-border/50 bg-mag-surface text-mag-text-muted;
+  }
 
   /* Stat card — KPI tile (battery, speed, accuracy, last seen, etc.) */
   .mag-stat {
@@ -167,8 +203,8 @@
   /* Stat tile wrapper */
   .mag-stat-tile {
     @apply rounded-xl p-3;
-    background: rgba(31,41,55,0.35);
-    border: 1px solid rgba(31,41,55,0.5);
+    background: rgba(31, 41, 55, 0.35);
+    border: 1px solid rgba(31, 41, 55, 0.5);
   }
 
   /* Empty state — consistent quiet chrome, one icon + one headline + one sub */
@@ -177,8 +213,8 @@
   }
   .mag-empty-icon {
     @apply w-10 h-10 rounded-xl flex items-center justify-center mb-3;
-    background: rgba(31,41,55,0.35);
-    border: 1px solid rgba(31,41,55,0.5);
+    background: rgba(31, 41, 55, 0.35);
+    border: 1px solid rgba(31, 41, 55, 0.5);
   }
   .mag-empty-head {
     @apply text-sm font-bold text-mag-text mb-1;
@@ -202,63 +238,63 @@
   /* Map overlay glass kit — consistent with mag-panel-elevated for map popovers */
   .mag-map-glass {
     @apply rounded-2xl shadow-2xl p-1.5;
-    background: rgba(17,24,39,0.78);
+    background: rgba(17, 24, 39, 0.78);
     backdrop-filter: blur(14px) saturate(170%);
     -webkit-backdrop-filter: blur(14px) saturate(170%);
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .mag-map-glass-compact {
     @apply rounded-xl shadow-xl px-4 py-3;
-    background: rgba(17,24,39,0.78);
+    background: rgba(17, 24, 39, 0.78);
     backdrop-filter: blur(12px) saturate(170%);
     -webkit-backdrop-filter: blur(12px) saturate(170%);
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .mag-map-glass-tight {
     @apply rounded-lg shadow-lg px-3 py-2;
-    background: rgba(17,24,39,0.7);
+    background: rgba(17, 24, 39, 0.7);
     backdrop-filter: blur(10px) saturate(160%);
     -webkit-backdrop-filter: blur(10px) saturate(160%);
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   /* Interactive row — consistent hover for list items */
   .mag-row {
     @apply flex items-center gap-2 rounded-xl p-3 transition-all duration-200;
-    background: rgba(31,41,55,0.3);
-    border: 1px solid rgba(31,41,55,0.4);
+    background: rgba(31, 41, 55, 0.3);
+    border: 1px solid rgba(31, 41, 55, 0.4);
   }
   .mag-row:hover {
-    background: rgba(31,41,55,0.45);
-    border-color: rgba(31,41,55,0.6);
+    background: rgba(31, 41, 55, 0.45);
+    border-color: rgba(31, 41, 55, 0.6);
   }
 
   /* Destructive / danger inline block (stolen banner, error block) */
   .mag-danger-block {
     @apply rounded-xl p-4 animate-fade-in;
-    background: rgba(239,68,68,0.08);
-    border: 1px solid rgba(239,68,68,0.15);
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.15);
   }
   .mag-warning-block {
     @apply rounded-xl p-4 animate-fade-in;
-    background: rgba(245,158,11,0.06);
-    border: 1px solid rgba(245,158,11,0.12);
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.12);
   }
 
   /* Form field — consistent input chrome across dashboard forms */
   .mag-field {
     @apply w-full rounded-lg px-3 py-2 text-[11px] font-mono text-mag-text placeholder:text-mag-text-muted focus:outline-none transition-colors;
-    background: rgba(31,41,55,0.4);
-    border: 1px solid rgba(31,41,55,0.6);
+    background: rgba(31, 41, 55, 0.4);
+    border: 1px solid rgba(31, 41, 55, 0.6);
   }
   .mag-field-strong {
     @apply w-full rounded-lg px-3 py-2 text-sm font-mono text-mag-text placeholder:text-mag-text-muted focus:outline-none transition-colors;
-    background: rgba(31,41,55,0.4);
-    border: 1px solid rgba(31,41,55,0.6);
+    background: rgba(31, 41, 55, 0.4);
+    border: 1px solid rgba(31, 41, 55, 0.6);
   }
   .mag-field:focus {
     border-color: rgba(142, 42, 110, 0.55);
-    background: rgba(31,41,55,0.55);
+    background: rgba(31, 41, 55, 0.55);
   }
   .mag-field-label {
     @apply text-[11px] font-mono text-mag-text-muted font-bold mb-1 block;
@@ -272,46 +308,79 @@
   /* Loading skeleton tile */
   .mag-skeleton {
     @apply rounded-xl animate-pulse;
-    background: rgba(31,41,55,0.3);
+    background: rgba(31, 41, 55, 0.3);
   }
 
   /* Data table row */
   .mag-table-row {
     @apply flex items-center gap-2 px-3 py-2 text-[11px] font-mono;
-    border-b: 1px solid rgba(31,41,55,0.3);
+    border-b: 1px solid rgba(31, 41, 55, 0.3);
   }
 }
 
 /* ─── Hero Animations ─────────────────────────────────────────────────── */
 @keyframes heroFadeIn {
-  0% { opacity: 0; transform: translateY(16px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes arcDraw {
-  0% { stroke-dashoffset: 220; }
-  100% { stroke-dashoffset: 28; }
+  0% {
+    stroke-dashoffset: 220;
+  }
+  100% {
+    stroke-dashoffset: 28;
+  }
 }
 
 @keyframes barGrow {
-  0% { transform: scaleY(0); }
-  100% { transform: scaleY(1); }
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
 }
 
 @keyframes liveBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
 }
 
 @keyframes numTick {
-  0%, 85%, 100% { transform: translateY(0); }
-  90% { transform: translateY(-2px); }
-  95% { transform: translateY(0); }
+  0%,
+  85%,
+  100% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(-2px);
+  }
+  95% {
+    transform: translateY(0);
+  }
 }
 
 @keyframes chipFloat {
-  0% { transform: translateY(16px) scale(0.95); opacity: 0; }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
+  0% {
+    transform: translateY(16px) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
 
 .hero-arc-draw {
@@ -342,8 +411,12 @@
 
 /* ─── Security Rings ────────────────────────────────────────────────────── */
 @keyframes slowSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-slow-spin {
@@ -351,30 +424,89 @@
 }
 
 /* ─── Leaflet Map Overrides ─────────────────────────────────────────────── */
-.leaflet-container { @apply bg-gray-950; font-family: inherit; }  .leaflet-control-zoom { @apply !border-mag-border/50 !rounded-xl overflow-hidden !shadow-elevation-2; }  .leaflet-control-zoom a { @apply !bg-gray-900 !text-mag-text !w-10 !h-10 !leading-10 !text-lg; @apply !border-mag-border/50 hover:!bg-gray-700 !transition-colors; }
-.leaflet-control-zoom a:first-child { @apply !border-b-white/10; }  .leaflet-popup-content-wrapper { @apply !bg-gray-900 !text-mag-text !rounded-xl !border !border-mag-border/50 !shadow-elevation-3; }
-.leaflet-popup-tip { @apply !bg-gray-900; }
-.leaflet-popup-content { @apply !m-3 !text-sm; }  .leaflet-control-attribution { @apply !bg-transparent !text-mag-text-muted !text-[11px]; }  .leaflet-control-attribution a { @apply !text-mag-text-muted; }
+.leaflet-container {
+  @apply bg-gray-950;
+  font-family: inherit;
+}
+.leaflet-control-zoom {
+  @apply !border-mag-border/50 !rounded-xl overflow-hidden !shadow-elevation-2;
+}
+.leaflet-control-zoom a {
+  @apply !bg-gray-900 !text-mag-text !w-10 !h-10 !leading-10 !text-lg;
+  @apply !border-mag-border/50 hover:!bg-gray-700 !transition-colors;
+}
+.leaflet-control-zoom a:first-child {
+  @apply !border-b-white/10;
+}
+.leaflet-popup-content-wrapper {
+  @apply !bg-gray-900 !text-mag-text !rounded-xl !border !border-mag-border/50 !shadow-elevation-3;
+}
+.leaflet-popup-tip {
+  @apply !bg-gray-900;
+}
+.leaflet-popup-content {
+  @apply !m-3 !text-sm;
+}
+.leaflet-control-attribution {
+  @apply !bg-transparent !text-mag-text-muted !text-[11px];
+}
+.leaflet-control-attribution a {
+  @apply !text-mag-text-muted;
+}
 
 /* ─── Login Shake ──────────────────────────────────────────────────────── */
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
-  20%, 40%, 60%, 80% { transform: translateX(2px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px);
+  }
 }
-.animate-shake { animation: shake 0.4s ease-in-out; }
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
 
 /* ─── Marker Pulse ──────────────────────────────────────────────────────── */
 @keyframes marker-pulse {
-  0% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.15); opacity: 0.4; }
-  100% { transform: scale(1); opacity: 0.8; }
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
 }
 
 @keyframes user-pulse {
-  0% { transform: scale(1); opacity: 0.6; }
-  50% { transform: scale(1.3); opacity: 0.2; }
-  100% { transform: scale(1); opacity: 0.6; }
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
 }
 
 /* ─── Brand Accent Tokens (CSS custom properties) ────────────────────────
@@ -382,9 +514,9 @@
    mag-primary family via tailwind.config.ts; raw CSS (leaflet overrides,
    keyframes, inline styles) should prefer these vars. */
 :root {
-  --mag-accent: #8E2A6E;
-  --mag-accent-bright: #C0549C;
-  --mag-accent-dim: #71265A;
+  --mag-accent: #8e2a6e;
+  --mag-accent-bright: #c0549c;
+  --mag-accent-dim: #71265a;
   --mag-accent-glow: rgba(142, 42, 110, 0.15);
   /* Status — reserved for real status, never decoration */
   --mag-status-ok: #10b981;
@@ -394,7 +526,9 @@
 
 /* ─── Reduced Motion ───────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -415,8 +549,13 @@
 }
 
 /* ─── Scroll Reveal ────────────────────────────────────────────────────── */
-.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 
 /* ─── Autofill ─────────────────────────────────────────────────────────── */
 input:-webkit-autofill,

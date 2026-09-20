@@ -1,4 +1,14 @@
-import { deviceDisplayName, isOnline, getSignalLevel, relativeTime, parseTimestamp, formatTimestamp, locationTimestamp, isGoodLocationFix, pickLiveLocation } from '@/lib/utils';
+import {
+  deviceDisplayName,
+  isOnline,
+  getSignalLevel,
+  relativeTime,
+  parseTimestamp,
+  formatTimestamp,
+  locationTimestamp,
+  isGoodLocationFix,
+  pickLiveLocation,
+} from '@/lib/utils';
 
 describe('deviceDisplayName', () => {
   it('prefers the owner-set alias', () => {
@@ -87,13 +97,17 @@ describe('parseTimestamp — trail replay invalid-date regression', () => {
 
 describe('locationTimestamp — no more Invalid Date in Trail Replay', () => {
   it('prefers server_timestamp, then device_timestamp, then timestamp', () => {
-    expect(locationTimestamp({ server_timestamp: 'A', device_timestamp: 'B', timestamp: 'C' })).toBe('A');
+    expect(
+      locationTimestamp({ server_timestamp: 'A', device_timestamp: 'B', timestamp: 'C' }),
+    ).toBe('A');
     expect(locationTimestamp({ device_timestamp: 'B', timestamp: 'C' })).toBe('B');
     expect(locationTimestamp({ timestamp: 'C' })).toBe('C');
   });
 
   it('handles location rows that only carry server_timestamp (the actual server shape)', () => {
-    expect(locationTimestamp({ server_timestamp: '2026-08-02T10:00:00+00:00' })).toBe('2026-08-02T10:00:00+00:00');
+    expect(locationTimestamp({ server_timestamp: '2026-08-02T10:00:00+00:00' })).toBe(
+      '2026-08-02T10:00:00+00:00',
+    );
   });
 
   it('returns null for empty rows', () => {
@@ -158,10 +172,7 @@ describe('pickLiveLocation — live pin never teleports to a degraded cell fix',
   it('holds the most recent GOOD fix when a degraded fix lands right after it', () => {
     // G1 field case: GPS fix 2 min ago (7.518, ±5m), then a cell fix arrives
     // 3.5km away (7.501, ±700m). The pin must stay at the GPS fix.
-    const list = [
-      fix(4, 7.5013, 'LOW', 700, 0),
-      fix(3, 7.518, 'HIGH', 5, 2),
-    ];
+    const list = [fix(4, 7.5013, 'LOW', 700, 0), fix(3, 7.518, 'HIGH', 5, 2)];
     expect(pickLiveLocation(list)!.id).toBe(3);
     expect(pickLiveLocation(list)!.lat).toBe(7.518);
   });
@@ -175,7 +186,7 @@ describe('pickLiveLocation — live pin never teleports to a degraded cell fix',
   });
 
   it('falls back to the newest fix when no fix is good (GPS-denied area)', () => {
-    const list = [fix(2, 7.5013, 'LOW', 500, 0), fix(1, 7.5010, 'LOW', 600, 1)];
+    const list = [fix(2, 7.5013, 'LOW', 500, 0), fix(1, 7.501, 'LOW', 600, 1)];
     expect(pickLiveLocation(list)!.id).toBe(2);
   });
 

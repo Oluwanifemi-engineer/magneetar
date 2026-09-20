@@ -4,7 +4,16 @@ import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import { useStore } from '@/store/useStore';
 
-import { cn, openGoogleMapsDirections, formatDistance, formatDuration, isOnline, relativeTime, formatTimestamp, locationTimestamp } from '@/lib/utils';
+import {
+  cn,
+  openGoogleMapsDirections,
+  formatDistance,
+  formatDuration,
+  isOnline,
+  relativeTime,
+  formatTimestamp,
+  locationTimestamp,
+} from '@/lib/utils';
 import { BASEMAP, DARK_TILE_CLASS } from '@/lib/mapTiles';
 import { getOSRMRoute, snapToRoad, NavigationRoute } from '@/services/navigation';
 import type { Location } from '@/types';
@@ -27,7 +36,7 @@ async function reverseGeocode(lat: number, lng: number): Promise<string> {
   try {
     const resp = await fetch(
       `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`,
-      { headers: { 'Accept-Language': 'en' } }
+      { headers: { 'Accept-Language': 'en' } },
     );
     if (!resp.ok) throw new Error(`Geocoder ${resp.status}`);
     const data = await resp.json();
@@ -57,7 +66,8 @@ const MAPTILER_KEY = process.env.NEXT_PUBLIC_MAPTILER_KEY || '';
 const MAPTILER_SATELLITE_URL = MAPTILER_KEY
   ? `https://api.maptiler.com/maps/satellite/{z}/{x}/{y}.jpg?key=${MAPTILER_KEY}`
   : '';
-const SATELLITE_TILE_URL = MAPTILER_SATELLITE_URL ||
+const SATELLITE_TILE_URL =
+  MAPTILER_SATELLITE_URL ||
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const SATELLITE_ATTRIBUTION = MAPTILER_SATELLITE_URL
   ? '&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -69,7 +79,8 @@ const SATELLITE_MAX_NATIVE_ZOOM = MAPTILER_SATELLITE_URL ? 19 : 18;
 // layer renders street paths over raw imagery (verified: real content in
 // mapped areas, transparent elsewhere). Labels layer was probed dead
 // (all-transparent), so place names are absent in satellite mode.
-const TRANSPORT_TILE_URL = 'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}';
+const TRANSPORT_TILE_URL =
+  'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}';
 const TRANSPORT_ATTRIBUTION = '&copy; Esri';
 
 const USER_ACCURACY_DISTANCE_MAX = 1000;
@@ -79,7 +90,8 @@ const PINNED_STORAGE_KEY = 'mt_pinned_position';
 
 function loadPinnedPosition(): [number, number] | null {
   try {
-    const raw = typeof window !== 'undefined' ? window.localStorage.getItem(PINNED_STORAGE_KEY) : null;
+    const raw =
+      typeof window !== 'undefined' ? window.localStorage.getItem(PINNED_STORAGE_KEY) : null;
     if (!raw) return null;
     const [lat, lng] = JSON.parse(raw);
     if (typeof lat === 'number' && typeof lng === 'number') return [lat, lng];
@@ -103,12 +115,14 @@ function formatAccuracyMeters(m: number): string {
 }
 
 // Dynamic imports for SSR safety
-const MapContainer = dynamic(() => import('react-leaflet').then(m => m.MapContainer), { ssr: false });
-const TileLayer = dynamic(() => import('react-leaflet').then(m => m.TileLayer), { ssr: false });
-const Marker = dynamic(() => import('react-leaflet').then(m => m.Marker), { ssr: false });
-const Polyline = dynamic(() => import('react-leaflet').then(m => m.Polyline), { ssr: false });
-const Popup = dynamic(() => import('react-leaflet').then(m => m.Popup), { ssr: false });
-const Circle = dynamic(() => import('react-leaflet').then(m => m.Circle), { ssr: false });
+const MapContainer = dynamic(() => import('react-leaflet').then((m) => m.MapContainer), {
+  ssr: false,
+});
+const TileLayer = dynamic(() => import('react-leaflet').then((m) => m.TileLayer), { ssr: false });
+const Marker = dynamic(() => import('react-leaflet').then((m) => m.Marker), { ssr: false });
+const Polyline = dynamic(() => import('react-leaflet').then((m) => m.Polyline), { ssr: false });
+const Popup = dynamic(() => import('react-leaflet').then((m) => m.Popup), { ssr: false });
+const Circle = dynamic(() => import('react-leaflet').then((m) => m.Circle), { ssr: false });
 
 import { useMap } from 'react-leaflet';
 import { MapPin, AlertTriangle, Activity, Navigation, Play, Pause } from 'lucide-react';
@@ -198,7 +212,11 @@ async function initIcons() {
 
 // ─── Map Controller — smooth follow & recenter ────────────────────────────
 
-function MapController({ pinning, onPin, replayActive }: {
+function MapController({
+  pinning,
+  onPin,
+  replayActive,
+}: {
   pinning: boolean;
   onPin: (pos: [number, number]) => void;
   replayActive: boolean;
@@ -212,16 +230,22 @@ function MapController({ pinning, onPin, replayActive }: {
 
   useEffect(() => {
     if (!pinning) return;
-    const handler = (e: any) => { onPin([e.latlng.lat, e.latlng.lng]); };
+    const handler = (e: any) => {
+      onPin([e.latlng.lat, e.latlng.lng]);
+    };
     map.on('click', handler);
-    return () => { map.off('click', handler); };
+    return () => {
+      map.off('click', handler);
+    };
   }, [map, pinning, onPin]);
 
   useEffect(() => {
     const handler = () => {
       userInteracted.current = true;
       if (interactionTimer.current) clearTimeout(interactionTimer.current);
-      interactionTimer.current = setTimeout(() => { userInteracted.current = false; }, 5000);
+      interactionTimer.current = setTimeout(() => {
+        userInteracted.current = false;
+      }, 5000);
     };
     map.on('dragstart', handler);
     map.on('zoomstart', handler);
@@ -256,7 +280,15 @@ function MapController({ pinning, onPin, replayActive }: {
 
 // ─── Distance Overlay Component ─────────────────────────────────────────────
 
-function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceLng, offline, lastSeen }: {
+function DistanceOverlay({
+  userPos,
+  userAccuracy,
+  userPinned,
+  deviceLat,
+  deviceLng,
+  offline,
+  lastSeen,
+}: {
   userPos: [number, number] | null;
   userAccuracy: number | null;
   userPinned: boolean;
@@ -277,7 +309,10 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
 
   const flyToDevice = useCallback(() => {
     setFollowDevice(true);
-    map.flyTo([deviceLat, deviceLng], Math.max(map.getZoom(), 16), { animate: true, duration: 0.8 });
+    map.flyTo([deviceLat, deviceLng], Math.max(map.getZoom(), 16), {
+      animate: true,
+      duration: 0.8,
+    });
   }, [deviceLat, deviceLng, map, setFollowDevice]);
 
   useEffect(() => {
@@ -286,11 +321,14 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
       return;
     }
     const R = 6371000;
-    const dLat = (deviceLat - userPos[0]) * Math.PI / 180;
-    const dLng = (deviceLng - userPos[1]) * Math.PI / 180;
-    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-              Math.cos(userPos[0] * Math.PI / 180) * Math.cos(deviceLat * Math.PI / 180) *
-              Math.sin(dLng/2) * Math.sin(dLng/2);
+    const dLat = ((deviceLat - userPos[0]) * Math.PI) / 180;
+    const dLng = ((deviceLng - userPos[1]) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((userPos[0] * Math.PI) / 180) *
+        Math.cos((deviceLat * Math.PI) / 180) *
+        Math.sin(dLng / 2) *
+        Math.sin(dLng / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     setDistance(R * c);
   }, [userPos, deviceLat, deviceLng, offline, userAccuracy]);
@@ -300,7 +338,9 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
       <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1000]">
         <div className="bg-mag-surface-raised/95 backdrop-blur-xl border-mag-border px-4 py-2.5 flex items-center gap-2.5 animate-fade-in">
           <div className="w-2 h-2 rounded-full bg-amber-500" />
-          <span className="font-mono text-[11px] text-amber-400 font-bold uppercase tracking-wider">OFFLINE</span>
+          <span className="font-mono text-[11px] text-amber-400 font-bold uppercase tracking-wider">
+            OFFLINE
+          </span>
           <div className="h-4 w-px border-mag-border" />
           <span className="font-mono text-[11px] text-mag-text-dim font-bold">
             Last seen {relativeTime(lastSeen)}
@@ -335,17 +375,30 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-cyan-500" />
-              <span className="font-mono text-[11px] text-mag-text-dim font-bold uppercase tracking-wider">YOU</span>
+              <span className="font-mono text-[11px] text-mag-text-dim font-bold uppercase tracking-wider">
+                YOU
+              </span>
             </div>
             <svg width="14" height="14" viewBox="0 0 16 16" className="text-mag-text-muted">
-              <path d="M1 8h14M8 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path
+                d="M1 8h14M8 1l7 7-7 7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="font-mono text-[11px] text-mag-text-dim font-bold uppercase tracking-wider">DEVICE</span>
+              <span className="font-mono text-[11px] text-mag-text-dim font-bold uppercase tracking-wider">
+                DEVICE
+              </span>
             </div>
             <div className="h-3 w-px border-mag-border" />
-            <span className="font-mono text-sm font-bold text-mag-text tabular-nums">{formatDistance(distance)}</span>
+            <span className="font-mono text-sm font-bold text-mag-text tabular-nums">
+              {formatDistance(distance)}
+            </span>
             <span className="font-mono text-[11px] text-mag-text-muted font-bold">away</span>
           </div>
           <div className="flex items-center gap-1.5 mt-2">
@@ -369,10 +422,19 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
           className="flex items-center gap-2 group/y disabled:opacity-50"
         >
           <div className="w-2 h-2 rounded-full bg-cyan-500 group-hover/y:scale-125 transition-transform" />
-          <span className="font-mono text-[11px] text-mag-text-dim font-bold group-hover/y:text-mag-text transition-colors">YOU</span>
+          <span className="font-mono text-[11px] text-mag-text-dim font-bold group-hover/y:text-mag-text transition-colors">
+            YOU
+          </span>
         </button>
         <svg width="14" height="14" viewBox="0 0 16 16" className="text-mag-text-muted">
-          <path d="M1 8h14M8 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <path
+            d="M1 8h14M8 1l7 7-7 7"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
         <button
           onClick={flyToDevice}
@@ -380,7 +442,9 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
           className="flex items-center gap-2 group/d"
         >
           <div className="w-2 h-2 rounded-full bg-emerald-500 group-hover/d:scale-125 transition-transform" />
-          <span className="font-mono text-[11px] text-mag-text-dim font-bold group-hover/d:text-mag-text transition-colors">DEVICE</span>
+          <span className="font-mono text-[11px] text-mag-text-dim font-bold group-hover/d:text-mag-text transition-colors">
+            DEVICE
+          </span>
         </button>
         <div className="h-3 w-px border-mag-border" />
         <span className="font-mono text-sm font-bold text-mag-text tabular-nums">
@@ -399,7 +463,13 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
 
 // ─── Path Animation Tracker ────────────────────────────────────────────────
 
-function PathAnimationTracker({ trailLocations, isPlaying, playbackSpeed, index, onIndexChange }: {
+function PathAnimationTracker({
+  trailLocations,
+  isPlaying,
+  playbackSpeed,
+  index,
+  onIndexChange,
+}: {
   trailLocations: Location[];
   isPlaying: boolean;
   playbackSpeed: number;
@@ -426,7 +496,9 @@ function PathAnimationTracker({ trailLocations, isPlaying, playbackSpeed, index,
   }, [isPlaying, playbackSpeed, trailLocations.length, index, onIndexChange]);
 
   useEffect(() => {
-    setAnimatedPath(trailLocations.slice(0, index + 1).map((l) => [l.lat, l.lng] as [number, number]));
+    setAnimatedPath(
+      trailLocations.slice(0, index + 1).map((l) => [l.lat, l.lng] as [number, number]),
+    );
     const loc = trailLocations[index];
     if (loc) {
       map.panTo([loc.lat, loc.lng], { animate: true, duration: 0.25 });
@@ -463,10 +535,7 @@ function PathAnimationTracker({ trailLocations, isPlaying, playbackSpeed, index,
         }}
       />
       {animatedPath.length > 0 && trailDotIcon && (
-        <Marker
-          position={animatedPath[animatedPath.length - 1]}
-          icon={trailDotIcon}
-        />
+        <Marker position={animatedPath[animatedPath.length - 1]} icon={trailDotIcon} />
       )}
     </>
   );
@@ -476,9 +545,16 @@ function PathAnimationTracker({ trailLocations, isPlaying, playbackSpeed, index,
 
 export function MapView() {
   const {
-    locations, latestLocation, mapCenter, mapZoom,
-    followDevice, setFollowDevice, showTrail, setShowTrail,
-    devices, selectedDeviceId,
+    locations,
+    latestLocation,
+    mapCenter,
+    mapZoom,
+    followDevice,
+    setFollowDevice,
+    showTrail,
+    setShowTrail,
+    devices,
+    selectedDeviceId,
   } = useStore();
 
   const mapRef = useRef<any>(null);
@@ -499,12 +575,17 @@ export function MapView() {
   const [showMapControls, setShowMapControls] = useState(false);
 
   const effectiveUserPos = userPinned ?? userPosition;
-  const deviceMarkerPos: [number, number] | null = snappedDevicePos ?? (latestLocation ? [latestLocation.lat, latestLocation.lng] : null);
+  const deviceMarkerPos: [number, number] | null =
+    snappedDevicePos ?? (latestLocation ? [latestLocation.lat, latestLocation.lng] : null);
   const isDeviceSnapped = snappedDevicePos != null;
   const userNavigationUsable =
-    !!userPinned || (!!userPosition && userAccuracy != null && userAccuracy <= USER_ACCURACY_NAVIGATION_MAX);
+    !!userPinned ||
+    (!!userPosition && userAccuracy != null && userAccuracy <= USER_ACCURACY_NAVIGATION_MAX);
   const userFixIsIpDerived =
-    !userPinned && !!userPosition && userAccuracy != null && userAccuracy >= USER_ACCURACY_IP_FALLBACK;
+    !userPinned &&
+    !!userPosition &&
+    userAccuracy != null &&
+    userAccuracy >= USER_ACCURACY_IP_FALLBACK;
 
   const [pathPlaying, setPathPlaying] = useState(false);
   const [pathSpeed, setPathSpeed] = useState(2);
@@ -512,7 +593,7 @@ export function MapView() {
   const [showPathTracker, setShowPathTracker] = useState(false);
   const followBeforeReplay = useRef<boolean | null>(null);
 
-  const device = devices.find(d => d.id === selectedDeviceId);
+  const device = devices.find((d) => d.id === selectedDeviceId);
   const deviceOnline = device ? isOnline(device.last_seen) : true;
 
   const trailLocations = useMemo(() => locations.slice().reverse(), [locations]);
@@ -533,7 +614,7 @@ export function MapView() {
       (err) => {
         if (err && err.code === err.PERMISSION_DENIED) setUserGeoDenied(true);
       },
-      { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 },
     );
     return () => navigator.geolocation.clearWatch(watchId);
   }, []);
@@ -544,12 +625,18 @@ export function MapView() {
     reverseGeocode(latestLocation.lat, latestLocation.lng).then((addr) => {
       if (!cancelled) setDeviceAddress(addr);
     });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [latestLocation?.lat, latestLocation?.lng]);
 
   useEffect(() => {
-    if (!latestLocation || latestLocation.accuracy == null || latestLocation.accuracy < SNAP_MIN_ACCURACY_M) {
+    if (
+      !latestLocation ||
+      latestLocation.accuracy == null ||
+      latestLocation.accuracy < SNAP_MIN_ACCURACY_M
+    ) {
       setSnappedDevicePos(null);
       return;
     }
@@ -572,7 +659,9 @@ export function MapView() {
       }
       setSnappedDevicePos(pos);
     });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [latestLocation?.lat, latestLocation?.lng, latestLocation?.accuracy]);
 
@@ -624,24 +713,36 @@ export function MapView() {
     setNavigationRoute(null);
     try {
       const route = await getOSRMRoute(
-        effectiveUserPos[0], effectiveUserPos[1],
-        latestLocation.lat, latestLocation.lng
+        effectiveUserPos[0],
+        effectiveUserPos[1],
+        latestLocation.lat,
+        latestLocation.lng,
       );
       if (route) {
         setNavigationRoute(route);
         setFollowDevice(false);
       } else {
-        openGoogleMapsDirections(effectiveUserPos[0], effectiveUserPos[1], latestLocation.lat, latestLocation.lng);
+        openGoogleMapsDirections(
+          effectiveUserPos[0],
+          effectiveUserPos[1],
+          latestLocation.lat,
+          latestLocation.lng,
+        );
       }
     } catch {
-      openGoogleMapsDirections(effectiveUserPos[0], effectiveUserPos[1], latestLocation.lat, latestLocation.lng);
+      openGoogleMapsDirections(
+        effectiveUserPos[0],
+        effectiveUserPos[1],
+        latestLocation.lat,
+        latestLocation.lng,
+      );
     } finally {
       setNavigating(false);
     }
   }, [latestLocation, effectiveUserPos, userNavigationUsable, setFollowDevice]);
 
   const trailPoints = useMemo(() => {
-    return trailLocations.map(l => ({ lat: l.lat, lng: l.lng, ts: l.timestamp }));
+    return trailLocations.map((l) => ({ lat: l.lat, lng: l.lng, ts: l.timestamp }));
   }, [trailLocations]);
 
   if (!mapReady) return <div className="w-full h-full bg-mag-bg" />;
@@ -651,7 +752,10 @@ export function MapView() {
       {mapReady && iconsReady && (
         <MapContainer
           ref={mapRef}
-          center={mapCenter || (latestLocation ? [latestLocation.lat, latestLocation.lng] : [6.5244, 3.3792])}
+          center={
+            mapCenter ||
+            (latestLocation ? [latestLocation.lat, latestLocation.lng] : [6.5244, 3.3792])
+          }
           zoom={mapZoom || 17}
           className="w-full h-full"
           zoomControl={false}
@@ -687,7 +791,9 @@ export function MapView() {
                   <div className="font-bold">Your Position</div>
                   {userPinned && <div className="text-xs text-mag-text-muted">Pinned manually</div>}
                   {!userPinned && userAccuracy != null && (
-                    <div className="text-xs text-mag-text-muted">Accuracy: ±{formatAccuracyMeters(userAccuracy)}</div>
+                    <div className="text-xs text-mag-text-muted">
+                      Accuracy: ±{formatAccuracyMeters(userAccuracy)}
+                    </div>
                   )}
                 </div>
               </Popup>
@@ -714,10 +820,15 @@ export function MapView() {
               <Popup>
                 <div className="text-center">
                   <div className="font-bold">{device?.id || 'Device'}</div>
-                  {deviceAddress && <div className="text-xs text-mag-text-muted">{deviceAddress}</div>}
+                  {deviceAddress && (
+                    <div className="text-xs text-mag-text-muted">{deviceAddress}</div>
+                  )}
                   {latestLocation && (
                     <div className="text-xs text-mag-text-muted mt-1">
-                      Accuracy: ±{latestLocation.accuracy ? formatAccuracyMeters(latestLocation.accuracy) : 'Unknown'}
+                      Accuracy: ±
+                      {latestLocation.accuracy
+                        ? formatAccuracyMeters(latestLocation.accuracy)
+                        : 'Unknown'}
                     </div>
                   )}
                 </div>
@@ -756,7 +867,7 @@ export function MapView() {
           {/* Trail */}
           {showTrail && trailPoints.length > 1 && !navigationRoute && !showPathTracker && (
             <Polyline
-              positions={trailPoints.map(p => [p.lat, p.lng])}
+              positions={trailPoints.map((p) => [p.lat, p.lng])}
               pathOptions={{
                 color: '#FFFFFF',
                 weight: 3,
@@ -780,20 +891,32 @@ export function MapView() {
 
           {/* Community Heatmap */}
 
-
           {/* Waypoints */}
-          {navigationRoute && navigationRoute.steps.map((step: any, i: number) => (
-            waypointIcon && step.maneuver && (
-              <Marker key={`wp-${i}`} position={[step.maneuver.location[1], step.maneuver.location[0]]} icon={waypointIcon}>
-                <Popup>
-                  <div className="text-center">
-                    <div className="font-bold">{i === 0 ? 'Start' : i === navigationRoute.steps.length - 1 ? 'End' : `Step ${i}`}</div>
-                    <div className="text-xs text-mag-text-muted">{step.name || 'Continue'}</div>
-                  </div>
-                </Popup>
-              </Marker>
-            )
-          ))}
+          {navigationRoute &&
+            navigationRoute.steps.map(
+              (step: any, i: number) =>
+                waypointIcon &&
+                step.maneuver && (
+                  <Marker
+                    key={`wp-${i}`}
+                    position={[step.maneuver.location[1], step.maneuver.location[0]]}
+                    icon={waypointIcon}
+                  >
+                    <Popup>
+                      <div className="text-center">
+                        <div className="font-bold">
+                          {i === 0
+                            ? 'Start'
+                            : i === navigationRoute.steps.length - 1
+                              ? 'End'
+                              : `Step ${i}`}
+                        </div>
+                        <div className="text-xs text-mag-text-muted">{step.name || 'Continue'}</div>
+                      </div>
+                    </Popup>
+                  </Marker>
+                ),
+            )}
 
           {/* Distance Overlay — must be inside MapContainer for useMap() context */}
           {latestLocation && deviceOnline && (
@@ -807,7 +930,6 @@ export function MapView() {
               lastSeen={null}
             />
           )}
-
         </MapContainer>
       )}
 
@@ -815,115 +937,135 @@ export function MapView() {
       <div className="absolute bottom-4 right-3 z-[1000] flex flex-col items-end gap-1.5 md:bottom-4 bottom-20">
         <div className="bg-mag-surface-raised/90 backdrop-blur-xl border-mag-border rounded-2xl shadow-2xl p-1.5">
           <div className="grid grid-cols-2 gap-1">
-          {/* Pin position */}
-          <button
-            onClick={() => setPinning(!pinning)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
-              pinning
-                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
-            }`}
-            title="Pin your position"
-          >
-            <MapPin size={12} />
-            {pinning ? 'Tap...' : 'Pin'}
-          </button>
-
-          {/* Follow */}
-          <button
-            onClick={() => setFollowDevice(!followDevice)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
-              followDevice
-                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
-                : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
-            }`}
-            title={followDevice ? 'Stop following' : 'Follow device'}
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r={followDevice ? '3' : '1'} />
-            </svg>
-            {followDevice ? 'Track' : 'Follow'}
-          </button>
-
-          {/* Trail */}
-          <button
-            onClick={() => setShowTrail(!showTrail)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
-              showTrail
-                ? 'bg-mag-surface-raised/80 text-mag-text-dim border-mag-border/50'
-                : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
-            }`}
-            title={showTrail ? 'Hide trail' : 'Show trail'}
-          >
-            <Activity size={12} aria-hidden="true" />
-            Trail
-          </button>
-
-          {/* Satellite */}
-          <button
-            onClick={() => setShowSatellite(!showSatellite)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
-              showSatellite
-                ? 'bg-mag-primary/15 text-mag-primary-bright border border-mag-primary/25'
-                : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
-            }`}
-            title={showSatellite ? 'Map view' : 'Satellite view'}
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              {showSatellite ? (
-                <><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></>
-              ) : (
-                <><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></>
-              )}
-            </svg>
-            {showSatellite ? 'Map' : 'Sat'}
-          </button>
-
-
-
-          {/* Nav */}
-          {effectiveUserPos && latestLocation && userNavigationUsable && (
+            {/* Pin position */}
             <button
-              onClick={handleNavigate}
-              disabled={navigating}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-50"
-              title="Navigate to device"
-            >
-              <Navigation size={12} aria-hidden="true" />
-              {navigating ? '...' : 'Nav'}
-            </button>
-          )}
-
-          {/* Replay */}
-          {locations.length > 2 && (
-            <button
-              onClick={() => {
-                if (showPathTracker) {
-                  setShowPathTracker(false);
-                  setPathPlaying(false);
-                  if (followBeforeReplay.current !== null) {
-                    setFollowDevice(followBeforeReplay.current);
-                    followBeforeReplay.current = null;
-                  }
-                } else {
-                  followBeforeReplay.current = followDevice;
-                  setFollowDevice(false);
-                  setShowPathTracker(true);
-                  setPathIndex(0);
-                }
-              }}
+              onClick={() => setPinning(!pinning)}
               className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
-                showPathTracker
-                  ? 'bg-blue-500/15 text-blue-400 border border-blue-500/20'
+                pinning
+                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                   : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
               }`}
-              title={showPathTracker ? 'Close replay' : 'Replay trail'}
+              title="Pin your position"
             >
-              <Play size={12} aria-hidden="true" />
-              {showPathTracker ? 'Close' : 'Replay'}
+              <MapPin size={12} />
+              {pinning ? 'Tap...' : 'Pin'}
             </button>
-          )}
-        </div>
+
+            {/* Follow */}
+            <button
+              onClick={() => setFollowDevice(!followDevice)}
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
+                followDevice
+                  ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
+                  : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
+              }`}
+              title={followDevice ? 'Stop following' : 'Follow device'}
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r={followDevice ? '3' : '1'} />
+              </svg>
+              {followDevice ? 'Track' : 'Follow'}
+            </button>
+
+            {/* Trail */}
+            <button
+              onClick={() => setShowTrail(!showTrail)}
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
+                showTrail
+                  ? 'bg-mag-surface-raised/80 text-mag-text-dim border-mag-border/50'
+                  : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
+              }`}
+              title={showTrail ? 'Hide trail' : 'Show trail'}
+            >
+              <Activity size={12} aria-hidden="true" />
+              Trail
+            </button>
+
+            {/* Satellite */}
+            <button
+              onClick={() => setShowSatellite(!showSatellite)}
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
+                showSatellite
+                  ? 'bg-mag-primary/15 text-mag-primary-bright border border-mag-primary/25'
+                  : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
+              }`}
+              title={showSatellite ? 'Map view' : 'Satellite view'}
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                {showSatellite ? (
+                  <>
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </>
+                ) : (
+                  <>
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z" />
+                  </>
+                )}
+              </svg>
+              {showSatellite ? 'Map' : 'Sat'}
+            </button>
+
+            {/* Nav */}
+            {effectiveUserPos && latestLocation && userNavigationUsable && (
+              <button
+                onClick={handleNavigate}
+                disabled={navigating}
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-50"
+                title="Navigate to device"
+              >
+                <Navigation size={12} aria-hidden="true" />
+                {navigating ? '...' : 'Nav'}
+              </button>
+            )}
+
+            {/* Replay */}
+            {locations.length > 2 && (
+              <button
+                onClick={() => {
+                  if (showPathTracker) {
+                    setShowPathTracker(false);
+                    setPathPlaying(false);
+                    if (followBeforeReplay.current !== null) {
+                      setFollowDevice(followBeforeReplay.current);
+                      followBeforeReplay.current = null;
+                    }
+                  } else {
+                    followBeforeReplay.current = followDevice;
+                    setFollowDevice(false);
+                    setShowPathTracker(true);
+                    setPathIndex(0);
+                  }
+                }}
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
+                  showPathTracker
+                    ? 'bg-blue-500/15 text-blue-400 border border-blue-500/20'
+                    : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
+                }`}
+                title={showPathTracker ? 'Close replay' : 'Replay trail'}
+              >
+                <Play size={12} aria-hidden="true" />
+                {showPathTracker ? 'Close' : 'Replay'}
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -947,7 +1089,10 @@ export function MapView() {
               min={0}
               max={trailLocations.length - 1}
               value={pathIndex}
-              onChange={(e) => { setPathIndex(Number(e.target.value)); setPathPlaying(false); }}
+              onChange={(e) => {
+                setPathIndex(Number(e.target.value));
+                setPathPlaying(false);
+              }}
               className="w-32 sm:w-48 h-1.5 bg-mag-border rounded-full appearance-none cursor-pointer"
             />
 

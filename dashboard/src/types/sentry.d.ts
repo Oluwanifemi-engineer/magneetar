@@ -22,7 +22,7 @@ declare module '@sentry/nextjs' {
 
   export function startSpan<T>(
     context: { name: string; op: string },
-    callback: () => Promise<T>
+    callback: () => Promise<T>,
   ): Promise<T>;
 
   export const browserTracingIntegration: any;

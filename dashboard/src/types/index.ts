@@ -198,11 +198,7 @@ export interface UserProfile {
 // Scope set a developer key may carry. The key's effective rights are ALWAYS
 // intersected with the owning account's own RBAC rights server-side — a
 // viewer-shared device stays read-only even through a devices:write key.
-export type ApiKeyScope =
-  | 'devices:read'
-  | 'devices:write'
-  | 'alerts:read'
-  | 'media:read';
+export type ApiKeyScope = 'devices:read' | 'devices:write' | 'alerts:read' | 'media:read';
 
 // 'live' keys carry any granted scope; 'readonly' keys are structurally
 // incapable of write scopes — enforced server-side at creation AND at every
@@ -266,7 +262,18 @@ export interface Geofence {
 
 // ─── UI State ────────────────────────────────────────────────────────────────
 
-export type TabId = 'sentinel' | 'commands' | 'location' | 'zones' | 'media' | 'evidence' | 'guardian' | 'family' | 'analytics' | 'alerts' | 'errors';
+export type TabId =
+  | 'sentinel'
+  | 'commands'
+  | 'location'
+  | 'zones'
+  | 'media'
+  | 'evidence'
+  | 'guardian'
+  | 'family'
+  | 'analytics'
+  | 'alerts'
+  | 'errors';
 
 export interface UIState {
   sidebarOpen: boolean;
@@ -277,11 +284,11 @@ export interface UIState {
 // ─── Navigation ──────────────────────────────────────────────────────────────
 
 export interface NavigationInfo {
-  distance: number;        // meters
-  bearing: number;         // degrees (0-360)
-  bearingLabel: string;    // N, NE, E, SE, S, SW, W, NW
-  estimatedTime: string;   // formatted time string
-  speed: number;           // assumed km/h
+  distance: number; // meters
+  bearing: number; // degrees (0-360)
+  bearingLabel: string; // N, NE, E, SE, S, SW, W, NW
+  estimatedTime: string; // formatted time string
+  speed: number; // assumed km/h
 }
 
 // ─── Alert ───────────────────────────────────────────────────────────────────
@@ -289,7 +296,13 @@ export interface NavigationInfo {
 export interface Alert {
   id: string;
   device_id: string;
-  type: 'sim_change' | 'offline' | 'geofence_breach' | 'low_battery' | 'command_failed' | 'intruder_detected';
+  type:
+    | 'sim_change'
+    | 'offline'
+    | 'geofence_breach'
+    | 'low_battery'
+    | 'command_failed'
+    | 'intruder_detected';
   message: string;
   timestamp: string;
   severity: 'info' | 'warning' | 'critical';

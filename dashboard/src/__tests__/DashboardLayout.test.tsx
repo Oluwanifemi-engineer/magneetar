@@ -49,7 +49,11 @@ jest.mock('@/components/ui/DarkMode', () => ({
 }));
 jest.mock('@/components/onboarding/OnboardingFlow', () => ({
   OnboardingFlow: () => null,
-  useOnboarding: () => ({ showOnboarding: false, completeOnboarding: jest.fn(), skipOnboarding: jest.fn() }),
+  useOnboarding: () => ({
+    showOnboarding: false,
+    completeOnboarding: jest.fn(),
+    skipOnboarding: jest.fn(),
+  }),
 }));
 jest.mock('@/components/ui/KeyboardShortcuts', () => ({
   KeyboardShortcutsHelp: () => null,
@@ -77,7 +81,11 @@ describe('DashboardLayout — data layer mount (regression)', () => {
     // Import the layout inside the test so jest hoisting resolves the mocked
     // hooks module before the component body executes.
     const Layout = require('@/app/dashboard/layout').default;
-    render(<Layout><div data-testid="child">content</div></Layout>);
+    render(
+      <Layout>
+        <div data-testid="child">content</div>
+      </Layout>,
+    );
 
     // The regression guard: if the layout ever stops mounting the data layer,
     // these spies are never invoked and the test fails. (toHaveBeenCalled,

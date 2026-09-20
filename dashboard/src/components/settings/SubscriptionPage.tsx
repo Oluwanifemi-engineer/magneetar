@@ -88,7 +88,13 @@ export function SubscriptionPage() {
   }, []);
 
   const fetchSubscription = async () => {
-    setSubscription({ plan: 'free', status: 'inactive', tier: 'free', current_period_start: null, current_period_end: null });
+    setSubscription({
+      plan: 'free',
+      status: 'inactive',
+      tier: 'free',
+      current_period_start: null,
+      current_period_end: null,
+    });
     setLoading(false);
   };
 
@@ -112,9 +118,7 @@ export function SubscriptionPage() {
       {/* Header */}
       <div>
         <h2 className="text-lg font-display font-bold text-mag-text">Subscription</h2>
-        <p className="text-xs text-mag-text-muted mt-1">
-          Manage your plan and billing
-        </p>
+        <p className="text-xs text-mag-text-muted mt-1">Manage your plan and billing</p>
       </div>
 
       {/* Current Plan */}
@@ -124,9 +128,7 @@ export function SubscriptionPage() {
             <div className="text-xs font-mono text-mag-text-muted uppercase tracking-wider font-bold">
               Current Plan
             </div>
-            <div className="text-sm font-bold text-mag-text mt-1 capitalize">
-              {currentTier}
-            </div>
+            <div className="text-sm font-bold text-mag-text mt-1 capitalize">{currentTier}</div>
           </div>
           {subscription?.current_period_end && (
             <div className="text-right">
@@ -169,7 +171,8 @@ export function SubscriptionPage() {
         {PLANS.map((plan) => {
           const Icon = plan.icon;
           const isCurrent = currentTier === plan.id;
-          const isUpgrade = PLANS.findIndex(p => p.id === plan.id) > PLANS.findIndex(p => p.id === currentTier);
+          const isUpgrade =
+            PLANS.findIndex((p) => p.id === plan.id) > PLANS.findIndex((p) => p.id === currentTier);
 
           return (
             <div
@@ -188,22 +191,33 @@ export function SubscriptionPage() {
 
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    isCurrent ? 'bg-mag-primary/10' : 'bg-mag-surface'
-                  }`}>
-                    <Icon size={18} className={isCurrent ? 'text-mag-text' : 'text-mag-text-muted'} />
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                      isCurrent ? 'bg-mag-primary/10' : 'bg-mag-surface'
+                    }`}
+                  >
+                    <Icon
+                      size={18}
+                      className={isCurrent ? 'text-mag-text' : 'text-mag-text-muted'}
+                    />
                   </div>
                   <div>
-                    <div className={`text-sm font-bold ${isCurrent ? 'text-mag-text' : 'text-mag-text'}`}>
+                    <div
+                      className={`text-sm font-bold ${isCurrent ? 'text-mag-text' : 'text-mag-text'}`}
+                    >
                       {plan.name}
                     </div>
                     <div className="flex items-baseline gap-1">
-                      <span className={`text-xl font-display font-extrabold ${isCurrent ? 'text-mag-text' : 'text-mag-text'}`}>
+                      <span
+                        className={`text-xl font-display font-extrabold ${isCurrent ? 'text-mag-text' : 'text-mag-text'}`}
+                      >
                         {billingCycle === 'yearly' && plan.yearlyPrice
                           ? `₦${parseInt(plan.yearlyPrice.replace(/[₦,]/g, '')) / 12}`
                           : plan.price}
                       </span>
-                      <span className={`text-[11px] font-mono ${isCurrent ? 'text-mag-text-muted' : 'text-mag-text-muted'}`}>
+                      <span
+                        className={`text-[11px] font-mono ${isCurrent ? 'text-mag-text-muted' : 'text-mag-text-muted'}`}
+                      >
                         {billingCycle === 'yearly' ? '/month (billed yearly)' : plan.period}
                       </span>
                     </div>
@@ -229,8 +243,13 @@ export function SubscriptionPage() {
               <ul className="mt-4 space-y-1.5">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2">
-                    <Check size={12} className={isCurrent ? 'text-emerald-400' : 'text-emerald-500'} />
-                    <span className={`text-[11px] ${isCurrent ? 'text-mag-text-muted' : 'text-mag-text-muted'}`}>
+                    <Check
+                      size={12}
+                      className={isCurrent ? 'text-emerald-400' : 'text-emerald-500'}
+                    />
+                    <span
+                      className={`text-[11px] ${isCurrent ? 'text-mag-text-muted' : 'text-mag-text-muted'}`}
+                    >
                       {feature}
                     </span>
                   </li>
@@ -248,8 +267,8 @@ export function SubscriptionPage() {
           <span className="text-xs font-bold text-mag-text">Payment</span>
         </div>
         <p className="text-[11px] text-mag-text-muted leading-relaxed">
-          Payments are processed securely via Paystack. We accept all Nigerian debit cards,
-          bank transfers, and USSD. You can cancel anytime from this page.
+          Payments are processed securely via Paystack. We accept all Nigerian debit cards, bank
+          transfers, and USSD. You can cancel anytime from this page.
         </p>
       </div>
     </div>

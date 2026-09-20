@@ -33,7 +33,7 @@ describe('Device sharing API', () => {
 
     expect(mockFetch).toHaveBeenCalledWith(
       'https://api.magneetar.me/api/dashboard/devices/dev-1/shares',
-      expect.objectContaining({ method: 'GET' })
+      expect.objectContaining({ method: 'GET' }),
     );
     expect(res.shares).toEqual(shares);
   });
@@ -49,7 +49,7 @@ describe('Device sharing API', () => {
       expect.objectContaining({
         method: 'POST',
         body: JSON.stringify({ email: 'Family@Example.com', role: 'admin' }),
-      })
+      }),
     );
     expect(res.share_id).toBe('s2');
   });
@@ -62,7 +62,7 @@ describe('Device sharing API', () => {
 
     expect(mockFetch).toHaveBeenCalledWith(
       'https://api.magneetar.me/api/dashboard/devices/dev-1/shares/s3',
-      expect.objectContaining({ method: 'DELETE' })
+      expect.objectContaining({ method: 'DELETE' }),
     );
     expect(res.share_id).toBe('s3');
   });

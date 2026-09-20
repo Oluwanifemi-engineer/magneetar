@@ -33,18 +33,38 @@ function createMockWs() {
   mockWsOnmessage = null;
   mockWsReadyState = 1; // WebSocket.OPEN
   return {
-    get onopen() { return mockWsOnopen; },
-    set onopen(fn) { mockWsOnopen = fn; },
-    get onclose() { return mockWsOnclose; },
-    set onclose(fn) { mockWsOnclose = fn; },
-    get onerror() { return mockWsOnerror; },
-    set onerror(fn) { mockWsOnerror = fn; },
-    get onmessage() { return mockWsOnmessage; },
-    set onmessage(fn) { mockWsOnmessage = fn; },
+    get onopen() {
+      return mockWsOnopen;
+    },
+    set onopen(fn) {
+      mockWsOnopen = fn;
+    },
+    get onclose() {
+      return mockWsOnclose;
+    },
+    set onclose(fn) {
+      mockWsOnclose = fn;
+    },
+    get onerror() {
+      return mockWsOnerror;
+    },
+    set onerror(fn) {
+      mockWsOnerror = fn;
+    },
+    get onmessage() {
+      return mockWsOnmessage;
+    },
+    set onmessage(fn) {
+      mockWsOnmessage = fn;
+    },
     send: mockWsSend,
     close: mockWsClose,
-    get readyState() { return mockWsReadyState; },
-    set readyState(v) { mockWsReadyState = v; },
+    get readyState() {
+      return mockWsReadyState;
+    },
+    set readyState(v) {
+      mockWsReadyState = v;
+    },
   };
 }
 
@@ -79,7 +99,7 @@ jest.mock('@/store/useStore', () => {
       locations: [],
       latestLocation: null,
       followDevice: true,
-      mapCenter: [9.0820, 8.6753],
+      mapCenter: [9.082, 8.6753],
       addAlert: mockAddAlert,
       setDevices: mockSetDevices,
       setLocations: mockSetLocations,
@@ -94,7 +114,7 @@ jest.mock('@/store/useStore', () => {
     devices: [],
     selectedDeviceId: null,
     followDevice: true,
-    mapCenter: [9.0820, 8.6753] as [number, number],
+    mapCenter: [9.082, 8.6753] as [number, number],
     locations: [],
   });
   storeFn.setState = jest.fn();
@@ -123,7 +143,7 @@ describe('useWebSocket Hook', () => {
       devices: [],
       selectedDeviceId: null,
       followDevice: true,
-      mapCenter: [9.0820, 8.6753] as [number, number],
+      mapCenter: [9.082, 8.6753] as [number, number],
       locations: [],
     });
     useStoreModule.useStore.setState.mockClear();
@@ -167,14 +187,18 @@ describe('useWebSocket Hook', () => {
   it('handles location messages from WebSocket', () => {
     const useStoreModule = jest.requireMock('@/store/useStore') as UseStoreMockModule;
     const testDevice = {
-      id: 'device-001', lat: null, lng: null,
-      battery_percent: null, is_online: false, last_seen: '',
+      id: 'device-001',
+      lat: null,
+      lng: null,
+      battery_percent: null,
+      is_online: false,
+      last_seen: '',
     };
     useStoreModule.useStore.getState.mockReturnValue({
       devices: [testDevice],
       selectedDeviceId: 'device-001',
       followDevice: true,
-      mapCenter: [9.0820, 8.6753] as [number, number],
+      mapCenter: [9.082, 8.6753] as [number, number],
       locations: [],
     });
 
@@ -189,7 +213,7 @@ describe('useWebSocket Hook', () => {
       type: 'location',
       data: {
         device_id: 'device-001',
-        lat: 9.0820,
+        lat: 9.082,
         lng: 8.6753,
         speed: 0,
         battery: 85,
@@ -269,7 +293,9 @@ describe('useWebSocket Hook', () => {
 
     expect(() => {
       act(() => {
-        mockWsOnmessage?.({ data: JSON.stringify({ type: 'command_ack', data: { status: 'executed' } }) });
+        mockWsOnmessage?.({
+          data: JSON.stringify({ type: 'command_ack', data: { status: 'executed' } }),
+        });
       });
     }).not.toThrow();
     expect(mockApplyCommandAck).not.toHaveBeenCalled();
@@ -303,7 +329,7 @@ describe('useWebSocket Hook', () => {
         device_id: 'device-001',
         type: 'offline',
         message: 'Device went offline',
-      })
+      }),
     );
   });
 

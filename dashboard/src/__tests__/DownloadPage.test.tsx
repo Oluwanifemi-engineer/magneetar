@@ -8,7 +8,9 @@ import '@testing-library/jest-dom/jest-globals';
 // next/link requires a router context in tests — render a plain anchor instead.
 jest.mock('next/link', () => {
   const Link = ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>{children}</a>
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
   return Link;
 });
@@ -76,7 +78,10 @@ describe('Download Page', () => {
     // Download link should resolve to ticket-signed URL
     const downloadLink = screen.getByRole('link', { name: /download magneetar/i });
     await waitFor(() => {
-      expect(downloadLink).toHaveAttribute('href', expect.stringContaining('api.magneetar.me/apk/download?expires='));
+      expect(downloadLink).toHaveAttribute(
+        'href',
+        expect.stringContaining('api.magneetar.me/apk/download?expires='),
+      );
     });
   });
 
@@ -120,7 +125,10 @@ describe('Download Page', () => {
     // Wait for the pre-minted ticket so the click has a valid fallback URL.
     const link = screen.getByRole('link', { name: /download magneetar/i });
     await waitFor(() => {
-      expect(link).toHaveAttribute('href', expect.stringContaining('api.magneetar.me/apk/download?expires='));
+      expect(link).toHaveAttribute(
+        'href',
+        expect.stringContaining('api.magneetar.me/apk/download?expires='),
+      );
     });
 
     // Spy on anchor clicks so the jsdom navigation doesn't actually run.
@@ -136,8 +144,8 @@ describe('Download Page', () => {
       // (the old flow navigated via window.location.href instead, which some
       // browsers treated as a page refresh — no download). The mint + fetch +
       // blob chain is async, so wait for the download anchor specifically.
-      const apkDownloadClicked = clickSpy.mock.instances.some(
-        (inst) => (inst as unknown as HTMLAnchorElement)?.download?.includes('.apk')
+      const apkDownloadClicked = clickSpy.mock.instances.some((inst) =>
+        (inst as unknown as HTMLAnchorElement)?.download?.includes('.apk'),
       );
       expect(apkDownloadClicked).toBe(true);
     });
@@ -146,7 +154,6 @@ describe('Download Page', () => {
 
     clickSpy.mockRestore();
   });
-
 });
 
 describe('pickDownloadUrl (download ticket selection)', () => {

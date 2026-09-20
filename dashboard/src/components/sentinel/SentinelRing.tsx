@@ -25,11 +25,16 @@ function getScoreBg(score: number): string {
 
 function getThreatLabel(level: string): string {
   switch (level) {
-    case 'SAFE': return 'SAFE';
-    case 'ELEVATED': return 'ELEVATED';
-    case 'HIGH': return 'HIGH';
-    case 'CRITICAL': return 'CRITICAL';
-    default: return 'UNKNOWN';
+    case 'SAFE':
+      return 'SAFE';
+    case 'ELEVATED':
+      return 'ELEVATED';
+    case 'HIGH':
+      return 'HIGH';
+    case 'CRITICAL':
+      return 'CRITICAL';
+    default:
+      return 'UNKNOWN';
   }
 }
 
@@ -52,14 +57,7 @@ export function SentinelRing({ score, threatLevel, anomalies = [] }: SentinelRin
       <div className="relative">
         <svg width="120" height="120" viewBox="0 0 100 100">
           {/* Background circle */}
-          <circle
-            cx="50"
-            cy="50"
-            r="45"
-            fill="none"
-            stroke="rgba(42,42,56,0.5)"
-            strokeWidth="8"
-          />
+          <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(42,42,56,0.5)" strokeWidth="8" />
           {/* Progress circle */}
           <circle
             cx="50"

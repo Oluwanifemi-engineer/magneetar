@@ -36,7 +36,7 @@ export function StatusIndicator({ isOnline, signal, lastSeen, className }: Statu
             className={cn(
               'w-[3px] rounded-sm transition-colors duration-300',
               level <= bars ? signalColors[signal] : 'bg-mag-border/50',
-              level <= bars && signal === 'strong' && 'shadow-[0_0_4px_rgba(34,197,94,0.3)]'
+              level <= bars && signal === 'strong' && 'shadow-[0_0_4px_rgba(34,197,94,0.3)]',
             )}
             style={{ height: `${level * 20}%` }}
           />
@@ -44,16 +44,22 @@ export function StatusIndicator({ isOnline, signal, lastSeen, className }: Statu
       </div>
 
       {/* Status dot */}
-      <div className={cn(
-        'w-1.5 h-1.5 rounded-full transition-colors duration-300',
-        isOnline ? 'bg-mag-primary shadow-[0_0_6px_rgba(34,197,94,0.4)]' : 'bg-mag-text-mag-text-dim'
-      )} />
+      <div
+        className={cn(
+          'w-1.5 h-1.5 rounded-full transition-colors duration-300',
+          isOnline
+            ? 'bg-mag-primary shadow-[0_0_6px_rgba(34,197,94,0.4)]'
+            : 'bg-mag-text-mag-text-dim',
+        )}
+      />
 
       {/* Status text */}
-      <span className={cn(
-        'text-[11px] font-mono font-bold uppercase tracking-wider',
-        isOnline ? 'text-mag-primary-bright' : 'text-mag-text-dim'
-      )}>
+      <span
+        className={cn(
+          'text-[11px] font-mono font-bold uppercase tracking-wider',
+          isOnline ? 'text-mag-primary-bright' : 'text-mag-text-dim',
+        )}
+      >
         {isOnline ? 'ONLINE' : 'OFFLINE'}
       </span>
     </div>

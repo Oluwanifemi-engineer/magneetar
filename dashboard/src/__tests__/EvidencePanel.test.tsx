@@ -106,7 +106,7 @@ describe('EvidencePanel — recovery dossier export', () => {
     });
     expect(mockToast).toHaveBeenCalledWith(
       expect.stringContaining('Recovery dossier downloaded'),
-      'success'
+      'success',
     );
   });
 

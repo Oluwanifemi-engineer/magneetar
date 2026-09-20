@@ -6,7 +6,11 @@ import { useEffect, useRef } from 'react';
  * A soft gradient orb that follows the cursor position within its parent.
  * Gives the premium "living background" effect seen on Linear, Stripe, Vercel.
  */
-export function CursorGlow({ className = '', color = 'rgba(255,255,255,0.06)', size = 600 }: {
+export function CursorGlow({
+  className = '',
+  color = 'rgba(255,255,255,0.06)',
+  size = 600,
+}: {
   className?: string;
   color?: string;
   size?: number;

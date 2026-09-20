@@ -7,7 +7,9 @@ import '@testing-library/jest-dom/jest-globals';
 
 jest.mock('next/link', () => {
   const Link = ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>{children}</a>
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
   return Link;
 });
@@ -52,7 +54,7 @@ describe('Verify Email Page', () => {
       expect.objectContaining({
         method: 'POST',
         body: JSON.stringify({ token: 'verify-token-abc' }),
-      })
+      }),
     );
   });
 

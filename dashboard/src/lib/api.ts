@@ -1,4 +1,16 @@
-import { Device, Location, Command, MediaItem, MediaDetail, ErrorLogResponse, UserProfile, Geofence, GeofenceAutoAction, DeviceShare, ShareRole } from '@/types';
+import {
+  Device,
+  Location,
+  Command,
+  MediaItem,
+  MediaDetail,
+  ErrorLogResponse,
+  UserProfile,
+  Geofence,
+  GeofenceAutoAction,
+  DeviceShare,
+  ShareRole,
+} from '@/types';
 
 // ─── Configuration ───────────────────────────────────────────────────────────
 
@@ -29,9 +41,7 @@ class MagneetarAPI {
     // been configured yet — e.g. the Sidebar's stats fetch can fire before
     // useDevices() sets credentials on the instance, which used to send an
     // empty Bearer token and 401 on first load after login.
-    const sessionKey = typeof window !== 'undefined'
-      ? sessionStorage.getItem('mt_api_key')
-      : null;
+    const sessionKey = typeof window !== 'undefined' ? sessionStorage.getItem('mt_api_key') : null;
     const key = this.apiKey || sessionKey || '';
 
     // Both login modes (account and API-key) store a JWT in mt_api_key — the
@@ -76,7 +86,10 @@ class MagneetarAPI {
    * ({ requires_2fa, two_factor_token }) instead of tokens — callers must
    * branch on requires_2fa and complete loginTwoFactor().
    */
-  async loginUser(email: string, password: string): Promise<{
+  async loginUser(
+    email: string,
+    password: string,
+  ): Promise<{
     token?: string;
     refresh_token?: string;
     requires_2fa?: boolean;
@@ -86,8 +99,14 @@ class MagneetarAPI {
   }
 
   /** Second factor step: exchange the challenge token + TOTP code for real tokens. */
-  async loginTwoFactor(twoFactorToken: string, code: string): Promise<{ token: string; refresh_token: string }> {
-    return this.request('/api/auth/user/login/2fa', 'POST', { two_factor_token: twoFactorToken, code });
+  async loginTwoFactor(
+    twoFactorToken: string,
+    code: string,
+  ): Promise<{ token: string; refresh_token: string }> {
+    return this.request('/api/auth/user/login/2fa', 'POST', {
+      two_factor_token: twoFactorToken,
+      code,
+    });
   }
 
   /**
@@ -100,8 +119,16 @@ class MagneetarAPI {
   }
 
   /** Reset the password with the emailed token. Returns tokens (auto-login). */
-  async resetPassword(email: string, token: string, newPassword: string): Promise<{ token: string; refresh_token: string }> {
-    return this.request('/api/auth/reset-password', 'POST', { email, token, new_password: newPassword });
+  async resetPassword(
+    email: string,
+    token: string,
+    newPassword: string,
+  ): Promise<{ token: string; refresh_token: string }> {
+    return this.request('/api/auth/reset-password', 'POST', {
+      email,
+      token,
+      new_password: newPassword,
+    });
   }
 
   /** Verify the email with the emailed token. */
@@ -110,17 +137,28 @@ class MagneetarAPI {
   }
 
   /** Re-send the verification email for the signed-in account. */
-  async resendVerificationEmail(): Promise<{ status: string; message: string; delivered: boolean }> {
+  async resendVerificationEmail(): Promise<{
+    status: string;
+    message: string;
+    delivered: boolean;
+  }> {
     return this.request('/api/auth/verify-email/resend', 'POST');
   }
 
   /** Start 2FA enrollment: returns the secret + provisioning URI + QR data-URI. */
-  async setupTwoFactor(): Promise<{ secret: string; otpauth_uri: string; qr_svg_data_uri: string }> {
+  async setupTwoFactor(): Promise<{
+    secret: string;
+    otpauth_uri: string;
+    qr_svg_data_uri: string;
+  }> {
     return this.request('/api/auth/2fa/setup', 'POST');
   }
 
   /** Confirm enrollment with the account password + a fresh TOTP code. */
-  async enableTwoFactor(password: string, code: string): Promise<{ status: string; totp_enabled: boolean }> {
+  async enableTwoFactor(
+    password: string,
+    code: string,
+  ): Promise<{ status: string; totp_enabled: boolean }> {
     return this.request('/api/auth/2fa/enable', 'POST', { password, code });
   }
 
@@ -153,7 +191,12 @@ class MagneetarAPI {
    * master API key for admins) before queueing, so a stolen dashboard
    * session alone can never factory-reset a device.
    */
-  async issueCommand(deviceId: string, command: string, params = '', password?: string): Promise<{ status: string; command_id: number }> {
+  async issueCommand(
+    deviceId: string,
+    command: string,
+    params = '',
+    password?: string,
+  ): Promise<{ status: string; command_id: number }> {
     return this.request('/api/dashboard/command', 'POST', {
       device_id: deviceId,
       command,
@@ -168,7 +211,10 @@ class MagneetarAPI {
    * audit trail (wipe/lock/alarm), so a dashboard session alone is not enough
    * to erase them.
    */
-  async deleteCommand(commandId: number, password: string): Promise<{ status: string; deleted_id: number }> {
+  async deleteCommand(
+    commandId: number,
+    password: string,
+  ): Promise<{ status: string; deleted_id: number }> {
     return this.request(`/api/dashboard/commands/${commandId}`, 'DELETE', { password });
   }
 
@@ -177,8 +223,16 @@ class MagneetarAPI {
    * executed/failed/expired entries but KEEPS pending ones (an in-flight
    * wipe/lock must never be erased mid-delivery). Step-up password required.
    */
-  async clearCommandHistory(deviceId: string, password: string, onlyFinished = true): Promise<{ status: string; deleted: number }> {
-    return this.request(`/api/dashboard/commands/device/${deviceId}?only_finished=${onlyFinished}`, 'DELETE', { password });
+  async clearCommandHistory(
+    deviceId: string,
+    password: string,
+    onlyFinished = true,
+  ): Promise<{ status: string; deleted: number }> {
+    return this.request(
+      `/api/dashboard/commands/device/${deviceId}?only_finished=${onlyFinished}`,
+      'DELETE',
+      { password },
+    );
   }
 
   // ── Media ───────────────────────────────────────────────────────────────
@@ -196,7 +250,10 @@ class MagneetarAPI {
    * mode) or the master API key (admin mode) — a dashboard session alone is
    * not enough to destroy evidence.
    */
-  async deleteMedia(mediaId: number, password: string): Promise<{ status: string; deleted_id: number }> {
+  async deleteMedia(
+    mediaId: number,
+    password: string,
+  ): Promise<{ status: string; deleted_id: number }> {
     return this.request(`/api/dashboard/media/${mediaId}/delete`, 'POST', { password });
   }
 
@@ -334,7 +391,11 @@ class MagneetarAPI {
   }
 
   /** Grant (or update) another account's access to a device (owner only). */
-  async addShare(deviceId: string, email: string, role: ShareRole): Promise<{
+  async addShare(
+    deviceId: string,
+    email: string,
+    role: ShareRole,
+  ): Promise<{
     status: string;
     share_id: string;
     role: ShareRole;
@@ -343,7 +404,10 @@ class MagneetarAPI {
   }
 
   /** Revoke an account's access to a device (owner only). */
-  async revokeShare(deviceId: string, shareId: string): Promise<{ status: string; share_id: string }> {
+  async revokeShare(
+    deviceId: string,
+    shareId: string,
+  ): Promise<{ status: string; share_id: string }> {
     return this.request(`/api/dashboard/devices/${deviceId}/shares/${shareId}`, 'DELETE');
   }
 
@@ -422,14 +486,20 @@ class MagneetarAPI {
    * the Magneetar app on the phone (first 8 hex chars of SHA-256 of the
    * device key). Rate-limited per user server-side.
    */
-  async claimDeviceByPairing(deviceId: string, pairingCode: string): Promise<{ status: string; device_id: string; owner_id: string | null }> {
+  async claimDeviceByPairing(
+    deviceId: string,
+    pairingCode: string,
+  ): Promise<{ status: string; device_id: string; owner_id: string | null }> {
     return this.request('/api/dashboard/devices/claim-by-pairing', 'POST', {
       device_id: deviceId,
       pairing_code: pairingCode,
     });
   }
 
-  async deleteDevice(deviceId: string, password: string): Promise<{ status: string; message: string }> {
+  async deleteDevice(
+    deviceId: string,
+    password: string,
+  ): Promise<{ status: string; message: string }> {
     // Step-up password: deletion is destructive, so the server re-authenticates
     // with the account password (users) or the master API key (admin).
     return this.request(`/api/dashboard/devices/${deviceId}`, 'DELETE', { password });
@@ -440,7 +510,9 @@ class MagneetarAPI {
    * server dims after ~30 days of silence. One password covers all of them
    * (step-up: account password for users, master API key for admins).
    */
-  async deleteArchivedDevices(password: string): Promise<{ status: string; deleted: string[]; count: number }> {
+  async deleteArchivedDevices(
+    password: string,
+  ): Promise<{ status: string; deleted: string[]; count: number }> {
     return this.request('/api/dashboard/devices/archived', 'DELETE', { password });
   }
 
@@ -449,132 +521,278 @@ class MagneetarAPI {
   }
 
   // ── Stubs for deleted features (keep dashboard compiling) ─────────────
-  async getApiKeys(): Promise<{ api_keys: any[] }> { return { api_keys: [] }; }
-  async createApiKey(_data: any): Promise<any> { return {}; }
-  async revokeApiKey(_keyId: string, _password: string): Promise<any> { return {}; }
-  async rotateApiKey(_keyId: string, _password: string): Promise<any> { return {}; }
-  async getSubscription(): Promise<any> { return { plan: 'free', status: 'inactive', tier: 'free' }; }
-  async initializePayment(_plan: string, _email: string): Promise<any> { return {}; }
-  async getBeneficiaries(): Promise<any> { return { beneficiaries: [] }; }
-  async addBeneficiary(_data: any): Promise<any> { return {}; }
-  async removeBeneficiary(_id: string): Promise<any> { return {}; }
-  async getSmartZones(): Promise<any> { return { zones: [] }; }
-  async createSmartZone(_data: any): Promise<any> { return {}; }
-  async deleteSmartZone(_id: string): Promise<any> { return {}; }
-  async autoDiscoverZones(): Promise<any> { return { zones: [] }; }
-  async getAnomalies(): Promise<any> { return { anomalies: [] }; }
-  async getReferralCode(): Promise<any> { return {}; }
-  async getReferralStats(): Promise<any> { return {}; }
-  async applyReferralCode(_code: string): Promise<any> { return {}; }
-  async getReferralLeaderboard(): Promise<any> { return { leaders: [] }; }
-  async getAdminStats(): Promise<any> { return {}; }
-  async getFeatureFlags(): Promise<any> { return { flags: {} }; }
-  async toggleFeatureFlag(_name: string, _enabled: boolean): Promise<any> { return {}; }
-  async toggleMaintenanceMode(): Promise<any> { return {}; }
-  async getAdminUsers(): Promise<any> { return { users: [], total: 0 }; }
-  async getAdminDevices(): Promise<any> { return { devices: [], total: 0 }; }
-  async getGuardianProfile(): Promise<any> { return {}; }
-  async setGuardianOptIn(_data: any): Promise<any> { return {}; }
-  async launchRecovery(_deviceId: string, _desc?: string): Promise<any> { return {}; }
-  async getRecoveryRequests(): Promise<any> { return { requests: [] }; }
-  async closeRecovery(_requestId: string): Promise<any> { return {}; }
-  async getNearbyRecovery(_lat: number, _lng: number): Promise<any> { return { requests: [] }; }
-  async reportSighting(_data: any): Promise<any> { return {}; }
-  async getFamilyCircle(): Promise<any> { return { members: [] }; }
-  async inviteFamilyMember(_email: string, _role?: string): Promise<any> { return {}; }
-  async removeFamilyMember(_id: string): Promise<any> { return {}; }
-  async getFamilyLocations(): Promise<any> { return { members: [] }; }
-  async reportTheft(_data: any): Promise<any> { return {}; }
-  async getHeatmap(_lat: number, _lng: number): Promise<any> { return { hotspots: [] }; }
-  async getRecentReports(_lat: number, _lng: number): Promise<any> { return { reports: [] }; }
-  async getSafeRoute(_sLat: number, _sLng: number, _eLat: number, _eLng: number): Promise<any> { return { waypoints: [] }; }
-  async createBounty(_data: any): Promise<any> { return {}; }
-  async getActiveBounties(_lat: number, _lng: number): Promise<any> { return { bounties: [] }; }
-  async claimBounty(_data: any): Promise<any> { return {}; }
-  async getMyBounties(): Promise<any> { return { bounties: [] }; }
-  async createTicket(_data: any): Promise<any> { return {}; }
-  async getMyTickets(): Promise<any> { return { tickets: [] }; }
-  async getTicketDetail(_id: string): Promise<any> { return {}; }
-  async respondToTicket(_id: string, _msg: string): Promise<any> { return {}; }
-  async getAdminTickets(): Promise<any> { return { tickets: [] }; }
-  async submitNPS(_data: any): Promise<any> { return {}; }
-  async getNPSSummary(): Promise<any> { return {}; }
-  async getNPSResponses(): Promise<any> { return { responses: [] }; }
-  async getEmailStats(): Promise<any> { return {}; }
-  async checkIMEI(_imei: string): Promise<any> { return {}; }
-  async reportTheftIMEI(_data: any): Promise<any> { return {}; }
-  async getTrustQRData(_deviceId: string): Promise<any> { return {}; }
+  async getApiKeys(): Promise<{ api_keys: any[] }> {
+    return { api_keys: [] };
+  }
+  async createApiKey(_data: any): Promise<any> {
+    return {};
+  }
+  async revokeApiKey(_keyId: string, _password: string): Promise<any> {
+    return {};
+  }
+  async rotateApiKey(_keyId: string, _password: string): Promise<any> {
+    return {};
+  }
+  async getSubscription(): Promise<any> {
+    return { plan: 'free', status: 'inactive', tier: 'free' };
+  }
+  async initializePayment(_plan: string, _email: string): Promise<any> {
+    return {};
+  }
+  async getBeneficiaries(): Promise<any> {
+    return { beneficiaries: [] };
+  }
+  async addBeneficiary(_data: any): Promise<any> {
+    return {};
+  }
+  async removeBeneficiary(_id: string): Promise<any> {
+    return {};
+  }
+  async getSmartZones(): Promise<any> {
+    return { zones: [] };
+  }
+  async createSmartZone(_data: any): Promise<any> {
+    return {};
+  }
+  async deleteSmartZone(_id: string): Promise<any> {
+    return {};
+  }
+  async autoDiscoverZones(): Promise<any> {
+    return { zones: [] };
+  }
+  async getAnomalies(): Promise<any> {
+    return { anomalies: [] };
+  }
+  async getReferralCode(): Promise<any> {
+    return {};
+  }
+  async getReferralStats(): Promise<any> {
+    return {};
+  }
+  async applyReferralCode(_code: string): Promise<any> {
+    return {};
+  }
+  async getReferralLeaderboard(): Promise<any> {
+    return { leaders: [] };
+  }
+  async getAdminStats(): Promise<any> {
+    return {};
+  }
+  async getFeatureFlags(): Promise<any> {
+    return { flags: {} };
+  }
+  async toggleFeatureFlag(_name: string, _enabled: boolean): Promise<any> {
+    return {};
+  }
+  async toggleMaintenanceMode(): Promise<any> {
+    return {};
+  }
+  async getAdminUsers(): Promise<any> {
+    return { users: [], total: 0 };
+  }
+  async getAdminDevices(): Promise<any> {
+    return { devices: [], total: 0 };
+  }
+  async getGuardianProfile(): Promise<any> {
+    return {};
+  }
+  async setGuardianOptIn(_data: any): Promise<any> {
+    return {};
+  }
+  async launchRecovery(_deviceId: string, _desc?: string): Promise<any> {
+    return {};
+  }
+  async getRecoveryRequests(): Promise<any> {
+    return { requests: [] };
+  }
+  async closeRecovery(_requestId: string): Promise<any> {
+    return {};
+  }
+  async getNearbyRecovery(_lat: number, _lng: number): Promise<any> {
+    return { requests: [] };
+  }
+  async reportSighting(_data: any): Promise<any> {
+    return {};
+  }
+  async getFamilyCircle(): Promise<any> {
+    return { members: [] };
+  }
+  async inviteFamilyMember(_email: string, _role?: string): Promise<any> {
+    return {};
+  }
+  async removeFamilyMember(_id: string): Promise<any> {
+    return {};
+  }
+  async getFamilyLocations(): Promise<any> {
+    return { members: [] };
+  }
+  async reportTheft(_data: any): Promise<any> {
+    return {};
+  }
+  async getHeatmap(_lat: number, _lng: number): Promise<any> {
+    return { hotspots: [] };
+  }
+  async getRecentReports(_lat: number, _lng: number): Promise<any> {
+    return { reports: [] };
+  }
+  async getSafeRoute(_sLat: number, _sLng: number, _eLat: number, _eLng: number): Promise<any> {
+    return { waypoints: [] };
+  }
+  async createBounty(_data: any): Promise<any> {
+    return {};
+  }
+  async getActiveBounties(_lat: number, _lng: number): Promise<any> {
+    return { bounties: [] };
+  }
+  async claimBounty(_data: any): Promise<any> {
+    return {};
+  }
+  async getMyBounties(): Promise<any> {
+    return { bounties: [] };
+  }
+  async createTicket(_data: any): Promise<any> {
+    return {};
+  }
+  async getMyTickets(): Promise<any> {
+    return { tickets: [] };
+  }
+  async getTicketDetail(_id: string): Promise<any> {
+    return {};
+  }
+  async respondToTicket(_id: string, _msg: string): Promise<any> {
+    return {};
+  }
+  async getAdminTickets(): Promise<any> {
+    return { tickets: [] };
+  }
+  async submitNPS(_data: any): Promise<any> {
+    return {};
+  }
+  async getNPSSummary(): Promise<any> {
+    return {};
+  }
+  async getNPSResponses(): Promise<any> {
+    return { responses: [] };
+  }
+  async getEmailStats(): Promise<any> {
+    return {};
+  }
+  async checkIMEI(_imei: string): Promise<any> {
+    return {};
+  }
+  async reportTheftIMEI(_data: any): Promise<any> {
+    return {};
+  }
+  async getTrustQRData(_deviceId: string): Promise<any> {
+    return {};
+  }
 
   // ─── Circles (Group Sharing) ────────────────────────────────────────────
 
   async getCircles(): Promise<any> {
     const res = await fetch(`${this.serverUrl}/api/circles`, { headers: this.headers() });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to load circles'));
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to load circles'),
+      );
     return res.json();
   }
 
   async createCircle(name: string): Promise<any> {
     const res = await fetch(`${this.serverUrl}/api/circles`, {
-      method: 'POST', headers: this.headers(),
+      method: 'POST',
+      headers: this.headers(),
       body: JSON.stringify({ name }),
     });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to create circle'));
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to create circle'),
+      );
     return res.json();
   }
 
   async joinCircle(inviteCode: string): Promise<any> {
     const res = await fetch(`${this.serverUrl}/api/circles/join`, {
-      method: 'POST', headers: this.headers(),
+      method: 'POST',
+      headers: this.headers(),
       body: JSON.stringify({ invite_code: inviteCode }),
     });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to join circle'));
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to join circle'),
+      );
     return res.json();
   }
 
   async getCircle(circleId: string): Promise<any> {
-    const res = await fetch(`${this.serverUrl}/api/circles/${circleId}`, { headers: this.headers() });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to load circle'));
+    const res = await fetch(`${this.serverUrl}/api/circles/${circleId}`, {
+      headers: this.headers(),
+    });
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to load circle'),
+      );
     return res.json();
   }
 
   async shareDeviceToCircle(circleId: string, deviceId: string): Promise<any> {
     const res = await fetch(`${this.serverUrl}/api/circles/${circleId}/devices`, {
-      method: 'POST', headers: this.headers(),
+      method: 'POST',
+      headers: this.headers(),
       body: JSON.stringify({ device_id: deviceId }),
     });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to share device'));
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to share device'),
+      );
     return res.json();
   }
 
   async removeDeviceFromCircle(circleId: string, deviceId: string): Promise<any> {
     const res = await fetch(`${this.serverUrl}/api/circles/${circleId}/devices/${deviceId}`, {
-      method: 'DELETE', headers: this.headers(),
+      method: 'DELETE',
+      headers: this.headers(),
     });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to remove device'));
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to remove device'),
+      );
     return res.json();
   }
 
   async leaveCircle(circleId: string): Promise<any> {
     const res = await fetch(`${this.serverUrl}/api/circles/${circleId}/leave`, {
-      method: 'POST', headers: this.headers(),
+      method: 'POST',
+      headers: this.headers(),
     });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to leave circle'));
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to leave circle'),
+      );
     return res.json();
   }
 
   async deleteCircle(circleId: string): Promise<any> {
     const res = await fetch(`${this.serverUrl}/api/circles/${circleId}`, {
-      method: 'DELETE', headers: this.headers(),
+      method: 'DELETE',
+      headers: this.headers(),
     });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to delete circle'));
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to delete circle'),
+      );
     return res.json();
   }
 
   async refreshCircleInvite(circleId: string): Promise<any> {
     const res = await fetch(`${this.serverUrl}/api/circles/${circleId}/refresh-invite`, {
-      method: 'POST', headers: this.headers(),
+      method: 'POST',
+      headers: this.headers(),
     });
-    if (!res.ok) throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Failed to refresh invite'));
+    if (!res.ok)
+      throw new Error(
+        extractErrorMessage(await res.json().catch(() => null), 'Failed to refresh invite'),
+      );
     return res.json();
   }
 }

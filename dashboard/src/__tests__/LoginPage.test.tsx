@@ -8,7 +8,9 @@ import '@testing-library/jest-dom/jest-globals';
 // next/link requires a router context in tests — render a plain anchor instead.
 jest.mock('next/link', () => {
   const Link = ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>{children}</a>
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
   return Link;
 });
@@ -59,7 +61,6 @@ describe('Login Page', () => {
     expect(screen.queryByText('4.9')).not.toBeInTheDocument();
     expect(screen.getByText('Galaxy S24 · Demo device')).toBeInTheDocument();
     expect(screen.getByText('DEMO')).toBeInTheDocument();
-
   });
 
   it('switches to API key mode and back', async () => {
@@ -111,7 +112,7 @@ describe('Login Page', () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: 'user@example.com', password: 'StrongPass1' }),
-      })
+      }),
     );
     expect(sessionStorage.getItem('mt_auth_mode')).toBe('user');
     expect(sessionStorage.getItem('mt_api_key')).toBe('user-jwt');
@@ -141,7 +142,7 @@ describe('Login Page', () => {
       expect.objectContaining({
         method: 'POST',
         body: JSON.stringify({ api_key: 'sk-123' }),
-      })
+      }),
     );
     expect(sessionStorage.getItem('mt_auth_mode')).toBe('apikey');
     expect(sessionStorage.getItem('mt_api_key')).toBe('dashboard-jwt');
@@ -178,8 +179,14 @@ describe('Login Page', () => {
 
   it('shows the 2FA step on a challenge and completes the second factor', async () => {
     mockFetch
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ requires_2fa: true, two_factor_token: 'challenge-jwt' }) })
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ token: 'user-jwt', refresh_token: 'rt-1' }) });
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ requires_2fa: true, two_factor_token: 'challenge-jwt' }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ token: 'user-jwt', refresh_token: 'rt-1' }),
+      });
     await renderPage();
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'user@example.com' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'StrongPass1' } });
@@ -203,7 +210,7 @@ describe('Login Page', () => {
       expect.objectContaining({
         method: 'POST',
         body: JSON.stringify({ two_factor_token: 'challenge-jwt', code: '123456' }),
-      })
+      }),
     );
     expect(sessionStorage.getItem('mt_api_key')).toBe('user-jwt');
     expect(sessionStorage.getItem('mt_auth_mode')).toBe('user');
@@ -211,7 +218,10 @@ describe('Login Page', () => {
   });
 
   it('rejects a malformed 2FA code without calling the server', async () => {
-    mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ({ requires_2fa: true, two_factor_token: 'challenge-jwt' }) });
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ requires_2fa: true, two_factor_token: 'challenge-jwt' }),
+    });
     await renderPage();
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'user@example.com' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'StrongPass1' } });
@@ -230,6 +240,9 @@ describe('Login Page', () => {
 
   it('offers a forgot-password link on the account form', async () => {
     await renderPage();
-    expect(screen.getByRole('link', { name: 'Forgot password?' })).toHaveAttribute('href', '/forgot-password');
+    expect(screen.getByRole('link', { name: 'Forgot password?' })).toHaveAttribute(
+      'href',
+      '/forgot-password',
+    );
   });
 });

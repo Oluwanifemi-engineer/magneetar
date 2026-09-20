@@ -4,19 +4,22 @@ import { Quote, Star, ShieldCheck, Lock, Code, EyeOff } from 'lucide-react';
 
 const TESTIMONIALS = [
   {
-    quote: 'My Samsung was stolen at a bus stop in Lagos. Magneetar locked it, captured photos of the person holding it, and I had the evidence for police within 20 minutes.',
+    quote:
+      'My Samsung was stolen at a bus stop in Lagos. Magneetar locked it, captured photos of the person holding it, and I had the evidence for police within 20 minutes.',
     name: 'Adaeze K.',
     role: 'University student, Lagos',
     device: 'Samsung A03s',
   },
   {
-    quote: 'I manage 8 delivery riders. The fleet dashboard lets me see everyone in real time — when a phone went missing last month, we recovered it in under an hour.',
+    quote:
+      'I manage 8 delivery riders. The fleet dashboard lets me see everyone in real time — when a phone went missing last month, we recovered it in under an hour.',
     name: 'Tunde M.',
     role: 'Operations lead, logistics startup',
     device: '5× Xiaomi Redmi',
   },
   {
-    quote: 'The family circle feature means I can see my kids\' phones are safe without constantly calling them. It just works in the background.',
+    quote:
+      "The family circle feature means I can see my kids' phones are safe without constantly calling them. It just works in the background.",
     name: 'Ngozi E.',
     role: 'Parent, Abuja',
     device: '2× Oppo A78',
@@ -41,7 +44,9 @@ export function Testimonials() {
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
             <Quote size={12} className="text-emerald-400" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">REAL USERS</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">
+              REAL USERS
+            </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
             Trusted by families &amp; teams.
@@ -90,10 +95,20 @@ export function Testimonials() {
         {/* Trust signals bar */}
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4">
           {TRUST_SIGNALS.map((s) => (
-            <div key={s.label} className="text-center py-5 rounded-xl bg-gradient-to-b from-mag-surface to-mag-bg border-mag-border hover:border-emerald-500/10 transition-all duration-300 group">
-              <s.icon size={16} className="text-mag-text-muted mx-auto mb-3 group-hover:text-emerald-400 transition-colors" />
-              <div className="text-lg font-extrabold text-mag-text font-mono tabular-nums">{s.value}</div>
-              <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider mt-1">{s.label}</div>
+            <div
+              key={s.label}
+              className="text-center py-5 rounded-xl bg-gradient-to-b from-mag-surface to-mag-bg border-mag-border hover:border-emerald-500/10 transition-all duration-300 group"
+            >
+              <s.icon
+                size={16}
+                className="text-mag-text-muted mx-auto mb-3 group-hover:text-emerald-400 transition-colors"
+              />
+              <div className="text-lg font-extrabold text-mag-text font-mono tabular-nums">
+                {s.value}
+              </div>
+              <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider mt-1">
+                {s.label}
+              </div>
             </div>
           ))}
         </div>

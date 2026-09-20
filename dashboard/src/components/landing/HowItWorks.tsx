@@ -11,10 +11,14 @@ const STEPS = [
     description: (
       <>
         Download the APK from the{' '}
-        <Link href="/download" className="text-emerald-400 font-semibold hover:underline transition-colors">
+        <Link
+          href="/download"
+          className="text-emerald-400 font-semibold hover:underline transition-colors"
+        >
           official download page
         </Link>
-        , sign in once, and grant permissions. Add family, coworkers, or your team — no configuration.
+        , sign in once, and grant permissions. Add family, coworkers, or your team — no
+        configuration.
       </>
     ),
   },
@@ -36,8 +40,11 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative py-28 sm:py-36 scroll-mt-20 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #060a10 0%, #030712 50%, #060a10 100%)' }}>
+    <section
+      id="how-it-works"
+      className="relative py-28 sm:py-36 scroll-mt-20 overflow-hidden"
+      style={{ background: 'linear-gradient(180deg, #060a10 0%, #030712 50%, #060a10 100%)' }}
+    >
       {/* Ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/[0.02] rounded-full blur-[100px] pointer-events-none" />
 
@@ -48,10 +55,13 @@ export function HowItWorks() {
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
             Connected in{' '}
-            <span className="bg-gradient-to-r from-gray-400 to-gray-500 bg-clip-text text-transparent">three steps</span>
+            <span className="bg-gradient-to-r from-gray-400 to-gray-500 bg-clip-text text-transparent">
+              three steps
+            </span>
           </h2>
           <p className="mt-4 text-mag-text-muted leading-relaxed">
-            From first launch to full recovery — Magneetar keeps your devices protected and your people close.
+            From first launch to full recovery — Magneetar keeps your devices protected and your
+            people close.
           </p>
         </div>
 
@@ -70,11 +80,16 @@ export function HowItWorks() {
                 </div>
 
                 <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-5 group-hover:bg-emerald-500/15 transition-all duration-300">
-                  <step.icon size={20} className="text-emerald-400 group-hover:text-emerald-400 transition-colors duration-300" />
+                  <step.icon
+                    size={20}
+                    className="text-emerald-400 group-hover:text-emerald-400 transition-colors duration-300"
+                  />
                 </div>
 
                 <h3 className="text-mag-text font-bold text-lg tracking-tight">{step.title}</h3>
-                <p className="mt-3 text-[13px] leading-relaxed text-mag-text-muted">{step.description}</p>
+                <p className="mt-3 text-[13px] leading-relaxed text-mag-text-muted">
+                  {step.description}
+                </p>
 
                 {/* Arrow between steps */}
                 {i < STEPS.length - 1 && (

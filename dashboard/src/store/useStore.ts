@@ -3,7 +3,14 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { Device, Location, Command, MediaItem, TabId, Alert, UserProfile } from '@/types';
-import { isOnline, getSignalLevel, calculateDistance, calculateBearing, bearingToLabel, pickLiveLocation } from '@/lib/utils';
+import {
+  isOnline,
+  getSignalLevel,
+  calculateDistance,
+  calculateBearing,
+  bearingToLabel,
+  pickLiveLocation,
+} from '@/lib/utils';
 
 // ─── Store Types ─────────────────────────────────────────────────────────────
 
@@ -65,7 +72,10 @@ interface MagneetarState {
   // Computed helpers
   getSelectedDevice: () => Device | null;
   getDeviceStatus: (deviceId: string) => { isOnline: boolean; signal: string };
-  getNavigationInfo: (userLat: number, userLng: number) => {
+  getNavigationInfo: (
+    userLat: number,
+    userLng: number,
+  ) => {
     distance: number;
     bearing: number;
     bearingLabel: string;
@@ -102,14 +112,11 @@ export const useStore = create<MagneetarState>()(
       isConnected: false,
       userProfile: null,
 
-      setCredentials: (serverUrl, apiKey) =>
-        set({ serverUrl, apiKey, isAuthenticated: true }),
+      setCredentials: (serverUrl, apiKey) => set({ serverUrl, apiKey, isAuthenticated: true }),
 
-      setConnected: (connected) =>
-        set({ isConnected: connected }),
+      setConnected: (connected) => set({ isConnected: connected }),
 
-      setUserProfile: (profile) =>
-        set({ userProfile: profile }),
+      setUserProfile: (profile) => set({ userProfile: profile }),
 
       logout: () =>
         set({
@@ -169,7 +176,7 @@ export const useStore = create<MagneetarState>()(
                   status: status as Command['status'],
                   failure_reason: failureReason ?? c.failure_reason,
                 }
-              : c
+              : c,
           ),
         })),
 
@@ -259,6 +266,6 @@ export const useStore = create<MagneetarState>()(
           state._hasHydrated = true;
         }
       },
-    }
-  )
+    },
+  ),
 );

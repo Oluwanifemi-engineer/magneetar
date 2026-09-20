@@ -37,8 +37,11 @@ const SECURITY_POINTS = [
 
 export function Security() {
   return (
-    <section id="security" className="relative py-28 sm:py-36 overflow-hidden scroll-mt-20"
-      style={{ background: 'linear-gradient(180deg, #030712 0%, #060a10 50%, #030712 100%)' }}>
+    <section
+      id="security"
+      className="relative py-28 sm:py-36 overflow-hidden scroll-mt-20"
+      style={{ background: 'linear-gradient(180deg, #030712 0%, #060a10 50%, #030712 100%)' }}
+    >
       {/* Ambient glow */}
       <div className="absolute top-1/2 right-0 w-[400px] h-[400px] bg-emerald-500/[0.02] rounded-full blur-[100px] pointer-events-none" />
 
@@ -47,26 +50,36 @@ export function Security() {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
             <Lock size={12} className="text-emerald-400" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">SECURITY</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">
+              SECURITY
+            </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Your phone. Your data.
             <br />
-            <span className="bg-gradient-to-r from-gray-400 to-gray-500 bg-clip-text text-transparent">Protected at every step.</span>
+            <span className="bg-gradient-to-r from-gray-400 to-gray-500 bg-clip-text text-transparent">
+              Protected at every step.
+            </span>
           </h2>
           <p className="mt-5 text-mag-text-muted leading-relaxed max-w-lg">
-            Magneetar protects your location, evidence, and account with multiple layers of security — so even if something goes wrong, your data stays safe.
+            Magneetar protects your location, evidence, and account with multiple layers of security
+            — so even if something goes wrong, your data stays safe.
           </p>
 
           <div className="mt-8 space-y-4">
             {SECURITY_POINTS.map((point) => (
               <div key={point.title} className="flex items-start gap-4 group">
                 <div className="w-9 h-9 rounded-lg bg-mag-surface border-mag-border flex items-center justify-center shrink-0 group-hover:bg-emerald-500/10 group-hover:border-emerald-500/20 transition-all">
-                  <point.icon size={16} className="text-mag-text-muted group-hover:text-emerald-400 transition-colors" />
+                  <point.icon
+                    size={16}
+                    className="text-mag-text-muted group-hover:text-emerald-400 transition-colors"
+                  />
                 </div>
                 <div>
                   <div className="text-mag-text font-semibold text-sm">{point.title}</div>
-                  <div className="text-[12.5px] text-mag-text-muted leading-relaxed mt-1">{point.description}</div>
+                  <div className="text-[12.5px] text-mag-text-muted leading-relaxed mt-1">
+                    {point.description}
+                  </div>
                 </div>
               </div>
             ))}
@@ -92,7 +105,12 @@ export function Security() {
               {/* Hero illustration: renders a deliberately thin stroke, which is
                   the one documented exception to the icon stroke rule (see
                   STROKE_ALLOWLIST in legibility.test.ts). */}
-              <ShieldCheck size={64} className="text-emerald-400" strokeWidth={1.2} aria-hidden="true" />
+              <ShieldCheck
+                size={64}
+                className="text-emerald-400"
+                strokeWidth={1.2}
+                aria-hidden="true"
+              />
             </div>
 
             {/* Status chips */}

@@ -89,13 +89,16 @@ export function ProductShowcase() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-mag-border/50 bg-mag-surface mb-5">
             <Monitor size={12} className="text-emerald-400" />
-            <span className="text-xs font-mono font-bold tracking-[0.2em] text-mag-text-muted">THE PRODUCT</span>
+            <span className="text-xs font-mono font-bold tracking-[0.2em] text-mag-text-muted">
+              THE PRODUCT
+            </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
             What you actually get.
           </h2>
           <p className="text-mag-text-muted text-base max-w-lg mx-auto">
-            No mockups. No concept art. This is the real Magneetar command center, captured from a logged-in session.
+            No mockups. No concept art. This is the real Magneetar command center, captured from a
+            logged-in session.
           </p>
         </div>
 
@@ -133,13 +136,25 @@ export function ProductShowcase() {
                     }`}
                   >
                     {i === 0 ? (
-                      <Monitor size={16} className={i === activeTab ? 'text-emerald-400' : 'text-mag-text-muted'} />
+                      <Monitor
+                        size={16}
+                        className={i === activeTab ? 'text-emerald-400' : 'text-mag-text-muted'}
+                      />
                     ) : i === 1 ? (
-                      <Shield size={16} className={i === activeTab ? 'text-emerald-400' : 'text-mag-text-muted'} />
+                      <Shield
+                        size={16}
+                        className={i === activeTab ? 'text-emerald-400' : 'text-mag-text-muted'}
+                      />
                     ) : i === 2 ? (
-                      <Camera size={16} className={i === activeTab ? 'text-emerald-400' : 'text-mag-text-muted'} />
+                      <Camera
+                        size={16}
+                        className={i === activeTab ? 'text-emerald-400' : 'text-mag-text-muted'}
+                      />
                     ) : (
-                      <Lock size={16} className={i === activeTab ? 'text-emerald-400' : 'text-mag-text-muted'} />
+                      <Lock
+                        size={16}
+                        className={i === activeTab ? 'text-emerald-400' : 'text-mag-text-muted'}
+                      />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -151,10 +166,14 @@ export function ProductShowcase() {
                       {s.label}
                     </span>
                     {i === activeTab && (
-                      <p className="text-xs text-mag-text-muted mt-0.5 leading-relaxed">{s.description}</p>
+                      <p className="text-xs text-mag-text-muted mt-0.5 leading-relaxed">
+                        {s.description}
+                      </p>
                     )}
                   </div>
-                  {i === activeTab && <ChevronRight size={14} className="text-emerald-400 shrink-0" />}
+                  {i === activeTab && (
+                    <ChevronRight size={14} className="text-emerald-400 shrink-0" />
+                  )}
                 </div>
               </button>
             ))}

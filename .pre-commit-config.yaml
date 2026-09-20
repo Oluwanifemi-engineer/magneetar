@@ -98,6 +98,22 @@ repos:
         pass_filenames: false
         files: ^dashboard/.*\.(ts|tsx)$
 
+      - id: prettier
+        name: prettier (dashboard format)
+        # Check-only, not --write, matching the tsc hook above: a hook that
+        # silently rewrites the files being committed hides what changed and
+        # can leave the commit and the working tree out of step. Run
+        # `npm run format` (or `make dashboard-format`) to fix.
+        entry: >-
+          bash -c 'test -x dashboard/node_modules/.bin/prettier ||
+          { echo "Prettier not installed — run: make dashboard-install"; exit 1; };
+          cd dashboard && npx prettier --check .'
+        language: system
+        pass_filenames: false
+        # Same set the formatter covers. Markdown is deliberately excluded in
+        # dashboard/.prettierignore, so it must not trigger this hook either.
+        files: ^dashboard/.*\.(ts|tsx|js|jsx|json|css)$
+
   # ─── Version consistency (server/VERSION must match root VERSION) ────────
   # The release fold bumped the root VERSION but missed server/VERSION, so a
   # deployed 1.5.0 server reported "1.4.4" on /health. The app reads

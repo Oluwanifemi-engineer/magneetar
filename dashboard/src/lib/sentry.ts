@@ -20,18 +20,15 @@
  * ```
  */
 
-import * as Sentry from "@sentry/nextjs";
+import * as Sentry from '@sentry/nextjs';
 
 /**
  * Track a page view with custom data
  */
-export function trackPageView(
-  path: string,
-  data?: Record<string, string | number | boolean>
-) {
+export function trackPageView(path: string, data?: Record<string, string | number | boolean>) {
   Sentry.withScope((scope) => {
-    scope.setContext("page", { path, ...data });
-    scope.setTag("page", path);
+    scope.setContext('page', { path, ...data });
+    scope.setTag('page', path);
   });
 }
 
@@ -41,12 +38,12 @@ export function trackPageView(
 export function trackAction(
   action: string,
   category: string,
-  data?: Record<string, string | number | boolean>
+  data?: Record<string, string | number | boolean>,
 ) {
   Sentry.addBreadcrumb({
     category,
     message: action,
-    level: "info",
+    level: 'info',
     data,
   });
 }
@@ -57,24 +54,24 @@ export function trackAction(
 export function trackCommand(
   command: string,
   deviceId: string,
-  result: { success: boolean; duration?: number; error?: string }
+  result: { success: boolean; duration?: number; error?: string },
 ) {
   Sentry.withScope((scope) => {
-    scope.setTag("command", command);
-    scope.setTag("deviceId", deviceId);
-    scope.setTag("commandSuccess", result.success.toString());
+    scope.setTag('command', command);
+    scope.setTag('deviceId', deviceId);
+    scope.setTag('commandSuccess', result.success.toString());
 
     if (result.duration) {
-      scope.setMeasurement("command.duration", result.duration, "millisecond");
+      scope.setMeasurement('command.duration', result.duration, 'millisecond');
     }
 
     if (!result.success && result.error) {
-      scope.setExtra("error", result.error);
+      scope.setExtra('error', result.error);
     }
 
     Sentry.captureMessage(
-      `Command ${command} ${result.success ? "succeeded" : "failed"}`,
-      result.success ? "info" : "warning"
+      `Command ${command} ${result.success ? 'succeeded' : 'failed'}`,
+      result.success ? 'info' : 'warning',
     );
   });
 }
@@ -82,21 +79,16 @@ export function trackCommand(
 /**
  * Track API performance
  */
-export function trackApiCall(
-  method: string,
-  path: string,
-  status: number,
-  duration: number
-) {
+export function trackApiCall(method: string, path: string, status: number, duration: number) {
   Sentry.withScope((scope) => {
-    scope.setTag("http.method", method);
-    scope.setTag("http.status_code", status.toString());
-    scope.setTag("http.url", path);
-    scope.setMeasurement("http.duration", duration, "millisecond");
+    scope.setTag('http.method', method);
+    scope.setTag('http.status_code', status.toString());
+    scope.setTag('http.url', path);
+    scope.setMeasurement('http.duration', duration, 'millisecond');
 
     Sentry.captureMessage(
       `API ${method} ${path} ${status}`,
-      status >= 500 ? "error" : status >= 400 ? "warning" : "info"
+      status >= 500 ? 'error' : status >= 400 ? 'warning' : 'info',
     );
   });
 }
@@ -107,7 +99,7 @@ export function trackApiCall(
 export async function withSentrySpan<T>(
   name: string,
   operation: string,
-  fn: () => Promise<T>
+  fn: () => Promise<T>,
 ): Promise<T> {
   return Sentry.startSpan(
     {
@@ -121,18 +113,14 @@ export async function withSentrySpan<T>(
         Sentry.captureException(error);
         throw error;
       }
-    }
+    },
   );
 }
 
 /**
  * Set user context for Sentry
  */
-export function setSentryUser(user: {
-  id: string;
-  email?: string;
-  tier?: string;
-}) {
+export function setSentryUser(user: { id: string; email?: string; tier?: string }) {
   Sentry.setUser({
     id: user.id,
     email: user.email,
@@ -140,7 +128,7 @@ export function setSentryUser(user: {
   });
 
   if (user.tier) {
-    Sentry.setTag("user.tier", user.tier);
+    Sentry.setTag('user.tier', user.tier);
   }
 }
 
@@ -163,7 +151,7 @@ export function setTag(key: string, value: string) {
  */
 export function setContext(
   key: string,
-  context: Record<string, string | number | boolean | null | undefined>
+  context: Record<string, string | number | boolean | null | undefined>,
 ) {
   Sentry.setContext(key, context);
 }
@@ -173,7 +161,7 @@ export function setContext(
  */
 export function captureMessage(
   message: string,
-  level: "fatal" | "error" | "warning" | "info" = "info"
+  level: 'fatal' | 'error' | 'warning' | 'info' = 'info',
 ) {
   Sentry.captureMessage(message, level);
 }

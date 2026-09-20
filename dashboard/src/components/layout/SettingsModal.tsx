@@ -5,7 +5,23 @@ import { createPortal } from 'react-dom';
 import { useStore } from '@/store/useStore';
 import { getAPI } from '@/lib/api';
 import { UserProfile } from '@/types';
-import { X, Trash2, ShieldAlert, ShieldCheck, Crown, ArrowUpRight, Smartphone, Mail, RefreshCw, KeyRound, Plus, Copy, Check, Ban, RotateCcw } from 'lucide-react';
+import {
+  X,
+  Trash2,
+  ShieldAlert,
+  ShieldCheck,
+  Crown,
+  ArrowUpRight,
+  Smartphone,
+  Mail,
+  RefreshCw,
+  KeyRound,
+  Plus,
+  Copy,
+  Check,
+  Ban,
+  RotateCcw,
+} from 'lucide-react';
 import { ApiKey, ApiKeyCreated, ApiKeyScope, ApiKeyType } from '@/types';
 import { SubscriptionPage } from '@/components/settings/SubscriptionPage';
 
@@ -57,8 +73,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
   const [securityError, setSecurityError] = useState('');
   const [securityBusy, setSecurityBusy] = useState(false);
 
-  const authMode =
-    typeof window !== 'undefined' ? sessionStorage.getItem('mt_auth_mode') : null;
+  const authMode = typeof window !== 'undefined' ? sessionStorage.getItem('mt_auth_mode') : null;
 
   // Plan status is only meaningful for user accounts (API-key admins have no
   // /api/auth/me row). Load it quietly — a slow/failed fetch must never block
@@ -79,9 +94,10 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
     };
   }, [authMode]);
 
-  const usagePct = profile && profile.max_devices > 0
-    ? Math.min(100, Math.round((profile.device_count / profile.max_devices) * 100))
-    : 0;
+  const usagePct =
+    profile && profile.max_devices > 0
+      ? Math.min(100, Math.round((profile.device_count / profile.max_devices) * 100))
+      : 0;
   const atLimit = profile ? profile.device_count >= profile.max_devices : false;
 
   const handleDelete = async () => {
@@ -127,7 +143,9 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
         setQrDataUri('');
         setStepupPassword('');
         setTotpCode('');
-        setSecurityMsg('Two-factor authentication is now ON — your account is protected by a second factor.');
+        setSecurityMsg(
+          'Two-factor authentication is now ON — your account is protected by a second factor.',
+        );
       }
     } catch (e: any) {
       setSecurityError(e.message || 'Could not enable 2FA — check your password and code');
@@ -192,7 +210,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
   const toggleScope = (scope: ApiKeyScope) => {
     if (newKeyType === 'readonly' && scope === 'devices:write') return; // structurally impossible
     setNewKeyScopes((prev) =>
-      prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]
+      prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope],
     );
   };
 
@@ -233,7 +251,12 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
     setKeyMsg('');
     try {
       if (!keyPassword) throw new Error('Enter your account password to confirm');
-      if (!window.confirm('Revoke this API key immediately? Every request using it will stop working.')) return;
+      if (
+        !window.confirm(
+          'Revoke this API key immediately? Every request using it will stop working.',
+        )
+      )
+        return;
       await getAPI().revokeApiKey(keyId, keyPassword);
       setApiKeys((prev) => prev.filter((k) => k.id !== keyId));
       setKeyPassword('');
@@ -312,230 +335,195 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
 
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-6">
-        {/* Account */}
-        <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-2">
-          <div className="text-[11px] font-mono text-gray-700 uppercase tracking-wider font-bold mb-1">
-            Account
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-[11px] font-mono text-gray-700 font-bold">Auth Mode</span>
-            <span className="text-[11px] font-mono text-gray-900 font-bold">
-              {authMode === 'user' ? 'USER ACCOUNT' : 'API KEY'}
-            </span>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-[11px] font-mono text-gray-700 font-bold">Server</span>
-            <span className="text-[11px] font-mono text-gray-900 font-bold truncate max-w-[220px]">
-              {serverUrl}
-            </span>
-          </div>
-          <div className="text-[11px] font-mono text-gray-700 leading-relaxed pt-2 border-t border-gray-200">
-            Alert recipients (push, email, and SMS where the device allows it) are set per device under Location →
-            Alert Settings. WhatsApp alerting is under development.
-          </div>
-        </div>
-
-        {/* Plan */}
-        <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
-          <div className="text-[11px] font-mono text-gray-700 uppercase tracking-wider font-bold mb-2">
-            Plan
-          </div>
-          {authMode === 'user' && profile ? (
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono text-gray-700 font-bold">Current plan</span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[11px] font-mono font-bold text-gray-900 uppercase tracking-wider">
-                  <Crown size={12} />
-                  {PLAN_LABELS[profile.tier] || profile.tier.toUpperCase()}
-                </span>
-              </div>
-              <div>
-                <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-gray-700 font-bold">Devices</span>
-                  <span className={atLimit ? 'text-amber-600 font-bold' : 'text-gray-900 font-bold'}>
-                    {profile.device_count} / {profile.max_devices >= 999 ? '∞' : profile.max_devices}
-                  </span>
-                </div>
-                <div className="mt-1.5 h-1 rounded-full bg-gray-200 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${
-                      atLimit
-                        ? 'bg-amber-500'
-                        : 'bg-gray-900'
-                    }`}
-                    style={{ width: `${usagePct}%` }}
-                  />
-                </div>
-              </div>
-              {atLimit ? (
-                <div className="text-[11px] font-mono text-amber-600 leading-relaxed">
-                  Device limit reached — upgrade your plan to protect more devices.
-                </div>
-              ) : (
-                <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
-                  Free plans protect 1 device. Upgrade for up to 3 (₦500/mo) or 10 (₦1500/mo).
-                </div>
-              )}
-              <a
-                href="/#pricing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-gray-900 hover:text-gray-700 transition-colors"
-              >
-                See plans &amp; pricing
-                <ArrowUpRight size={12} />
-              </a>
+          {/* Account */}
+          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-2">
+            <div className="text-[11px] font-mono text-gray-700 uppercase tracking-wider font-bold mb-1">
+              Account
             </div>
-          ) : authMode === 'user' && profileUnavailable ? (
-            <div className="text-[11px] font-mono text-gray-700">
-              Plan info unavailable — check your connection.
-            </div>
-          ) : (
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono text-gray-700 font-bold">Access</span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[11px] font-mono font-bold text-gray-900 uppercase tracking-wider">
-                <Crown size={12} />
-                ADMIN · UNLIMITED
+            <div className="flex justify-between items-center">
+              <span className="text-[11px] font-mono text-gray-700 font-bold">Auth Mode</span>
+              <span className="text-[11px] font-mono text-gray-900 font-bold">
+                {authMode === 'user' ? 'USER ACCOUNT' : 'API KEY'}
               </span>
             </div>
-          )}
-        </div>
-
-        {/* Security (user accounts only — API-key admins have no account row) */}
-        {authMode === 'user' && (
-          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-gray-700 uppercase tracking-wider font-bold">
-              <ShieldCheck size={12} />
-              Security
+            <div className="flex justify-between items-center">
+              <span className="text-[11px] font-mono text-gray-700 font-bold">Server</span>
+              <span className="text-[11px] font-mono text-gray-900 font-bold truncate max-w-[220px]">
+                {serverUrl}
+              </span>
             </div>
+            <div className="text-[11px] font-mono text-gray-700 leading-relaxed pt-2 border-t border-gray-200">
+              Alert recipients (push, email, and SMS where the device allows it) are set per device
+              under Location → Alert Settings. WhatsApp alerting is under development.
+            </div>
+          </div>
 
-            {securityMsg && (
-              <div className="text-[11px] font-mono text-gray-700 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 leading-relaxed">
-                {securityMsg}
-              </div>
-            )}
-            {securityError && (
-              <div className="text-[11px] font-mono text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 leading-relaxed" role="alert">
-                {securityError}
-              </div>
-            )}
-
-            {/* Email verification */}
-            <div className="rounded-lg border border-gray-200 p-3 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-gray-900 font-bold">
-                  <Mail size={12} className="text-gray-700" />
-                  Email verified
-                </div>
-                {profile?.email_verified ? (
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-bold text-emerald-600 uppercase tracking-wider">
-                    VERIFIED
+          {/* Plan */}
+          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
+            <div className="text-[11px] font-mono text-gray-700 uppercase tracking-wider font-bold mb-2">
+              Plan
+            </div>
+            {authMode === 'user' && profile ? (
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-mono text-gray-700 font-bold">
+                    Current plan
                   </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[11px] font-mono font-bold text-gray-900 uppercase tracking-wider">
+                    <Crown size={12} />
+                    {PLAN_LABELS[profile.tier] || profile.tier.toUpperCase()}
+                  </span>
+                </div>
+                <div>
+                  <div className="flex items-center justify-between text-[11px] font-mono">
+                    <span className="text-gray-700 font-bold">Devices</span>
+                    <span
+                      className={atLimit ? 'text-amber-600 font-bold' : 'text-gray-900 font-bold'}
+                    >
+                      {profile.device_count} /{' '}
+                      {profile.max_devices >= 999 ? '∞' : profile.max_devices}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-1 rounded-full bg-gray-200 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${
+                        atLimit ? 'bg-amber-500' : 'bg-gray-900'
+                      }`}
+                      style={{ width: `${usagePct}%` }}
+                    />
+                  </div>
+                </div>
+                {atLimit ? (
+                  <div className="text-[11px] font-mono text-amber-600 leading-relaxed">
+                    Device limit reached — upgrade your plan to protect more devices.
+                  </div>
                 ) : (
-                  <button
-                    onClick={resendVerification}
-                    disabled={securityBusy}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all disabled:opacity-50"
-                  >
-                    <RefreshCw size={12} />
-                    {securityBusy ? 'SENDING...' : 'RESEND EMAIL'}
-                  </button>
+                  <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
+                    Free plans protect 1 device. Upgrade for up to 3 (₦500/mo) or 10 (₦1500/mo).
+                  </div>
                 )}
+                <a
+                  href="/#pricing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-gray-900 hover:text-gray-700 transition-colors"
+                >
+                  See plans &amp; pricing
+                  <ArrowUpRight size={12} />
+                </a>
               </div>
-              {!profile?.email_verified && (
-                <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
-                  Verifying your email unlocks account recovery — a reset link can only be sent to a
-                  verified address.
+            ) : authMode === 'user' && profileUnavailable ? (
+              <div className="text-[11px] font-mono text-gray-700">
+                Plan info unavailable — check your connection.
+              </div>
+            ) : (
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-mono text-gray-700 font-bold">Access</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-[11px] font-mono font-bold text-gray-900 uppercase tracking-wider">
+                  <Crown size={12} />
+                  ADMIN · UNLIMITED
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Security (user accounts only — API-key admins have no account row) */}
+          {authMode === 'user' && (
+            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono text-gray-700 uppercase tracking-wider font-bold">
+                <ShieldCheck size={12} />
+                Security
+              </div>
+
+              {securityMsg && (
+                <div className="text-[11px] font-mono text-gray-700 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 leading-relaxed">
+                  {securityMsg}
                 </div>
               )}
-            </div>
-
-            {/* Two-factor authentication */}
-            <div className="rounded-lg border border-gray-200 p-3 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-gray-900 font-bold">
-                  <Smartphone size={12} className="text-gray-700" />
-                  Two-factor auth
+              {securityError && (
+                <div
+                  className="text-[11px] font-mono text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 leading-relaxed"
+                  role="alert"
+                >
+                  {securityError}
                 </div>
-                {profile?.totp_enabled ? (
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-bold text-emerald-600 uppercase tracking-wider">
-                    ENABLED
-                  </span>
-                ) : (
-                  <button
-                    onClick={startTwoFactorSetup}
-                    disabled={securityBusy}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all disabled:opacity-50"
-                  >
-                    <ShieldCheck size={12} />
-                    {securityBusy ? 'STARTING...' : 'ENABLE'}
-                  </button>
+              )}
+
+              {/* Email verification */}
+              <div className="rounded-lg border border-gray-200 p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-gray-900 font-bold">
+                    <Mail size={12} className="text-gray-700" />
+                    Email verified
+                  </div>
+                  {profile?.email_verified ? (
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-bold text-emerald-600 uppercase tracking-wider">
+                      VERIFIED
+                    </span>
+                  ) : (
+                    <button
+                      onClick={resendVerification}
+                      disabled={securityBusy}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all disabled:opacity-50"
+                    >
+                      <RefreshCw size={12} />
+                      {securityBusy ? 'SENDING...' : 'RESEND EMAIL'}
+                    </button>
+                  )}
+                </div>
+                {!profile?.email_verified && (
+                  <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
+                    Verifying your email unlocks account recovery — a reset link can only be sent to
+                    a verified address.
+                  </div>
                 )}
               </div>
 
-              {twoFaStep === 'setup' && (
-                <div className="space-y-3 animate-fade-in">
-                  <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
-                    Scan the QR code with Google Authenticator (or any TOTP app), then confirm with your
-                    password + a fresh code.
+              {/* Two-factor authentication */}
+              <div className="rounded-lg border border-gray-200 p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-gray-900 font-bold">
+                    <Smartphone size={12} className="text-gray-700" />
+                    Two-factor auth
                   </div>
-                  <div className="flex items-center gap-3">
-                    {qrDataUri && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={qrDataUri}
-                        alt="TOTP setup QR code"
-                        className="w-28 h-28 rounded-lg border border-gray-200 bg-white p-1"
-                      />
-                    )}
+                  {profile?.totp_enabled ? (
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-bold text-emerald-600 uppercase tracking-wider">
+                      ENABLED
+                    </span>
+                  ) : (
+                    <button
+                      onClick={startTwoFactorSetup}
+                      disabled={securityBusy}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all disabled:opacity-50"
+                    >
+                      <ShieldCheck size={12} />
+                      {securityBusy ? 'STARTING...' : 'ENABLE'}
+                    </button>
+                  )}
+                </div>
+
+                {twoFaStep === 'setup' && (
+                  <div className="space-y-3 animate-fade-in">
                     <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
-                      Can&apos;t scan? Manual secret:
-                      <div className="mt-1 font-mono text-[11px] text-gray-900 font-bold break-all select-all">
-                        {totpSecret}
+                      Scan the QR code with Google Authenticator (or any TOTP app), then confirm
+                      with your password + a fresh code.
+                    </div>
+                    <div className="flex items-center gap-3">
+                      {qrDataUri && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={qrDataUri}
+                          alt="TOTP setup QR code"
+                          className="w-28 h-28 rounded-lg border border-gray-200 bg-white p-1"
+                        />
+                      )}
+                      <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
+                        Can&apos;t scan? Manual secret:
+                        <div className="mt-1 font-mono text-[11px] text-gray-900 font-bold break-all select-all">
+                          {totpSecret}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <input
-                    type="password"
-                    value={stepupPassword}
-                    onChange={(e) => setStepupPassword(e.target.value)}
-                    placeholder="Account password"
-                    autoComplete="current-password"
-                    className={stepupInputClass}
-                  />
-                  <input
-                    inputMode="numeric"
-                    value={totpCode}
-                    onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="6-digit code"
-                    autoComplete="one-time-code"
-                    className={`${stepupInputClass} tracking-[0.3em]`}
-                  />
-                  <div className="flex gap-2">
-                    <button
-                      onClick={confirmTwoFactorEnable}
-                      disabled={securityBusy}
-                      className="flex-1 py-2 rounded-lg bg-gray-900 hover:bg-gray-800 disabled:opacity-50 text-white text-[11px] font-mono font-bold uppercase tracking-wider transition-all"
-                    >
-                      {securityBusy ? 'CONFIRMING...' : 'Confirm & Enable'}
-                    </button>
-                    <button
-                      onClick={() => { setTwoFaStep('idle'); setTotpSecret(''); setQrDataUri(''); setSecurityError(''); }}
-                      className="px-3 py-2 rounded-lg border border-gray-200 text-gray-700 hover:text-gray-900 text-[11px] font-mono font-bold transition-all"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {profile?.totp_enabled && (
-                <div className="space-y-2 animate-fade-in">
-                  <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
-                    Sign-in now requires a code from your authenticator app. Disabling requires your
-                    account password.
-                  </div>
-                  <div className="flex gap-2">
                     <input
                       type="password"
                       value={stepupPassword}
@@ -544,274 +532,324 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                       autoComplete="current-password"
                       className={stepupInputClass}
                     />
-                    <button
-                      onClick={disableTwoFactor}
-                      disabled={securityBusy}
-                      className="px-4 py-2 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 text-[11px] font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap"
-                    >
-                      {securityBusy ? 'DISABLING...' : 'Disable'}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Developer API keys (user accounts only — for third-party integrations) */}
-        {authMode === 'user' && (
-          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono text-gray-700 uppercase tracking-wider font-bold">
-                <KeyRound size={12} />
-                Developer API Keys
-              </div>
-              <button
-                onClick={() => {
-                  setShowCreateKey((v) => !v);
-                  setCreatedKey(null);
-                  setKeyError('');
-                  setKeyMsg('');
-                  if (!apiKeys.length && !apiKeysLoading) loadApiKeys();
-                }}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all"
-              >
-                <Plus size={12} />
-                {apiKeys.length ? 'MANAGE' : 'CREATE KEY'}
-              </button>
-            </div>
-
-            <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
-              Scoped keys for external integrations (scripts, resellers, custom dashboards). Keys
-              can never exceed your account&apos;s own access — a viewer-shared device stays read-only
-              through a key too.
-            </div>
-
-            {keyMsg && (
-              <div className="text-[11px] font-mono text-gray-700 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 leading-relaxed">
-                {keyMsg}
-              </div>
-            )}
-            {keyError && (
-              <div className="text-[11px] font-mono text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 leading-relaxed" role="alert">
-                {keyError}
-              </div>
-            )}
-
-            {showCreateKey && (
-              <div className="space-y-3 animate-fade-in rounded-lg border border-gray-200 p-3">
-                {/* Full key — shown exactly once */}
-                {createdKey && (
-                  <div className="space-y-2 bg-white border border-gray-200 rounded-lg p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-mono text-gray-700 font-bold uppercase tracking-wider">
-                        New key — copy it now, it won&apos;t be shown again
-                      </span>
+                    <input
+                      inputMode="numeric"
+                      value={totpCode}
+                      onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder="6-digit code"
+                      autoComplete="one-time-code"
+                      className={`${stepupInputClass} tracking-[0.3em]`}
+                    />
+                    <div className="flex gap-2">
                       <button
-                        onClick={copyFullKey}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-300 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 transition-all"
+                        onClick={confirmTwoFactorEnable}
+                        disabled={securityBusy}
+                        className="flex-1 py-2 rounded-lg bg-gray-900 hover:bg-gray-800 disabled:opacity-50 text-white text-[11px] font-mono font-bold uppercase tracking-wider transition-all"
                       >
-                        {copiedKey ? <Check size={12} /> : <Copy size={12} />}
-                        {copiedKey ? 'COPIED' : 'COPY'}
+                        {securityBusy ? 'CONFIRMING...' : 'Confirm & Enable'}
                       </button>
-                    </div>
-                    <div className="text-[11px] font-mono text-gray-900 font-bold break-all select-all leading-relaxed">
-                      {createdKey.key}
-                    </div>
-                    <div className="text-[11px] font-mono text-gray-700">
-                      Prefix <span className="text-gray-700">{createdKey.key_prefix}…</span> ·
-                      {createdKey.key_type === 'readonly' ? ' read-only · ' : ' live · '}
-                      scopes {createdKey.scopes.join(', ')}
+                      <button
+                        onClick={() => {
+                          setTwoFaStep('idle');
+                          setTotpSecret('');
+                          setQrDataUri('');
+                          setSecurityError('');
+                        }}
+                        className="px-3 py-2 rounded-lg border border-gray-200 text-gray-700 hover:text-gray-900 text-[11px] font-mono font-bold transition-all"
+                      >
+                        Cancel
+                      </button>
                     </div>
                   </div>
                 )}
 
-                <input
-                  value={newKeyName}
-                  onChange={(e) => setNewKeyName(e.target.value)}
-                  placeholder="Key name (e.g. reseller-sync)"
-                  className={stepupInputClass}
-                />
-
-                <div className="flex gap-1.5">
-                  {(['live', 'readonly'] as ApiKeyType[]).map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setKeyType(t)}
-                      className={`flex-1 py-1.5 rounded-md border text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
-                        newKeyType === t
-                          ? 'border-gray-900 bg-gray-900 text-white'
-                          : 'border-gray-200 text-gray-700 hover:text-gray-700'
-                      }`}
-                    >
-                      {t === 'readonly' ? 'Read-only' : 'Live'}
-                    </button>
-                  ))}
-                </div>
-                <div className="text-[11px] font-mono text-gray-700 -mt-1">
-                  {newKeyType === 'readonly'
-                    ? 'Read-only keys can never issue wipe/lock commands — enforced by the server even if leaked.'
-                    : 'Live keys may carry write scopes (issue commands).'}
-                </div>
-
-                <div className="space-y-1.5">
-                  {ALL_SCOPES.map((s) => {
-                    const writeLocked = newKeyType === 'readonly' && s.value === 'devices:write';
-                    return (
-                      <label
-                        key={s.value}
-                        className={`flex items-center gap-2 text-[11px] font-mono transition-colors ${
-                          writeLocked
-                            ? 'cursor-not-allowed text-gray-700'
-                            : 'cursor-pointer text-gray-700 hover:text-gray-900'
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={newKeyScopes.includes(s.value)}
-                          disabled={writeLocked}
-                          onChange={() => toggleScope(s.value)}
-                          className="accent-gray-900"
-                        />
-                        {s.label}
-                        {writeLocked && ' (unavailable for read-only)'}
-                      </label>
-                    );
-                  })}
-                </div>
-
-                <input
-                  type="password"
-                  value={keyPassword}
-                  onChange={(e) => setKeyPassword(e.target.value)}
-                  placeholder="Account password (confirm action)"
-                  autoComplete="current-password"
-                  className={stepupInputClass}
-                />
-                <button
-                  onClick={createApiKey}
-                  disabled={keyBusy}
-                  className="w-full py-2 rounded-lg bg-gray-900 hover:bg-gray-800 disabled:opacity-50 text-white text-[11px] font-mono font-bold uppercase tracking-wider transition-all"
-                >
-                  {keyBusy ? 'CREATING...' : 'Create Key'}
-                </button>
-              </div>
-            )}
-
-            {apiKeysLoading && (
-              <div className="text-[11px] font-mono text-gray-700 animate-pulse">Loading keys…</div>
-            )}
-
-            {apiKeys.length > 0 && (
-              <div className="space-y-2">
-                {apiKeys.map((k) => (
-                  <div
-                    key={k.id}
-                    className="rounded-lg border border-gray-200 p-3 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="text-[11px] font-mono text-gray-900 font-bold truncate">
-                        {k.name}
-                      </div>
-                      <div className="text-[11px] font-mono text-gray-700">
-                        {k.key_prefix}…
-                      </div>
+                {profile?.totp_enabled && (
+                  <div className="space-y-2 animate-fade-in">
+                    <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
+                      Sign-in now requires a code from your authenticator app. Disabling requires
+                      your account password.
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={`px-1.5 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider ${
-                          k.key_type === 'readonly'
-                            ? 'bg-gray-100 text-gray-700 border border-gray-200'
-                            : 'bg-gray-100 text-gray-700 border border-gray-200'
-                        }`}
-                      >
-                        {k.key_type === 'readonly' ? 'read-only' : 'live'}
-                      </span>
-                      <span className="text-[11px] font-mono text-gray-700">
-                        {k.request_count} req
-                      </span>
-                    </div>
-                    <div className="text-[11px] font-mono text-gray-700 break-all">
-                      {k.scopes.join(' · ')}
-                      {k.expires_at && ` · expires ${new Date(k.expires_at).toLocaleDateString()}`}
-                      {k.last_used_at && ` · used ${new Date(k.last_used_at).toLocaleDateString()}`}
-                    </div>
-                    <div className="flex gap-2 pt-1">
+                    <div className="flex gap-2">
+                      <input
+                        type="password"
+                        value={stepupPassword}
+                        onChange={(e) => setStepupPassword(e.target.value)}
+                        placeholder="Account password"
+                        autoComplete="current-password"
+                        className={stepupInputClass}
+                      />
                       <button
-                        onClick={() => rotateApiKey(k.id)}
-                        disabled={keyBusy}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-700 hover:text-gray-900 hover:border-gray-300 transition-all disabled:opacity-50"
+                        onClick={disableTwoFactor}
+                        disabled={securityBusy}
+                        className="px-4 py-2 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 text-[11px] font-mono font-bold uppercase tracking-wider transition-all whitespace-nowrap"
                       >
-                        <RotateCcw size={12} />
-                        Rotate
-                      </button>
-                      <button
-                        onClick={() => revokeApiKey(k.id)}
-                        disabled={keyBusy}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-red-200 text-[11px] font-mono font-bold text-red-600 hover:bg-red-50 transition-all disabled:opacity-50"
-                      >
-                        <Ban size={12} />
-                        Revoke
+                        {securityBusy ? 'DISABLING...' : 'Disable'}
                       </button>
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Subscription */}
-        <div>
-          <SubscriptionPage />
-        </div>
-
-        {/* Danger Zone */}
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-red-600 uppercase tracking-wider font-bold mb-2">
-            <ShieldAlert size={12} />
-            Danger Zone
-          </div>
-          {!confirmDelete ? (
-            <button
-              onClick={() => { setConfirmDelete(true); setError(''); }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-red-300 text-red-600 hover:bg-red-100 hover:border-red-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-all"
-            >
-              <Trash2 size={14} />
-              Delete Account Permanently
-            </button>
-          ) : (
-            <div className="space-y-2.5">
-              <div className="text-[11px] font-mono text-red-600 leading-relaxed">
-                Permanently delete this account and ALL linked devices? Every location,
-                media file, evidence case, alert and recovery request is erased. This
-                cannot be undone.
-              </div>
-              {error && <div className="text-[11px] font-mono text-red-600">{error}</div>}
-              <div className="flex gap-2">
-                <button
-                  onClick={handleDelete}
-                  disabled={deleting}
-                  className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-[11px] font-bold transition-all"
-                >
-                  <Trash2 size={12} />
-                  {deleting ? 'DELETING...' : 'Yes, Delete Everything'}
-                </button>
-                <button
-                  onClick={() => setConfirmDelete(false)}
-                  disabled={deleting}
-                  className="px-4 py-2 rounded-lg border border-gray-200 text-gray-700 hover:text-gray-900 hover:bg-gray-50 text-[11px] font-bold transition-all"
-                >
-                  Cancel
-                </button>
+                )}
               </div>
             </div>
           )}
-        </div>
+
+          {/* Developer API keys (user accounts only — for third-party integrations) */}
+          {authMode === 'user' && (
+            <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono text-gray-700 uppercase tracking-wider font-bold">
+                  <KeyRound size={12} />
+                  Developer API Keys
+                </div>
+                <button
+                  onClick={() => {
+                    setShowCreateKey((v) => !v);
+                    setCreatedKey(null);
+                    setKeyError('');
+                    setKeyMsg('');
+                    if (!apiKeys.length && !apiKeysLoading) loadApiKeys();
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 hover:border-gray-300 transition-all"
+                >
+                  <Plus size={12} />
+                  {apiKeys.length ? 'MANAGE' : 'CREATE KEY'}
+                </button>
+              </div>
+
+              <div className="text-[11px] font-mono text-gray-700 leading-relaxed">
+                Scoped keys for external integrations (scripts, resellers, custom dashboards). Keys
+                can never exceed your account&apos;s own access — a viewer-shared device stays
+                read-only through a key too.
+              </div>
+
+              {keyMsg && (
+                <div className="text-[11px] font-mono text-gray-700 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 leading-relaxed">
+                  {keyMsg}
+                </div>
+              )}
+              {keyError && (
+                <div
+                  className="text-[11px] font-mono text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 leading-relaxed"
+                  role="alert"
+                >
+                  {keyError}
+                </div>
+              )}
+
+              {showCreateKey && (
+                <div className="space-y-3 animate-fade-in rounded-lg border border-gray-200 p-3">
+                  {/* Full key — shown exactly once */}
+                  {createdKey && (
+                    <div className="space-y-2 bg-white border border-gray-200 rounded-lg p-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-mono text-gray-700 font-bold uppercase tracking-wider">
+                          New key — copy it now, it won&apos;t be shown again
+                        </span>
+                        <button
+                          onClick={copyFullKey}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-300 text-[11px] font-mono font-bold text-gray-900 hover:bg-gray-100 transition-all"
+                        >
+                          {copiedKey ? <Check size={12} /> : <Copy size={12} />}
+                          {copiedKey ? 'COPIED' : 'COPY'}
+                        </button>
+                      </div>
+                      <div className="text-[11px] font-mono text-gray-900 font-bold break-all select-all leading-relaxed">
+                        {createdKey.key}
+                      </div>
+                      <div className="text-[11px] font-mono text-gray-700">
+                        Prefix <span className="text-gray-700">{createdKey.key_prefix}…</span> ·
+                        {createdKey.key_type === 'readonly' ? ' read-only · ' : ' live · '}
+                        scopes {createdKey.scopes.join(', ')}
+                      </div>
+                    </div>
+                  )}
+
+                  <input
+                    value={newKeyName}
+                    onChange={(e) => setNewKeyName(e.target.value)}
+                    placeholder="Key name (e.g. reseller-sync)"
+                    className={stepupInputClass}
+                  />
+
+                  <div className="flex gap-1.5">
+                    {(['live', 'readonly'] as ApiKeyType[]).map((t) => (
+                      <button
+                        key={t}
+                        type="button"
+                        onClick={() => setKeyType(t)}
+                        className={`flex-1 py-1.5 rounded-md border text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
+                          newKeyType === t
+                            ? 'border-gray-900 bg-gray-900 text-white'
+                            : 'border-gray-200 text-gray-700 hover:text-gray-700'
+                        }`}
+                      >
+                        {t === 'readonly' ? 'Read-only' : 'Live'}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="text-[11px] font-mono text-gray-700 -mt-1">
+                    {newKeyType === 'readonly'
+                      ? 'Read-only keys can never issue wipe/lock commands — enforced by the server even if leaked.'
+                      : 'Live keys may carry write scopes (issue commands).'}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {ALL_SCOPES.map((s) => {
+                      const writeLocked = newKeyType === 'readonly' && s.value === 'devices:write';
+                      return (
+                        <label
+                          key={s.value}
+                          className={`flex items-center gap-2 text-[11px] font-mono transition-colors ${
+                            writeLocked
+                              ? 'cursor-not-allowed text-gray-700'
+                              : 'cursor-pointer text-gray-700 hover:text-gray-900'
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={newKeyScopes.includes(s.value)}
+                            disabled={writeLocked}
+                            onChange={() => toggleScope(s.value)}
+                            className="accent-gray-900"
+                          />
+                          {s.label}
+                          {writeLocked && ' (unavailable for read-only)'}
+                        </label>
+                      );
+                    })}
+                  </div>
+
+                  <input
+                    type="password"
+                    value={keyPassword}
+                    onChange={(e) => setKeyPassword(e.target.value)}
+                    placeholder="Account password (confirm action)"
+                    autoComplete="current-password"
+                    className={stepupInputClass}
+                  />
+                  <button
+                    onClick={createApiKey}
+                    disabled={keyBusy}
+                    className="w-full py-2 rounded-lg bg-gray-900 hover:bg-gray-800 disabled:opacity-50 text-white text-[11px] font-mono font-bold uppercase tracking-wider transition-all"
+                  >
+                    {keyBusy ? 'CREATING...' : 'Create Key'}
+                  </button>
+                </div>
+              )}
+
+              {apiKeysLoading && (
+                <div className="text-[11px] font-mono text-gray-700 animate-pulse">
+                  Loading keys…
+                </div>
+              )}
+
+              {apiKeys.length > 0 && (
+                <div className="space-y-2">
+                  {apiKeys.map((k) => (
+                    <div key={k.id} className="rounded-lg border border-gray-200 p-3 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="text-[11px] font-mono text-gray-900 font-bold truncate">
+                          {k.name}
+                        </div>
+                        <div className="text-[11px] font-mono text-gray-700">{k.key_prefix}…</div>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[11px] font-mono font-bold uppercase tracking-wider ${
+                            k.key_type === 'readonly'
+                              ? 'bg-gray-100 text-gray-700 border border-gray-200'
+                              : 'bg-gray-100 text-gray-700 border border-gray-200'
+                          }`}
+                        >
+                          {k.key_type === 'readonly' ? 'read-only' : 'live'}
+                        </span>
+                        <span className="text-[11px] font-mono text-gray-700">
+                          {k.request_count} req
+                        </span>
+                      </div>
+                      <div className="text-[11px] font-mono text-gray-700 break-all">
+                        {k.scopes.join(' · ')}
+                        {k.expires_at &&
+                          ` · expires ${new Date(k.expires_at).toLocaleDateString()}`}
+                        {k.last_used_at &&
+                          ` · used ${new Date(k.last_used_at).toLocaleDateString()}`}
+                      </div>
+                      <div className="flex gap-2 pt-1">
+                        <button
+                          onClick={() => rotateApiKey(k.id)}
+                          disabled={keyBusy}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-gray-200 text-[11px] font-mono font-bold text-gray-700 hover:text-gray-900 hover:border-gray-300 transition-all disabled:opacity-50"
+                        >
+                          <RotateCcw size={12} />
+                          Rotate
+                        </button>
+                        <button
+                          onClick={() => revokeApiKey(k.id)}
+                          disabled={keyBusy}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-red-200 text-[11px] font-mono font-bold text-red-600 hover:bg-red-50 transition-all disabled:opacity-50"
+                        >
+                          <Ban size={12} />
+                          Revoke
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Subscription */}
+          <div>
+            <SubscriptionPage />
+          </div>
+
+          {/* Danger Zone */}
+          <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+            <div className="flex items-center gap-1.5 text-[11px] font-mono text-red-600 uppercase tracking-wider font-bold mb-2">
+              <ShieldAlert size={12} />
+              Danger Zone
+            </div>
+            {!confirmDelete ? (
+              <button
+                onClick={() => {
+                  setConfirmDelete(true);
+                  setError('');
+                }}
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg border border-red-300 text-red-600 hover:bg-red-100 hover:border-red-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-all"
+              >
+                <Trash2 size={14} />
+                Delete Account Permanently
+              </button>
+            ) : (
+              <div className="space-y-2.5">
+                <div className="text-[11px] font-mono text-red-600 leading-relaxed">
+                  Permanently delete this account and ALL linked devices? Every location, media
+                  file, evidence case, alert and recovery request is erased. This cannot be undone.
+                </div>
+                {error && <div className="text-[11px] font-mono text-red-600">{error}</div>}
+                <div className="flex gap-2">
+                  <button
+                    onClick={handleDelete}
+                    disabled={deleting}
+                    className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-[11px] font-bold transition-all"
+                  >
+                    <Trash2 size={12} />
+                    {deleting ? 'DELETING...' : 'Yes, Delete Everything'}
+                  </button>
+                  <button
+                    onClick={() => setConfirmDelete(false)}
+                    disabled={deleting}
+                    className="px-4 py-2 rounded-lg border border-gray-200 text-gray-700 hover:text-gray-900 hover:bg-gray-50 text-[11px] font-bold transition-all"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

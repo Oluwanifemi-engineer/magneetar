@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { StatusIndicator } from "./StatusIndicator";
+import type { Meta, StoryObj } from '@storybook/react';
+import { StatusIndicator } from './StatusIndicator';
 
 /**
  * StatusIndicator component for showing device/connection status.
@@ -14,30 +14,30 @@ import { StatusIndicator } from "./StatusIndicator";
  * ```
  */
 const meta = {
-  title: "UI/StatusIndicator",
+  title: 'UI/StatusIndicator',
   component: StatusIndicator,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
     status: {
-      control: "select",
-      options: ["online", "offline", "stolen", "warning", "unknown"],
-      description: "Current status to display",
+      control: 'select',
+      options: ['online', 'offline', 'stolen', 'warning', 'unknown'],
+      description: 'Current status to display',
     },
     pulse: {
-      control: "boolean",
-      description: "Whether the indicator pulses (for urgent states)",
+      control: 'boolean',
+      description: 'Whether the indicator pulses (for urgent states)',
     },
     showLabel: {
-      control: "boolean",
-      description: "Whether to show the status text label",
+      control: 'boolean',
+      description: 'Whether to show the status text label',
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
-      description: "Size of the indicator",
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
+      description: 'Size of the indicator',
     },
   },
 } satisfies Meta<typeof StatusIndicator>;
@@ -50,7 +50,7 @@ type Story = StoryObj<typeof meta>;
  */
 export const Online: Story = {
   args: {
-    status: "online",
+    status: 'online',
     showLabel: true,
   },
 };
@@ -60,7 +60,7 @@ export const Online: Story = {
  */
 export const Offline: Story = {
   args: {
-    status: "offline",
+    status: 'offline',
     showLabel: true,
   },
 };
@@ -70,7 +70,7 @@ export const Offline: Story = {
  */
 export const Stolen: Story = {
   args: {
-    status: "stolen",
+    status: 'stolen',
     showLabel: true,
     pulse: true,
   },
@@ -81,7 +81,7 @@ export const Stolen: Story = {
  */
 export const Warning: Story = {
   args: {
-    status: "warning",
+    status: 'warning',
     showLabel: true,
   },
 };
@@ -91,7 +91,7 @@ export const Warning: Story = {
  */
 export const Unknown: Story = {
   args: {
-    status: "unknown",
+    status: 'unknown',
     showLabel: true,
   },
 };
@@ -101,8 +101,8 @@ export const Unknown: Story = {
  */
 export const Small: Story = {
   args: {
-    status: "online",
-    size: "sm",
+    status: 'online',
+    size: 'sm',
     showLabel: true,
   },
 };
@@ -112,8 +112,8 @@ export const Small: Story = {
  */
 export const Large: Story = {
   args: {
-    status: "online",
-    size: "lg",
+    status: 'online',
+    size: 'lg',
     showLabel: true,
   },
 };
@@ -148,9 +148,7 @@ export const DeviceListItem: Story = {
     <div className="w-80 rounded-lg border bg-card p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-            📱
-          </div>
+          <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">📱</div>
           <div>
             <p className="font-medium">Samsung Galaxy S24</p>
             <p className="text-sm text-muted-foreground">Owner: Oluwanifemi</p>

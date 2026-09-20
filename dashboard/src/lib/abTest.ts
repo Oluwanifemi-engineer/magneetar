@@ -34,9 +34,7 @@ export function getVariant(experiment: Experiment): string {
 
   // Assign new variant (weighted random)
   const { variants, weights } = experiment;
-  const totalWeight = weights
-    ? weights.reduce((a, b) => a + b, 0)
-    : variants.length;
+  const totalWeight = weights ? weights.reduce((a, b) => a + b, 0) : variants.length;
 
   let rand = Math.random() * totalWeight;
   let assigned = variants[0];
@@ -75,7 +73,7 @@ export function trackConversion(
   experimentId: string,
   variant: string,
   event: string,
-  value?: number
+  value?: number,
 ) {
   const payload = { experimentId, variant, event, value, ts: Date.now() };
 

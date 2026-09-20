@@ -40,7 +40,12 @@ export function Tabs({ tabs, activeTab, onTabChange }: TabsProps) {
                     : 'text-mag-text-muted hover:text-mag-text hover:bg-surface-hover bg-transparent border border-transparent',
                 )}
               >
-                {Icon && <Icon size={12} className={isActive ? 'text-emerald-400' : 'text-mag-text-muted'} />}
+                {Icon && (
+                  <Icon
+                    size={12}
+                    className={isActive ? 'text-emerald-400' : 'text-mag-text-muted'}
+                  />
+                )}
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && tab.badge > 0 && (
                   <span className="px-1 py-0.5 text-[11px] font-bold bg-red-500/90 text-white rounded-full leading-none">

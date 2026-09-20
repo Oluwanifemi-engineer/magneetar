@@ -78,12 +78,7 @@ export function useDevices() {
   }, [isConnected, serverUrl, apiKey, selectedDeviceId, setMedia]);
 
   const refresh = useCallback(async () => {
-    await Promise.all([
-      fetchDevices(),
-      fetchLocations(),
-      fetchCommands(),
-      fetchMedia(),
-    ]);
+    await Promise.all([fetchDevices(), fetchLocations(), fetchCommands(), fetchMedia()]);
   }, [fetchDevices, fetchLocations, fetchCommands, fetchMedia]);
 
   // Start polling when connected

@@ -38,11 +38,12 @@ function Card({ children, variant = 'default', className, onClick }: CardProps) 
         // Variants
         {
           'bg-gray-800/50 border-gray-700/50': variant === 'default',
-          'bg-gray-800/50 border-gray-700/50 hover:bg-gray-700/50 hover:border-gray-600/50 cursor-pointer': variant === 'interactive',
+          'bg-gray-800/50 border-gray-700/50 hover:bg-gray-700/50 hover:border-gray-600/50 cursor-pointer':
+            variant === 'interactive',
           'bg-red-900/20 border-red-800/50': variant === 'danger',
           'bg-green-900/20 border-green-800/50': variant === 'success',
         },
-        className
+        className,
       )}
     >
       {children}
@@ -51,27 +52,15 @@ function Card({ children, variant = 'default', className, onClick }: CardProps) 
 }
 
 function CardHeader({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn('px-4 py-3 border-b border-gray-700/50', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('px-4 py-3 border-b border-gray-700/50', className)}>{children}</div>;
 }
 
 function CardBody({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn('px-4 py-3', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('px-4 py-3', className)}>{children}</div>;
 }
 
 function CardFooter({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn('px-4 py-3 border-t border-gray-700/50', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('px-4 py-3 border-t border-gray-700/50', className)}>{children}</div>;
 }
 
 Card.Header = CardHeader;

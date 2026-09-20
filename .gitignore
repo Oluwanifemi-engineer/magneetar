@@ -74,6 +74,10 @@ dashboard/public/*.txt
 dashboard/test-results/
 dashboard/playwright-report/
 
+# Storybook's static build (`npm run build-storybook`, default outDir).
+# Generated from dashboard/src and .storybook — never committed.
+dashboard/storybook-static/
+
 # ── Large Binaries ────────────────────────────────────────────────────────────
 *.deb
 *.rpm

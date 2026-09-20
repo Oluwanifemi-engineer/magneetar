@@ -9,7 +9,7 @@ interface UseScrollRevealOptions {
 }
 
 export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
-  options: UseScrollRevealOptions = {}
+  options: UseScrollRevealOptions = {},
 ) {
   const { threshold = 0.1, rootMargin = '0px 0px -50px 0px', triggerOnce = true } = options;
   const ref = useRef<T>(null);
@@ -36,7 +36,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
           setIsVisible(false);
         }
       },
-      { threshold, rootMargin }
+      { threshold, rootMargin },
     );
 
     observer.observe(element);
@@ -72,9 +72,7 @@ export function Reveal({
     <div
       ref={ref}
       className={`transition-all duration-700 ease-out ${
-        isVisible
-          ? 'opacity-100 translate-x-0 translate-y-0'
-          : `opacity-0 ${transforms[direction]}`
+        isVisible ? 'opacity-100 translate-x-0 translate-y-0' : `opacity-0 ${transforms[direction]}`
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >

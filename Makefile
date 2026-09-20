@@ -49,6 +49,17 @@ server-format:  ## Format server code with black (line length matches pre-commit
 
 server-check: server-lint test  ## Run all server checks
 
+# ─── Dashboard frontend ───────────────────────────────────────────────────────
+
+# Prettier owns formatting for the dashboard (config: dashboard/prettier.config.js).
+# `--write` fixes; the CI gate runs `format-check`, which only reports — the same
+# split as black vs. `black --check` for the server.
+dashboard-format: ## Format dashboard code with prettier
+	cd dashboard && npm run format
+
+dashboard-format-check: ## Verify dashboard formatting without rewriting (mirrors the CI gate)
+	cd dashboard && npm run format:check
+
 # ─── Tests ────────────────────────────────────────────────────────────────────
 
 test: test-backend test-dashboard  ## Run backend + dashboard tests (mirrors CI)

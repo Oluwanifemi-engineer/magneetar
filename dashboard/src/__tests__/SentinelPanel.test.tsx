@@ -11,7 +11,8 @@ let mockDevices: any[] = [];
 let mockSelectedDeviceId: string | null = null;
 let mockLatestLocation: any = null;
 
-jest.mock('@/store/useStore', () => ({    useStore: jest.fn((selector: any) => {
+jest.mock('@/store/useStore', () => ({
+  useStore: jest.fn((selector: any) => {
     const state = {
       devices: mockDevices,
       selectedDeviceId: mockSelectedDeviceId,
@@ -107,7 +108,9 @@ describe('SentinelPanel Component', () => {
 
     render(<SentinelPanel />);
     expect(screen.getByText(/Device Stolen/i)).toBeInTheDocument();
-    expect(screen.getByText(/All tracking data is being logged for evidence\./i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/All tracking data is being logged for evidence\./i),
+    ).toBeInTheDocument();
   });
 
   it('renders battery info from latest location', () => {
@@ -123,7 +126,7 @@ describe('SentinelPanel Component', () => {
     mockLatestLocation = {
       battery_percent: 85,
       accuracy: 10,
-      speed: 5.5,  // non-zero so component renders km/h
+      speed: 5.5, // non-zero so component renders km/h
     };
 
     render(<SentinelPanel />);
@@ -141,7 +144,7 @@ describe('SentinelPanel Component', () => {
         id: 'device-001',
         sentinel_score: 10,
         is_stolen: false,
-        last_seen: null,  // null so relativeTime returns 'Never'
+        last_seen: null, // null so relativeTime returns 'Never'
       },
     ];
     mockSelectedDeviceId = 'device-001';

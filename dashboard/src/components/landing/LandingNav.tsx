@@ -28,7 +28,7 @@ export function LandingNav({ authed }: { authed: boolean }) {
         'fixed top-0 inset-x-0 z-50 transition-all duration-300',
         scrolled
           ? 'bg-mag-bg/90 backdrop-blur-xl border-b border-mag-border shadow-sm shadow-black/20'
-          : 'bg-transparent border-b border-transparent'
+          : 'bg-transparent border-b border-transparent',
       )}
     >
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
@@ -41,13 +41,16 @@ export function LandingNav({ authed }: { authed: boolean }) {
           />
           <div className="leading-none">
             <div className="text-mag-text text-sm font-bold tracking-[0.25em]">MAGNEETAR</div>
-            <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">TRACK · PROTECT · RECOVER</div>
+            <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">
+              TRACK · PROTECT · RECOVER
+            </div>
           </div>
         </Link>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-1">
-          {NAV_LINKS.map((link) => (              <a
+          {NAV_LINKS.map((link) => (
+            <a
               key={link.href}
               href={link.href}
               className="nav-link-hover px-4 py-2 text-[12px] font-semibold text-mag-text-muted hover:text-mag-text transition-colors"
@@ -87,7 +90,10 @@ export function LandingNav({ authed }: { authed: boolean }) {
                 className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-mag-primary text-white shadow-lg shadow-mag-primary/20 hover:bg-mag-primary-dim hover:shadow-mag-primary/30 transition-all duration-200 active:scale-[0.97]"
               >
                 Get Started
-                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight
+                  size={14}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
               </Link>
             </>
           )}
@@ -110,11 +116,12 @@ export function LandingNav({ authed }: { authed: boolean }) {
         id="mobile-menu"
         className={cn(
           'md:hidden overflow-hidden transition-all duration-300 bg-mag-bg/95 backdrop-blur-xl border-b border-mag-border',
-          open ? 'max-h-[520px]' : 'max-h-0 border-b-0'
+          open ? 'max-h-[520px]' : 'max-h-0 border-b-0',
         )}
       >
         <div className="px-6 py-4 space-y-1">
-          {NAV_LINKS.map((link) => (              <a
+          {NAV_LINKS.map((link) => (
+            <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
@@ -123,7 +130,9 @@ export function LandingNav({ authed }: { authed: boolean }) {
               {link.label}
             </a>
           ))}
-          <div className="pt-3 pb-2 flex flex-col gap-2">              <Link
+          <div className="pt-3 pb-2 flex flex-col gap-2">
+            {' '}
+            <Link
               href="/download"
               onClick={() => setOpen(false)}
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[12px] font-bold uppercase tracking-wider border-mag-border/50 text-mag-text-muted hover:bg-mag-surface hover:border-mag-border transition-colors"

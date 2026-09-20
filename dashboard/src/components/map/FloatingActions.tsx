@@ -58,7 +58,7 @@ export function FloatingActions() {
   const [expanded, setExpanded] = useState(false);
   const [confirmAction, setConfirmAction] = useState<string | null>(null);
 
-  const selectedDevice = devices.find(d => d.id === selectedDeviceId);
+  const selectedDevice = devices.find((d) => d.id === selectedDeviceId);
   const accessRole = selectedDevice?.access_role ?? 'owner';
   const canCommand = accessRole === 'owner' || accessRole === 'admin';
 
@@ -167,7 +167,7 @@ export function FloatingActions() {
               { label: 'Front', command: 'capture_photo_front', color: 'text-blue-400' },
               { label: 'Lost', command: 'lost_mode', color: 'text-red-400' },
               { label: 'Wipe', command: 'wipe', color: 'text-red-500' },
-            ].map(item => (
+            ].map((item) => (
               <button
                 key={item.command}
                 onClick={() => {

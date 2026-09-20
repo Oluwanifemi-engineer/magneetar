@@ -130,7 +130,6 @@ export default function TermsPage() {
     <div className="min-h-screen bg-white text-gray-900 overflow-x-hidden">
       {/* Ambient background */}
 
-
       <LandingNav authed={authed} />
 
       <main className="relative max-w-4xl mx-auto px-5 sm:px-8 pt-16 pb-24">
@@ -147,7 +146,9 @@ export default function TermsPage() {
         <header className="mt-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border-mag-border/50 bg-mag-surface mb-5">
             <ScrollText size={12} className="text-gray-900" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">TERMS OF SERVICE</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">
+              TERMS OF SERVICE
+            </span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-display font-extrabold tracking-tight leading-[1.1]">
             Clear rules for
@@ -156,9 +157,9 @@ export default function TermsPage() {
           </h1>
           <p className="mt-5 text-mag-text-muted leading-relaxed max-w-2xl text-[15px]">
             Magneetar is a powerful anti-theft system. These Terms keep it powerful for its intended
-            purpose — recovering your own stolen devices and staying connected with your people — and
-            clearly out of bounds for everything else. They apply to the Magneetar Android app, the web
-            command center, and the Magneetar API.
+            purpose — recovering your own stolen devices and staying connected with your people —
+            and clearly out of bounds for everything else. They apply to the Magneetar Android app,
+            the web command center, and the Magneetar API.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -188,11 +189,19 @@ export default function TermsPage() {
                   <section.icon size={18} className="text-gray-900" />
                 </div>
                 <div className="flex-1">
-                  <h2 className="text-lg font-display font-bold tracking-tight text-gray-900">{section.title}</h2>
+                  <h2 className="text-lg font-display font-bold tracking-tight text-gray-900">
+                    {section.title}
+                  </h2>
                   <ul className="mt-4 space-y-3">
                     {section.body.map((point) => (
-                      <li key={point} className="flex gap-3 text-[13.5px] leading-relaxed text-mag-text-muted">
-                        <span className="mt-[7px] w-1.5 h-1.5 shrink-0 rounded-full bg-gradient-to-r from-gray-300 to-gray-500" aria-hidden="true" />
+                      <li
+                        key={point}
+                        className="flex gap-3 text-[13.5px] leading-relaxed text-mag-text-muted"
+                      >
+                        <span
+                          className="mt-[7px] w-1.5 h-1.5 shrink-0 rounded-full bg-gradient-to-r from-gray-300 to-gray-500"
+                          aria-hidden="true"
+                        />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -206,10 +215,15 @@ export default function TermsPage() {
         {/* Contact block */}
         <div className="mt-12 rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-8 text-center">
           <Mail size={20} className="mx-auto text-[#FFFFFF]" />
-          <h2 className="mt-3 text-xl font-display font-bold tracking-tight">Questions about these terms?</h2>
+          <h2 className="mt-3 text-xl font-display font-bold tracking-tight">
+            Questions about these terms?
+          </h2>
           <p className="mt-2 text-[13.5px] text-mag-text-muted max-w-lg mx-auto">
             Email{' '}
-            <a href="mailto:legal@magneetar.me" className="text-gray-900 hover:text-[#22D3EE] font-semibold transition-colors">
+            <a
+              href="mailto:legal@magneetar.me"
+              className="text-gray-900 hover:text-[#22D3EE] font-semibold transition-colors"
+            >
               legal@magneetar.me
             </a>{' '}
             — we respond within 30 days.

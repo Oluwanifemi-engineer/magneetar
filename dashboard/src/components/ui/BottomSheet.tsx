@@ -16,9 +16,9 @@ import { cn } from '@/lib/utils';
  */
 
 const DETENTS = {
-  peek: 120,   // px — just device name + status
-  half: 0.45,  // fraction of viewport
-  full: 0.92,  // fraction of viewport
+  peek: 120, // px — just device name + status
+  half: 0.45, // fraction of viewport
+  full: 0.92, // fraction of viewport
 } as const;
 
 interface BottomSheetProps {
@@ -55,80 +55,98 @@ export function BottomSheet({
 
   const height = getDetentHeight(state);
 
-  const snapToNearest = useCallback((currentY: number, velocity: number) => {
-    const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
-    const positions = [
-      { state: 'hidden' as const, y: 0 },
-      { state: 'peek' as const, y: DETENTS.peek },
-      { state: 'half' as const, y: vh * DETENTS.half },
-      { state: 'full' as const, y: vh * DETENTS.full },
-    ];
+  const snapToNearest = useCallback(
+    (currentY: number, velocity: number) => {
+      const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+      const positions = [
+        { state: 'hidden' as const, y: 0 },
+        { state: 'peek' as const, y: DETENTS.peek },
+        { state: 'half' as const, y: vh * DETENTS.half },
+        { state: 'full' as const, y: vh * DETENTS.full },
+      ];
 
-    // If flicking fast, snap to next/prev
-    if (Math.abs(velocity) > 500) {
-      const direction = velocity > 0 ? -1 : 1; // negative velocity = flicking up = bigger detent
-      const currentIdx = positions.findIndex(p => p.state === startState.current);
-      const nextIdx = Math.max(0, Math.min(positions.length - 1, currentIdx + direction));
-      setState(positions[nextIdx].state);
-      onStateChange?.(positions[nextIdx].state);
-      return;
-    }
-
-    // Otherwise snap to nearest
-    let closest = positions[0];
-    let minDist = Infinity;
-    for (const pos of positions) {
-      const dist = Math.abs(currentY - pos.y);
-      if (dist < minDist) {
-        minDist = dist;
-        closest = pos;
+      // If flicking fast, snap to next/prev
+      if (Math.abs(velocity) > 500) {
+        const direction = velocity > 0 ? -1 : 1; // negative velocity = flicking up = bigger detent
+        const currentIdx = positions.findIndex((p) => p.state === startState.current);
+        const nextIdx = Math.max(0, Math.min(positions.length - 1, currentIdx + direction));
+        setState(positions[nextIdx].state);
+        onStateChange?.(positions[nextIdx].state);
+        return;
       }
-    }
-    setState(closest.state);
-    onStateChange?.(closest.state);
-  }, [onStateChange]);
+
+      // Otherwise snap to nearest
+      let closest = positions[0];
+      let minDist = Infinity;
+      for (const pos of positions) {
+        const dist = Math.abs(currentY - pos.y);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = pos;
+        }
+      }
+      setState(closest.state);
+      onStateChange?.(closest.state);
+    },
+    [onStateChange],
+  );
 
   // Touch handlers
-  const handleTouchStart = useCallback((e: React.TouchEvent) => {
-    startY.current = e.touches[0].clientY;
-    startState.current = state;
-    setIsDragging(true);
-    setDragY(0);
-  }, [state]);
+  const handleTouchStart = useCallback(
+    (e: React.TouchEvent) => {
+      startY.current = e.touches[0].clientY;
+      startState.current = state;
+      setIsDragging(true);
+      setDragY(0);
+    },
+    [state],
+  );
 
-  const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    if (!isDragging) return;
-    const delta = startY.current - e.touches[0].clientY;
-    const baseHeight = getDetentHeight(startState.current);
-    const newHeight = Math.max(0, Math.min(
-      typeof window !== 'undefined' ? window.innerHeight * 0.95 : 700,
-      baseHeight + delta
-    ));
-    setDragY(newHeight - baseHeight);
-  }, [isDragging, getDetentHeight]);
+  const handleTouchMove = useCallback(
+    (e: React.TouchEvent) => {
+      if (!isDragging) return;
+      const delta = startY.current - e.touches[0].clientY;
+      const baseHeight = getDetentHeight(startState.current);
+      const newHeight = Math.max(
+        0,
+        Math.min(
+          typeof window !== 'undefined' ? window.innerHeight * 0.95 : 700,
+          baseHeight + delta,
+        ),
+      );
+      setDragY(newHeight - baseHeight);
+    },
+    [isDragging, getDetentHeight],
+  );
 
-  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
-    if (!isDragging) return;
-    setIsDragging(false);
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      if (!isDragging) return;
+      setIsDragging(false);
 
-    const baseHeight = getDetentHeight(startState.current);
-    const finalHeight = baseHeight + dragY;
+      const baseHeight = getDetentHeight(startState.current);
+      const finalHeight = baseHeight + dragY;
 
-    // Calculate velocity from last touch
-    const touch = e.changedTouches[0];
-    const velocity = 0; // simplified — snap based on position
+      // Calculate velocity from last touch
+      const touch = e.changedTouches[0];
+      const velocity = 0; // simplified — snap based on position
 
-    snapToNearest(finalHeight, velocity);
-    setDragY(0);
-  }, [isDragging, dragY, getDetentHeight, snapToNearest]);
+      snapToNearest(finalHeight, velocity);
+      setDragY(0);
+    },
+    [isDragging, dragY, getDetentHeight, snapToNearest],
+  );
 
   // Mouse handlers for desktop testing
-  const handleMouseDown = useCallback((e: React.MouseEvent) => {
-    startY.current = e.clientY;
-    startState.current = state;
-    setIsDragging(true);
-    setDragY(0);
-  }, [state]);
+  const handleMouseDown = useCallback(
+    (e: React.MouseEvent) => {
+      startY.current = e.clientY;
+      startState.current = state;
+      setIsDragging(true);
+      setDragY(0);
+    },
+    [state],
+  );
 
   useEffect(() => {
     if (!isDragging) return;
@@ -136,10 +154,7 @@ export function BottomSheet({
     const handleMouseMove = (e: MouseEvent) => {
       const delta = startY.current - e.clientY;
       const baseHeight = getDetentHeight(startState.current);
-      const newHeight = Math.max(0, Math.min(
-        window.innerHeight * 0.95,
-        baseHeight + delta
-      ));
+      const newHeight = Math.max(0, Math.min(window.innerHeight * 0.95, baseHeight + delta));
       setDragY(newHeight - baseHeight);
     };
 
@@ -199,28 +214,27 @@ export function BottomSheet({
 
           {/* Detent indicator dots */}
           <div className="flex justify-center gap-1.5 pb-2">
-            {[0, 1, 2].map(i => (
+            {[0, 1, 2].map((i) => (
               <div
                 key={i}
                 className={cn(
                   'w-1 h-1 rounded-full transition-all duration-200',
-                  i <= indicatorForState ? 'bg-emerald-500' : 'bg-mag-border'
+                  i <= indicatorForState ? 'bg-emerald-500' : 'bg-mag-border',
                 )}
               />
             ))}
           </div>
 
           {/* Peek content */}
-          {peekContent && state === 'peek' && (
-            <div className="px-5 pb-3">
-              {peekContent}
-            </div>
-          )}
+          {peekContent && state === 'peek' && <div className="px-5 pb-3">{peekContent}</div>}
 
           {/* Tap to expand indicator */}
           {state === 'peek' && (
             <button
-              onClick={() => { setState('half'); onStateChange?.('half'); }}
+              onClick={() => {
+                setState('half');
+                onStateChange?.('half');
+              }}
               className="absolute bottom-1 left-1/2 -translate-x-1/2 text-[11px] font-mono text-mag-text-muted uppercase tracking-widest"
             >
               ↑ Swipe up for more
@@ -233,7 +247,10 @@ export function BottomSheet({
           <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-safe">
             {state === 'half' && (
               <button
-                onClick={() => { setState('peek'); onStateChange?.('peek'); }}
+                onClick={() => {
+                  setState('peek');
+                  onStateChange?.('peek');
+                }}
                 className="w-full text-center py-2 text-[11px] font-mono text-mag-text-muted uppercase tracking-widest"
               >
                 ↓ Collapse

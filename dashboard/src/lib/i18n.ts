@@ -216,7 +216,7 @@ const translations: Record<Locale, Record<string, string>> = {
     // Navigation
     'nav.home': 'Gida',
     'nav.map': 'Taswira',
-    'nav.devices': 'Na\'urar',
+    'nav.devices': "Na'urar",
     'nav.alerts': 'Sanarwa',
     'nav.security': 'Tsaro',
 
@@ -225,13 +225,13 @@ const translations: Record<Locale, Record<string, string>> = {
     'home.protected': 'AN KARE',
     'home.at_risk': 'CIKE CIKIN HAURI',
     'home.system_active': "NA'URA TANA AIKI",
-    'home.system_inactive': 'NA\'URA BA TANA AIKI BA',
+    'home.system_inactive': "NA'URA BA TANA AIKI BA",
     'home.tracking_active': 'Biyan yana aiki',
     'home.tracking_inactive': 'Biyan ba yana aiki ba',
 
     // Auth
     'auth.sign_in': 'SHIGA',
-    'auth.sign_up': 'YI RA\'AYI',
+    'auth.sign_up': "YI RA'AYI",
     'auth.email': 'Email',
     'auth.password': 'Kalmar sirri',
     'auth.forgot_password': 'An manta kalmar sirrinka?',

@@ -52,7 +52,12 @@ export function MagneticButton({
       href={href}
       {...props}
     >
-      <span className="magnetic-btn-inner" style={{ transform: `translate(${-parseFloat(transform.match(/translate\((.+)px/)?.[1] || '0') * 0.15}px, ${-parseFloat(transform.match(/,\s*(.+)px\)/)?.[1] || '0') * 0.15}px)` }}>
+      <span
+        className="magnetic-btn-inner"
+        style={{
+          transform: `translate(${-parseFloat(transform.match(/translate\((.+)px/)?.[1] || '0') * 0.15}px, ${-parseFloat(transform.match(/,\s*(.+)px\)/)?.[1] || '0') * 0.15}px)`,
+        }}
+      >
         {children}
       </span>
 

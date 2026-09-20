@@ -22,7 +22,10 @@ export function ticketIsValid(url: string | null): boolean {
  * dead-ends the user on the server's 403 "Missing or expired download
  * ticket" page.
  */
-export function pickDownloadUrl(freshUrl: string | null, currentHref: string | null): string | null {
+export function pickDownloadUrl(
+  freshUrl: string | null,
+  currentHref: string | null,
+): string | null {
   if (freshUrl) return freshUrl;
   return ticketIsValid(currentHref) ? currentHref : null;
 }

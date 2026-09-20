@@ -2,8 +2,16 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Check, Crown, Smartphone, Users, ShieldCheck, Building2, ArrowRight, ExternalLink } from 'lucide-react';
-
+import {
+  Check,
+  Crown,
+  Smartphone,
+  Users,
+  ShieldCheck,
+  Building2,
+  ArrowRight,
+  ExternalLink,
+} from 'lucide-react';
 
 const TIERS = [
   {
@@ -83,7 +91,7 @@ const TIERS = [
 export function Pricing({ authed }: { authed: boolean }) {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
 
-  const handleUpgrade = (tier: typeof TIERS[0]) => {
+  const handleUpgrade = (tier: (typeof TIERS)[0]) => {
     if (!tier.plan) return;
     if (!authed) {
       window.location.href = '/signup';
@@ -93,21 +101,28 @@ export function Pricing({ authed }: { authed: boolean }) {
   };
 
   return (
-    <section id="pricing" className="relative py-28 sm:py-36 scroll-mt-20 overflow-hidden bg-gradient-to-b from-gray-950 via-[#060a10] to-gray-950">
+    <section
+      id="pricing"
+      className="relative py-28 sm:py-36 scroll-mt-20 overflow-hidden bg-gradient-to-b from-gray-950 via-[#060a10] to-gray-950"
+    >
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mx-auto text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
             <Crown size={12} className="text-emerald-400" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">PRICING</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">
+              PRICING
+            </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Protection that scales with
             <br />
-            <span className="bg-gradient-to-r from-gray-400 to-gray-500 bg-clip-text text-transparent">your family &amp; team.</span>
+            <span className="bg-gradient-to-r from-gray-400 to-gray-500 bg-clip-text text-transparent">
+              your family &amp; team.
+            </span>
           </h2>
           <p className="mt-5 text-mag-text-muted leading-relaxed">
-            Every plan includes every feature — theft detection, live tracking, evidence capture, the
-            whole command center. The only difference is how many devices you protect.
+            Every plan includes every feature — theft detection, live tracking, evidence capture,
+            the whole command center. The only difference is how many devices you protect.
           </p>
 
           {/* Billing toggle */}
@@ -136,8 +151,6 @@ export function Pricing({ authed }: { authed: boolean }) {
           </div>
         </div>
 
-
-
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {TIERS.map((tier) => {
             const isYearly = billingCycle === 'yearly' && tier.yearlyPlan;
@@ -161,41 +174,68 @@ export function Pricing({ authed }: { authed: boolean }) {
                     BEST VALUE
                   </div>
                 )}
-
-                <div className={`w-10 h-10 rounded-lg border flex items-center justify-center mb-5 ${
-                  tier.bestValue ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-mag-border bg-mag-surface'
-                }`}>
-                  <tier.icon size={18} className={tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'} />
-                </div>                 <div className={`font-bold text-sm tracking-wide ${tier.bestValue ? 'text-white' : 'text-mag-text-muted'}`}>
+                <div
+                  className={`w-10 h-10 rounded-lg border flex items-center justify-center mb-5 ${
+                    tier.bestValue
+                      ? 'border-emerald-500/30 bg-emerald-500/10'
+                      : 'border-mag-border bg-mag-surface'
+                  }`}
+                >
+                  <tier.icon
+                    size={18}
+                    className={tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'}
+                  />
+                </div>{' '}
+                <div
+                  className={`font-bold text-sm tracking-wide ${tier.bestValue ? 'text-white' : 'text-mag-text-muted'}`}
+                >
                   {tier.name}
                 </div>
                 <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-display font-extrabold tracking-tight text-white">{displayPrice}</span>
+                  <span className="text-3xl font-display font-extrabold tracking-tight text-white">
+                    {displayPrice}
+                  </span>
                   {displayPrice !== 'Custom' && displayPrice !== '₦0' && (
-                    <span className={`text-[11px] font-mono font-semibold ${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'}`}>
+                    <span
+                      className={`text-[11px] font-mono font-semibold ${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'}`}
+                    >
                       {isYearly ? '/YEAR' : '/MO'}
                     </span>
                   )}
                 </div>
-                <div className={`text-[11px] font-mono mt-1 ${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'}`}>{displayPeriod}</div>
-
-                <div className={`mt-4 inline-flex self-start px-2.5 py-1 rounded-md border text-[11px] font-mono font-bold tracking-wider ${
-                  tier.bestValue ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400' : 'border-mag-border/50 bg-mag-surface text-mag-text-muted'
-                }`}>
+                <div
+                  className={`text-[11px] font-mono mt-1 ${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'}`}
+                >
+                  {displayPeriod}
+                </div>
+                <div
+                  className={`mt-4 inline-flex self-start px-2.5 py-1 rounded-md border text-[11px] font-mono font-bold tracking-wider ${
+                    tier.bestValue
+                      ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
+                      : 'border-mag-border/50 bg-mag-surface text-mag-text-muted'
+                  }`}
+                >
                   {tier.devices}
                 </div>
-
-                <p className={`mt-3 text-[12px] leading-relaxed ${tier.bestValue ? 'text-mag-text-dim' : 'text-mag-text-muted'}`}>{tier.tagline}</p>
-
+                <p
+                  className={`mt-3 text-[12px] leading-relaxed ${tier.bestValue ? 'text-mag-text-dim' : 'text-mag-text-muted'}`}
+                >
+                  {tier.tagline}
+                </p>
                 <ul className="mt-5 space-y-2.5 flex-1">
                   {tier.features.map((f) => (
-                    <li key={f} className={`flex gap-2.5 text-[12px] leading-relaxed ${tier.bestValue ? 'text-mag-text-dim' : 'text-mag-text-muted'}`}>
-                      <Check size={14} className={`${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'} mt-0.5 shrink-0`} />
+                    <li
+                      key={f}
+                      className={`flex gap-2.5 text-[12px] leading-relaxed ${tier.bestValue ? 'text-mag-text-dim' : 'text-mag-text-muted'}`}
+                    >
+                      <Check
+                        size={14}
+                        className={`${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'} mt-0.5 shrink-0`}
+                      />
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
-
                 {/* CTA Button */}
                 {isEnterprise ? (
                   <a
@@ -219,7 +259,10 @@ export function Pricing({ authed }: { authed: boolean }) {
                       className="group mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-mag-primary text-white hover:bg-mag-primary-dim shadow-glow-md hover:shadow-glow-lg transition-all duration-300"
                     >
                       Get Started Free
-                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
                     </Link>
                   )
                 ) : (
@@ -232,7 +275,10 @@ export function Pricing({ authed }: { authed: boolean }) {
                     }`}
                   >
                     {authed ? 'Upgrade Now' : 'Get Started'}
-                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight
+                      size={14}
+                      className="transition-transform group-hover:translate-x-0.5"
+                    />
                   </button>
                 )}
               </div>
@@ -244,16 +290,17 @@ export function Pricing({ authed }: { authed: boolean }) {
           <div className="flex items-start gap-2.5 rounded-xl border-mag-border/50 bg-mag-surface px-4 py-3">
             <Check size={14} className="text-emerald-400 mt-0.5 shrink-0" />
             <p className="text-[12.5px] leading-relaxed text-mag-text-muted">
-              Yearly billing gives you <span className="text-mag-text font-semibold">2 months free</span> — ₦5,000/year
-              for Personal, ₦15,000/year for Guardian. Upgrade or cancel anytime.
+              Yearly billing gives you{' '}
+              <span className="text-mag-text font-semibold">2 months free</span> — ₦5,000/year for
+              Personal, ₦15,000/year for Guardian. Upgrade or cancel anytime.
             </p>
           </div>
           <div className="flex items-start gap-2.5 rounded-xl border-mag-border/50 bg-mag-surface px-4 py-3">
             <Smartphone size={14} className="text-mag-text-muted mt-0.5 shrink-0" />
             <p className="text-[12.5px] leading-relaxed text-mag-text-muted">
               Payments are processed securely via{' '}
-              <span className="text-mag-text font-semibold">Paystack</span> — Nigeria&apos;s leading payment gateway.
-              We never see or store your card details.
+              <span className="text-mag-text font-semibold">Paystack</span> — Nigeria&apos;s leading
+              payment gateway. We never see or store your card details.
             </p>
           </div>
         </div>

@@ -66,7 +66,11 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-const FILES = walk(SRC_ROOT).map((f) => ({ path: f, rel: f.replace(resolve('.') + '/', ''), text: readFileSync(f, 'utf8') }));
+const FILES = walk(SRC_ROOT).map((f) => ({
+  path: f,
+  rel: f.replace(resolve('.') + '/', ''),
+  text: readFileSync(f, 'utf8'),
+}));
 
 describe('Legibility floor', () => {
   it('renders no text below 11px (except SVG viewBox units)', () => {
@@ -88,8 +92,8 @@ describe('Legibility floor', () => {
     if (offenders.length) {
       throw new Error(
         `Text below the ${UI_FLOOR_PX}px legibility floor:\n${offenders.join('\n')}\n\n` +
-        'Use the mag text scale (text-[11px] / text-xs and up). If this is SVG text ' +
-        'whose size is in viewBox units, add it to SIZE_ALLOWLIST with a reason.',
+          'Use the mag text scale (text-[11px] / text-xs and up). If this is SVG text ' +
+          'whose size is in viewBox units, add it to SIZE_ALLOWLIST with a reason.',
       );
     }
   });
@@ -113,10 +117,10 @@ describe('Legibility floor', () => {
     if (offenders.length) {
       throw new Error(
         `Translucent text colour found:\n${offenders.join('\n')}\n\n` +
-        'Alpha on a foreground is what dropped contrast below AA. Use a full-opacity ' +
-        'token (text-mag-text / -dim / -muted, text-emerald-400, text-red-400, ...) and ' +
-        'put the subtlety on the container background/border instead. See the text scale ' +
-        'in tailwind.config.ts for verified ratios.',
+          'Alpha on a foreground is what dropped contrast below AA. Use a full-opacity ' +
+          'token (text-mag-text / -dim / -muted, text-emerald-400, text-red-400, ...) and ' +
+          'put the subtlety on the container background/border instead. See the text scale ' +
+          'in tailwind.config.ts for verified ratios.',
       );
     }
   });
@@ -140,15 +144,20 @@ describe('Legibility floor', () => {
     if (offenders.length) {
       throw new Error(
         `Icon size off the scale (${scale.join(', ')}):\n${offenders.join('\n')}\n\n` +
-        'Use a step from RHYTHM/ICON_SIZES in src/lib/tokens.ts. Ad-hoc sizes are ' +
-        'what made two same-kind icons look different on the same screen.',
+          'Use a step from RHYTHM/ICON_SIZES in src/lib/tokens.ts. Ad-hoc sizes are ' +
+          'what made two same-kind icons look different on the same screen.',
       );
     }
   });
 
   it('does not override the lucide stroke weight, and uses one icon library', () => {
     const offenders: string[] = [];
-    const SECOND_ICON_LIBRARIES = ['@heroicons', 'react-icons', '@radix-ui/react-icons', 'phosphor-react'];
+    const SECOND_ICON_LIBRARIES = [
+      '@heroicons',
+      'react-icons',
+      '@radix-ui/react-icons',
+      'phosphor-react',
+    ];
 
     for (const { rel, text } of FILES) {
       const lines = text.split('\n');
@@ -160,7 +169,8 @@ describe('Legibility floor', () => {
           offenders.push(`${rel}:${i + 1} strokeWidth override — "${line.trim().slice(0, 80)}"`);
         }
         for (const lib of SECOND_ICON_LIBRARIES) {
-          if (line.includes(`from '${lib}`)) offenders.push(`${rel}:${i + 1} second icon library: ${lib}`);
+          if (line.includes(`from '${lib}`))
+            offenders.push(`${rel}:${i + 1} second icon library: ${lib}`);
         }
       });
     }
@@ -168,8 +178,8 @@ describe('Legibility floor', () => {
     if (offenders.length) {
       throw new Error(
         `Icon rendering drift:\n${offenders.join('\n')}\n\n` +
-        'lucide-react at its default stroke (2) is the single icon source; ' +
-        'bespoke illustrations may set strokeWidth as an SVG attribute on their own paths.',
+          'lucide-react at its default stroke (2) is the single icon source; ' +
+          'bespoke illustrations may set strokeWidth as an SVG attribute on their own paths.',
       );
     }
   });
@@ -181,7 +191,9 @@ describe('Legibility floor', () => {
     for (const { rel, text } of FILES) {
       const lines = text.split('\n');
       lines.forEach((line, i) => {
-        for (const match of line.matchAll(/focus:(?:border|ring)-(emerald|amber)-[0-9]+(?:\/\d+)?/g)) {
+        for (const match of line.matchAll(
+          /focus:(?:border|ring)-(emerald|amber)-[0-9]+(?:\/\d+)?/g,
+        )) {
           offenders.push(`${rel}:${i + 1} ${match[0]}`);
         }
       });
@@ -190,8 +202,8 @@ describe('Legibility floor', () => {
     if (offenders.length) {
       throw new Error(
         `Status colour used as a focus indicator:\n${offenders.join('\n')}\n\n` +
-        'Use focus:border-mag-primary-bright / focus:ring-mag-primary-bright — the ' +
-        'brand accent owns focus, and at full opacity it clears 3:1 against every surface.',
+          'Use focus:border-mag-primary-bright / focus:ring-mag-primary-bright — the ' +
+          'brand accent owns focus, and at full opacity it clears 3:1 against every surface.',
       );
     }
   });
@@ -213,7 +225,7 @@ describe('Legibility floor', () => {
     if (offenders.length) {
       throw new Error(
         `Status colour used as a primary control (white on emerald = 2.54:1):\n${offenders.join('\n')}\n\n` +
-        'Primary controls use bg-mag-primary with hover:bg-mag-primary-dim.',
+          'Primary controls use bg-mag-primary with hover:bg-mag-primary-dim.',
       );
     }
   });

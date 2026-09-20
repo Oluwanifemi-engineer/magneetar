@@ -147,7 +147,10 @@ function main() {
 
   // Write to separate file for manual merge
   const outputPath = path.join(__dirname, '../src/styles/generated/tailwind-sync.ts');
-  fs.writeFileSync(outputPath, `// Auto-generated - merge into tailwind.config.ts\n\nexport const figmaTokens = {\n${configAddition}\n};\n`);
+  fs.writeFileSync(
+    outputPath,
+    `// Auto-generated - merge into tailwind.config.ts\n\nexport const figmaTokens = {\n${configAddition}\n};\n`,
+  );
 
   console.log('\n✅ Generated Tailwind sync file:', outputPath);
   console.log('\n📋 Next steps:');

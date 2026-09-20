@@ -18,25 +18,31 @@ export function DeviceDrawer() {
   const { devices, selectedDeviceId, selectDevice, sidebarOpen, setSidebarOpen } = useStore();
   const [touchStart, setTouchStart] = useState(0);
 
-  const activeDevices = devices.filter(d => !d.archived_at);
-  const archivedDevices = devices.filter(d => !!d.archived_at);
+  const activeDevices = devices.filter((d) => !d.archived_at);
+  const archivedDevices = devices.filter((d) => !!d.archived_at);
 
-  const handleSelect = useCallback((deviceId: string) => {
-    selectDevice(deviceId);
-    setSidebarOpen(false);
-  }, [selectDevice, setSidebarOpen]);
+  const handleSelect = useCallback(
+    (deviceId: string) => {
+      selectDevice(deviceId);
+      setSidebarOpen(false);
+    },
+    [selectDevice, setSidebarOpen],
+  );
 
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     setTouchStart(e.touches[0].clientX);
   }, []);
 
-  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
-    const delta = e.changedTouches[0].clientX - touchStart;
-    // Swipe left to close
-    if (delta < -50) {
-      setSidebarOpen(false);
-    }
-  }, [touchStart, setSidebarOpen]);
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      const delta = e.changedTouches[0].clientX - touchStart;
+      // Swipe left to close
+      if (delta < -50) {
+        setSidebarOpen(false);
+      }
+    },
+    [touchStart, setSidebarOpen],
+  );
 
   return (
     <>
@@ -68,7 +74,9 @@ export function DeviceDrawer() {
             <img src="/magneetar-mhalf.svg" alt="" className="w-7 h-7 rounded-lg" />
             <div>
               <div className="text-[11px] font-bold tracking-[0.2em] text-mag-text">MAGNEETAR</div>
-              <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider">Devices</div>
+              <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider">
+                Devices
+              </div>
             </div>
           </div>
           <button
@@ -116,17 +124,25 @@ export function DeviceDrawer() {
                     {deviceDisplayName(device)}
                   </span>
                   <div className="flex items-center gap-2">
-                    <StatusIndicator isOnline={online} signal={getSignalLevel(device.last_seen)} className="scale-75" />
+                    <StatusIndicator
+                      isOnline={online}
+                      signal={getSignalLevel(device.last_seen)}
+                      className="scale-75"
+                    />
                     <ChevronRight size={12} className="text-mag-text-muted" />
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-[11px] text-mag-text-muted truncate">{device.id}</span>
+                  <span className="font-mono text-[11px] text-mag-text-muted truncate">
+                    {device.id}
+                  </span>
                   <span className="flex items-center gap-1">
-                    <span className={cn(
-                      'w-1.5 h-1.5 rounded-full',
-                      online ? 'bg-emerald-500' : 'bg-mag-surface-raised'
-                    )} />
+                    <span
+                      className={cn(
+                        'w-1.5 h-1.5 rounded-full',
+                        online ? 'bg-emerald-500' : 'bg-mag-surface-raised',
+                      )}
+                    />
                     <span className="font-mono text-[11px] text-mag-text-muted">
                       {relativeTime(device.last_seen)}
                     </span>

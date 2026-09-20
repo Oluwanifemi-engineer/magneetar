@@ -5,15 +5,15 @@
  * Provides a fallback UI when errors occur.
  */
 
-"use client";
+'use client';
 
-import React, { Component, ErrorInfo, ReactNode } from "react";
+import React, { Component, ErrorInfo, ReactNode } from 'react';
 
 // Safe Sentry wrapper that gracefully degrades when @sentry/nextjs is not present
 let Sentry: any = null;
 try {
   // Dynamically require if available
-  Sentry = require("@sentry/nextjs");
+  Sentry = require('@sentry/nextjs');
 } catch {
   // Sentry not available in this environment
   Sentry = null;
@@ -42,18 +42,18 @@ export class SentryErrorBoundary extends Component<Props, State> {
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     // Log to console
-    console.error("ErrorBoundary caught an error:", error, errorInfo);
+    console.error('ErrorBoundary caught an error:', error, errorInfo);
 
     // Report to Sentry if available
-    if (Sentry && typeof Sentry.withScope === "function") {
+    if (Sentry && typeof Sentry.withScope === 'function') {
       try {
         Sentry.withScope((scope: any) => {
           scope.setExtras(errorInfo);
-          scope.setTag("component", "ErrorBoundary");
+          scope.setTag('component', 'ErrorBoundary');
           Sentry.captureException(error);
         });
       } catch (sentryError) {
-        console.warn("Failed to report error to Sentry:", sentryError);
+        console.warn('Failed to report error to Sentry:', sentryError);
       }
     }
 
@@ -83,7 +83,7 @@ function DefaultErrorFallback({ error }: { error: Error | null }) {
   };
 
   const handleReport = () => {
-    if (Sentry && typeof Sentry.showReportDialog === "function") {
+    if (Sentry && typeof Sentry.showReportDialog === 'function') {
       try {
         Sentry.showReportDialog({
           eventId: Sentry.lastEventId?.(),
@@ -94,7 +94,7 @@ function DefaultErrorFallback({ error }: { error: Error | null }) {
       }
     }
     // Fallback report action
-    alert("Error logged. Thank you for reporting!");
+    alert('Error logged. Thank you for reporting!');
   };
 
   return (
@@ -105,7 +105,7 @@ function DefaultErrorFallback({ error }: { error: Error | null }) {
         An unexpected error occurred. Please try reloading the page.
       </p>
 
-      {process.env.NODE_ENV === "development" && error && (
+      {process.env.NODE_ENV === 'development' && error && (
         <pre className="text-xs text-left bg-mag-surface/40 p-4 rounded-lg mb-6 max-w-2xl overflow-auto border border-mag-border text-red-400">
           {error.message}
           {error.stack && `\n\n${error.stack}`}

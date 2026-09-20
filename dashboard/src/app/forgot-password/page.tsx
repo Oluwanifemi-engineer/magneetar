@@ -24,7 +24,9 @@ export default function ForgotPasswordPage() {
     }
     setLoading(true);
     setError('');
-    const baseUrl = (typeof window !== 'undefined' && sessionStorage.getItem('mt_server_url')) || 'https://api.magneetar.me';
+    const baseUrl =
+      (typeof window !== 'undefined' && sessionStorage.getItem('mt_server_url')) ||
+      'https://api.magneetar.me';
     try {
       const res = await fetch(`${baseUrl.replace(/\/+$/, '')}/api/auth/forgot-password`, {
         method: 'POST',
@@ -32,7 +34,9 @@ export default function ForgotPasswordPage() {
         body: JSON.stringify({ email }),
       });
       if (!res.ok) {
-        throw new Error(extractErrorMessage(await res.json().catch(() => null), 'Could not request a reset link'));
+        throw new Error(
+          extractErrorMessage(await res.json().catch(() => null), 'Could not request a reset link'),
+        );
       }
       await res.json();
       setSent(true);
@@ -52,7 +56,10 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen bg-mag-bg text-mag-text relative overflow-hidden">
       <div className="absolute inset-0 landing-vignette pointer-events-none" />
       <div className="absolute inset-0 landing-grid opacity-20 pointer-events-none" />
-      <div className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-emerald-500/[0.04] blur-[130px] animate-aurora pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-emerald-500/[0.04] blur-[130px] animate-aurora pointer-events-none"
+        aria-hidden="true"
+      />
 
       <div className="relative min-h-screen flex items-center justify-center px-5 sm:px-8 py-14">
         <div className="w-full max-w-md">
@@ -61,7 +68,9 @@ export default function ForgotPasswordPage() {
             <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
             <div className="leading-none">
               <div className="text-white text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-              <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
+              <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">
+                COMMAND CENTER
+              </div>
             </div>
           </Link>
 
@@ -72,12 +81,14 @@ export default function ForgotPasswordPage() {
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center">
                     <CheckCircle2 size={18} className="text-emerald-400" />
                   </div>
-                  <h2 className="text-lg font-display font-extrabold tracking-tight text-white">Check your inbox</h2>
+                  <h2 className="text-lg font-display font-extrabold tracking-tight text-white">
+                    Check your inbox
+                  </h2>
                 </div>
                 <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
-                  If <span className="text-white/70 font-semibold">{email}</span> is registered to an account,
-                  a password reset link is on its way. The link expires within 30 minutes — and each
-                  reset invalidates any previous link.
+                  If <span className="text-white/70 font-semibold">{email}</span> is registered to
+                  an account, a password reset link is on its way. The link expires within 30
+                  minutes — and each reset invalidates any previous link.
                 </p>
                 <Link
                   href="/login"
@@ -94,22 +105,33 @@ export default function ForgotPasswordPage() {
                     <ShieldCheck size={18} className="text-emerald-400" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-display font-extrabold tracking-tight text-white">Reset your password</h2>
-                    <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5 uppercase tracking-[0.2em]">ACCOUNT RECOVERY</div>
+                    <h2 className="text-lg font-display font-extrabold tracking-tight text-white">
+                      Reset your password
+                    </h2>
+                    <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5 uppercase tracking-[0.2em]">
+                      ACCOUNT RECOVERY
+                    </div>
                   </div>
                 </div>
 
                 <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
-                  Enter the email on your account and we&apos;ll send a secure, single-use reset link.
+                  Enter the email on your account and we&apos;ll send a secure, single-use reset
+                  link.
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="fp-email" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                    <label
+                      htmlFor="fp-email"
+                      className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold"
+                    >
                       Email
                     </label>
                     <div className="relative">
-                      <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
+                      <Mail
+                        size={14}
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none"
+                      />
                       <input
                         id="fp-email"
                         name="email"
@@ -147,7 +169,10 @@ export default function ForgotPasswordPage() {
                     ) : (
                       <span className="flex items-center justify-center gap-2.5">
                         Send reset link
-                        <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRight
+                          size={14}
+                          className="transition-transform group-hover:translate-x-0.5"
+                        />
                       </span>
                     )}
                   </button>

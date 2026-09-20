@@ -31,7 +31,7 @@ describe('MagneetarAPI headers — session fallback', () => {
         headers: expect.objectContaining({
           Authorization: 'Bearer session-jwt',
         }),
-      })
+      }),
     );
   });
 
@@ -50,7 +50,7 @@ describe('MagneetarAPI headers — session fallback', () => {
       'https://api.magneetar.me/api/dashboard/devices',
       expect.objectContaining({
         headers: expect.objectContaining({ Authorization: 'Bearer session-dashboard-jwt' }),
-      })
+      }),
     );
   });
 
@@ -66,7 +66,7 @@ describe('MagneetarAPI headers — session fallback', () => {
       'https://api.magneetar.me/api/dashboard/devices',
       expect.objectContaining({
         headers: expect.objectContaining({ Authorization: 'Bearer explicit-key' }),
-      })
+      }),
     );
   });
 
@@ -82,7 +82,7 @@ describe('MagneetarAPI headers — session fallback', () => {
       'https://api.magneetar.me/api/dashboard/devices',
       expect.objectContaining({
         headers: expect.objectContaining({ Authorization: 'Bearer ' }),
-      })
+      }),
     );
   });
 });
@@ -128,7 +128,7 @@ describe('MagneetarAPI generateEvidencePDF — binary download', () => {
           expect.objectContaining({
             method: 'POST',
             headers: expect.objectContaining({ Authorization: 'Bearer jwt' }),
-          })
+          }),
         );
       } finally {
         HTMLAnchorElement.prototype.click = origClick;
@@ -192,7 +192,7 @@ describe('MagneetarAPI exportLocationsCSV — binary download', () => {
           expect.objectContaining({
             method: 'GET',
             headers: expect.objectContaining({ Authorization: 'Bearer jwt' }),
-          })
+          }),
         );
       } finally {
         HTMLAnchorElement.prototype.click = origClick;
@@ -215,7 +215,7 @@ describe('MagneetarAPI exportLocationsCSV — binary download', () => {
 
     const api = new MagneetarAPI('https://api.magneetar.me', 'jwt');
     await expect(api.exportLocationsCSV('someone-elses-device')).rejects.toThrow(
-      'Access denied: device not linked to your account'
+      'Access denied: device not linked to your account',
     );
   });
 });
@@ -252,7 +252,7 @@ describe('MagneetarAPI geofences — auto-action policy payload', () => {
           is_safe_zone: true,
           auto_action: 'capture',
         }),
-      })
+      }),
     );
     expect(res.auto_action).toBe('capture');
   });
@@ -302,7 +302,7 @@ describe('MagneetarAPI geofences — auto-action policy payload', () => {
 
     expect(mockFetch).toHaveBeenCalledWith(
       'https://api.magneetar.me/api/dashboard/geofences/dev-1',
-      expect.anything()
+      expect.anything(),
     );
     expect(res.geofences).toHaveLength(1);
     expect(res.geofences[0].auto_action).toBe('siren');

@@ -13,7 +13,8 @@ jest.mock('@/lib/abTest', () => ({
   HERO_COPY: {
     control: {
       headline: 'Protect what you own.\nStay close to who you love.',
-      subheadline: 'In Nigeria, only 11.7% of stolen phones are ever recovered. Magneetar is built to change that number.',
+      subheadline:
+        'In Nigeria, only 11.7% of stolen phones are ever recovered. Magneetar is built to change that number.',
     },
   },
 }));
@@ -21,7 +22,9 @@ jest.mock('@/lib/abTest', () => ({
 // next/link requires a router context in tests — render a plain anchor instead.
 jest.mock('next/link', () => {
   const Link = ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>{children}</a>
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
   return Link;
 });
@@ -49,7 +52,9 @@ describe('Landing Page', () => {
     expect(screen.getAllByText(/Protect/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/close/).length).toBeGreaterThan(0);
     expect(screen.getAllByText('Galaxy S24 · Active').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('Free for 1 device · No credit card required').length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText('Free for 1 device · No credit card required').length,
+    ).toBeGreaterThan(0);
 
     // ProductShowcase (replaced VideoDemo)
     expect(screen.getByText('What you actually get.')).toBeInTheDocument();
@@ -84,7 +89,9 @@ describe('Landing Page', () => {
     });
 
     // No placeholder copy
-    expect(screen.queryByText(/real adoption numbers coming as users arrive/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/real adoption numbers coming as users arrive/i),
+    ).not.toBeInTheDocument();
 
     // Security — plain language
     expect(screen.getByText('Your phone has its own lock')).toBeInTheDocument();

@@ -60,7 +60,9 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="Link a device"
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div className="w-full max-w-md rounded-2xl border border-mag-border/50 bg-mag-panel/95 backdrop-blur-xl shadow-2xl shadow-black/60 overflow-hidden animate-fade-slide">
         <div className="flex items-center gap-3 px-5 py-4 border-b border-mag-border/30">
@@ -96,19 +98,22 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
               <p className="text-[11px] font-mono text-mag-text-dim leading-relaxed">
                 On the phone, open the Magneetar app → Home screen shows the
                 <span className="text-mag-primary"> Device ID</span> and
-                <span className="text-mag-primary"> Pairing code</span> (tap to copy).
-                Enter them here to link this phone to your dashboard.
+                <span className="text-mag-primary"> Pairing code</span> (tap to copy). Enter them
+                here to link this phone to your dashboard.
               </p>
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="claim-device-id" className="text-[11px] font-mono text-mag-text-dim font-bold uppercase tracking-wider">
+              <label
+                htmlFor="claim-device-id"
+                className="text-[11px] font-mono text-mag-text-dim font-bold uppercase tracking-wider"
+              >
                 Device ID
               </label>
               <input
                 id="claim-device-id"
                 value={deviceId}
-                onChange={e => setDeviceId(e.target.value)}
+                onChange={(e) => setDeviceId(e.target.value)}
                 placeholder="mt-1a2b3c4d"
                 autoComplete="off"
                 autoFocus
@@ -117,13 +122,16 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="claim-pairing-code" className="text-[11px] font-mono text-mag-text-dim font-bold uppercase tracking-wider">
+              <label
+                htmlFor="claim-pairing-code"
+                className="text-[11px] font-mono text-mag-text-dim font-bold uppercase tracking-wider"
+              >
                 Pairing code
               </label>
               <input
                 id="claim-pairing-code"
                 value={pairingCode}
-                onChange={e => setPairingCode(e.target.value)}
+                onChange={(e) => setPairingCode(e.target.value)}
                 placeholder="a1b2c3d4"
                 autoComplete="off"
                 maxLength={8}

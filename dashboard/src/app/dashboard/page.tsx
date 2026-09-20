@@ -21,9 +21,19 @@ import { TabId } from '@/types';
 import { cn, isOnline, deviceDisplayName, relativeTime } from '@/lib/utils';
 
 import {
-  Shield, Terminal, MapPin, Fence, Camera,
-  ClipboardList, Bug,
-  ChevronLeft, ChevronRight, Menu, Radio, X, MoreVertical
+  Shield,
+  Terminal,
+  MapPin,
+  Fence,
+  Camera,
+  ClipboardList,
+  Bug,
+  ChevronLeft,
+  ChevronRight,
+  Menu,
+  Radio,
+  X,
+  MoreVertical,
 } from 'lucide-react';
 
 const PANEL_TABS = [
@@ -62,7 +72,7 @@ function DashboardSkeleton() {
         </div>
         <div className="h-px bg-mag-border" />
         <div className="space-y-2">
-          {[1, 2, 3].map(i => (
+          {[1, 2, 3].map((i) => (
             <div key={i} className="h-20 mag-skeleton rounded-xl animate-pulse" />
           ))}
         </div>
@@ -75,12 +85,12 @@ function DashboardSkeleton() {
       </div>
       <div className="w-80 border-l border-mag-border bg-mag-bg p-4 space-y-4 shrink-0 hidden md:block">
         <div className="flex gap-2">
-          {[1, 2, 3].map(i => (
+          {[1, 2, 3].map((i) => (
             <div key={i} className="h-10 flex-1 mag-skeleton rounded-xl animate-pulse" />
           ))}
         </div>
         <div className="space-y-3">
-          {[1, 2, 3, 4].map(i => (
+          {[1, 2, 3, 4].map((i) => (
             <div key={i} className="h-16 mag-skeleton rounded-xl animate-pulse" />
           ))}
         </div>
@@ -110,16 +120,23 @@ function TabContent({ tab }: { tab: TabId }) {
  */
 function MobilePeekContent() {
   const { devices, selectedDeviceId } = useStore();
-  const selectedDevice = devices.find(d => d.id === selectedDeviceId);
+  const selectedDevice = devices.find((d) => d.id === selectedDeviceId);
 
   if (!selectedDevice) {
     return (
-      <div className="flex items-center gap-3">          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'rgba(31,41,55,0.4)', border: '1px solid rgba(31,41,55,0.5)' }}>
-            <Radio size={16} className="text-mag-text-muted" />
+      <div className="flex items-center gap-3">
+        {' '}
+        <div
+          className="w-9 h-9 rounded-xl flex items-center justify-center"
+          style={{ background: 'rgba(31,41,55,0.4)', border: '1px solid rgba(31,41,55,0.5)' }}
+        >
+          <Radio size={16} className="text-mag-text-muted" />
         </div>
         <div>
           <div className="text-[12px] font-bold text-mag-text-dim">No device selected</div>
-          <div className="text-[11px] font-mono text-mag-text-muted">Open device list to select one</div>
+          <div className="text-[11px] font-mono text-mag-text-muted">
+            Open device list to select one
+          </div>
         </div>
       </div>
     );
@@ -130,26 +147,38 @@ function MobilePeekContent() {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-3">
-        <div className={cn(
-          'w-9 h-9 rounded-xl flex items-center justify-center',
-          online ? 'bg-emerald-500/10' : 'bg-mag-surface/40'
-        )}>
-          <span className={cn(
-            'w-2.5 h-2.5 rounded-full',
-            online ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse' : 'bg-mag-surface-raised'
-          )} />
+        <div
+          className={cn(
+            'w-9 h-9 rounded-xl flex items-center justify-center',
+            online ? 'bg-emerald-500/10' : 'bg-mag-surface/40',
+          )}
+        >
+          <span
+            className={cn(
+              'w-2.5 h-2.5 rounded-full',
+              online
+                ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse'
+                : 'bg-mag-surface-raised',
+            )}
+          />
         </div>
         <div>
-          <div className="text-[13px] font-bold text-white/85">{deviceDisplayName(selectedDevice)}</div>
+          <div className="text-[13px] font-bold text-white/85">
+            {deviceDisplayName(selectedDevice)}
+          </div>
           <div className="flex items-center gap-2">
-            <span className={cn(
-              'text-[11px] font-mono font-bold uppercase',
-              online ? 'text-emerald-400' : 'text-mag-text-muted'
-            )}>
+            <span
+              className={cn(
+                'text-[11px] font-mono font-bold uppercase',
+                online ? 'text-emerald-400' : 'text-mag-text-muted',
+              )}
+            >
               {online ? 'Online' : 'Offline'}
             </span>
             <span className="text-[11px] font-mono text-mag-text-muted">·</span>
-            <span className="text-[11px] font-mono text-mag-text-muted">{relativeTime(selectedDevice.last_seen)}</span>
+            <span className="text-[11px] font-mono text-mag-text-muted">
+              {relativeTime(selectedDevice.last_seen)}
+            </span>
           </div>
         </div>
       </div>
@@ -164,9 +193,20 @@ function MobilePeekContent() {
 }
 
 export default function DashboardPage() {
-  const { activeTab, setActiveTab, devices, selectedDeviceId, _hasHydrated, setSidebarOpen, sidebarOpen, isConnected } = useStore();
+  const {
+    activeTab,
+    setActiveTab,
+    devices,
+    selectedDeviceId,
+    _hasHydrated,
+    setSidebarOpen,
+    sidebarOpen,
+    isConnected,
+  } = useStore();
   const [rightPanelOpen, setRightPanelOpen] = useState(false);
-  const [mobileSheetState, setMobileSheetState] = useState<'peek' | 'half' | 'full' | 'hidden'>('hidden');
+  const [mobileSheetState, setMobileSheetState] = useState<'peek' | 'half' | 'full' | 'hidden'>(
+    'hidden',
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopMenuOpen, setDesktopMenuOpen] = useState(false);
   const isMobile = useIsMobile();
@@ -179,12 +219,14 @@ export default function DashboardPage() {
     if (sidebarOpen && desktopMenuOpen) setDesktopMenuOpen(false);
   }, [sidebarOpen, desktopMenuOpen]);
 
-  const selectedDevice = devices.find(d => d.id === selectedDeviceId);
-  const accessRole: 'owner' | 'admin' | 'viewer' | 'device_only' = selectedDevice?.access_role ?? 'owner';
-  const visibleTabs = accessRole === 'device_only'
-    ? PANEL_TABS.filter(t => !['location', 'zones', 'media', 'evidence'].includes(t.id))
-    : PANEL_TABS;
-  const effectiveTab = visibleTabs.some(t => t.id === activeTab) ? activeTab : 'sentinel';
+  const selectedDevice = devices.find((d) => d.id === selectedDeviceId);
+  const accessRole: 'owner' | 'admin' | 'viewer' | 'device_only' =
+    selectedDevice?.access_role ?? 'owner';
+  const visibleTabs =
+    accessRole === 'device_only'
+      ? PANEL_TABS.filter((t) => !['location', 'zones', 'media', 'evidence'].includes(t.id))
+      : PANEL_TABS;
+  const effectiveTab = visibleTabs.some((t) => t.id === activeTab) ? activeTab : 'sentinel';
 
   if (!_hasHydrated) {
     return <DashboardSkeleton />;
@@ -231,9 +273,11 @@ export default function DashboardPage() {
         {/* ═══ Floating feature grid — appears on menu tap ═══ */}
         {mobileMenuOpen && (
           <div className="fixed top-16 right-3 z-[1600] w-48 mag-map-glass animate-fade-in">
-            <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-widest mb-2 px-1">Features</div>
+            <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-widest mb-2 px-1">
+              Features
+            </div>
             <div className="grid grid-cols-2 gap-1.5">
-              {PANEL_TABS.map(tab => {
+              {PANEL_TABS.map((tab) => {
                 const Icon = tab.icon;
                 return (
                   <button
@@ -246,7 +290,9 @@ export default function DashboardPage() {
                     className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-surface-hover transition-colors text-left"
                   >
                     <Icon size={12} className="text-mag-text-muted" />
-                    <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">{tab.label}</span>
+                    <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">
+                      {tab.label}
+                    </span>
                   </button>
                 );
               })}
@@ -259,11 +305,7 @@ export default function DashboardPage() {
           onStateChange={setMobileSheetState}
           peekContent={<MobilePeekContent />}
         >
-          <MobileTabBar
-            tabs={visibleTabs}
-            activeTab={effectiveTab}
-            onTabChange={setActiveTab}
-          />
+          <MobileTabBar tabs={visibleTabs} activeTab={effectiveTab} onTabChange={setActiveTab} />
           <div className="mt-3 pb-20">
             <TabContent tab={effectiveTab} />
           </div>
@@ -294,7 +336,9 @@ export default function DashboardPage() {
           ) : (
             <>
               <Menu size={14} className="text-mag-text-dim" />
-              <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">Menu</span>
+              <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">
+                Menu
+              </span>
             </>
           )}
         </button>
@@ -303,9 +347,11 @@ export default function DashboardPage() {
       {/* ═══ Desktop feature dropdown ═══ */}
       {desktopMenuOpen && (
         <div className="hidden md:block fixed top-16 left-[52px] z-[1600] w-56 mag-map-glass animate-fade-in">
-          <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-widest mb-2 px-1">Command Center</div>
+          <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-widest mb-2 px-1">
+            Command Center
+          </div>
           <div className="space-y-1">
-            {PANEL_TABS.map(tab => {
+            {PANEL_TABS.map((tab) => {
               const Icon = tab.icon;
               return (
                 <button
@@ -318,7 +364,9 @@ export default function DashboardPage() {
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-surface-hover transition-colors text-left"
                 >
                   <Icon size={14} className="text-mag-text-muted" />
-                  <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">{tab.label}</span>
+                  <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">
+                    {tab.label}
+                  </span>
                 </button>
               );
             })}
@@ -334,7 +382,9 @@ export default function DashboardPage() {
           aria-label="Open panel"
         >
           <Terminal size={14} className="text-mag-text-dim" />
-          <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">Commands</span>
+          <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">
+            Commands
+          </span>
         </button>
       )}
 
@@ -347,20 +397,27 @@ export default function DashboardPage() {
         {rightPanelOpen && (
           <div className="mag-panel-elevated flex flex-col border-l-0 shadow-2xl">
             {/* Panel header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor: 'rgba(31,41,55,0.5)' }}>
+            <div
+              className="flex items-center justify-between px-4 py-3 border-b"
+              style={{ borderColor: 'rgba(31,41,55,0.5)' }}
+            >
               <div className="flex items-center gap-2">
                 {/* Bound to the real connection state — this badge used to pulse
                     "Live" unconditionally, contradicting the sidebar's OFFLINE. */}
-                <span className={cn(
-                  'w-1.5 h-1.5 rounded-full transition-all duration-300',
-                  isConnected
-                    ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse'
-                    : 'bg-mag-surface-raised'
-                )} />
-                <span className={cn(
-                  'text-[11px] font-mono font-bold uppercase tracking-wider transition-colors',
-                  isConnected ? 'text-emerald-400' : 'text-mag-text-muted'
-                )}>
+                <span
+                  className={cn(
+                    'w-1.5 h-1.5 rounded-full transition-all duration-300',
+                    isConnected
+                      ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse'
+                      : 'bg-mag-surface-raised',
+                  )}
+                />
+                <span
+                  className={cn(
+                    'text-[11px] font-mono font-bold uppercase tracking-wider transition-colors',
+                    isConnected ? 'text-emerald-400' : 'text-mag-text-muted',
+                  )}
+                >
                   {isConnected ? 'Live' : 'Offline'}
                 </span>
               </div>

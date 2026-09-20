@@ -15,7 +15,9 @@ import '@testing-library/jest-dom/jest-globals';
 // Mock next/link
 jest.mock('next/link', () => {
   const Link = ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>{children}</a>
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
   return Link;
 });

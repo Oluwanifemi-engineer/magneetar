@@ -24,16 +24,18 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   console.log('[SW] Installing v5...');
   event.waitUntil(
-    caches.open(STATIC_CACHE)
+    caches
+      .open(STATIC_CACHE)
       .then((cache) => cache.addAll(STATIC_ASSETS))
-      .then(() => self.skipWaiting())
+      .then(() => self.skipWaiting()),
   );
 });
 
 self.addEventListener('activate', (event) => {
   console.log('[SW] Activating v5 — purging ALL old caches');
   event.waitUntil(
-    caches.keys()
+    caches
+      .keys()
       .then((cacheNames) => {
         return Promise.all(
           cacheNames
@@ -41,10 +43,10 @@ self.addEventListener('activate', (event) => {
             .map((name) => {
               console.log('[SW] Deleting old cache:', name);
               return caches.delete(name);
-            })
+            }),
         );
       })
-      .then(() => self.clients.claim())
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -78,7 +80,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(DYNAMIC_CACHE).then((cache) => cache.put(request, clone));
           return response;
         })
-        .catch(() => caches.match(request).then((r) => r || caches.match('/')))
+        .catch(() => caches.match(request).then((r) => r || caches.match('/'))),
     );
     return;
   }
@@ -93,7 +95,7 @@ self.addEventListener('fetch', (event) => {
         caches.open(DYNAMIC_CACHE).then((cache) => cache.put(request, clone));
         return response;
       });
-    })
+    }),
   );
 });
 

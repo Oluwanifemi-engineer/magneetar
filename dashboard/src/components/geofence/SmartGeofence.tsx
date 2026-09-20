@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from 'react';
 import {
   MapPin,
   Plus,
@@ -15,7 +15,7 @@ import {
   GraduationCap,
   MapPinned,
   RefreshCw,
-} from "lucide-react";
+} from 'lucide-react';
 
 interface SmartZone {
   id: string;
@@ -50,16 +50,21 @@ interface RoutinePattern {
 }
 
 const ZONE_TYPES = [
-  { value: "home", label: "Home", icon: Home, color: "bg-blue-100 text-blue-700" },
-  { value: "work", label: "Work", icon: Briefcase, color: "bg-amber-100 text-amber-700" },
-  { value: "school", label: "School", icon: GraduationCap, color: "bg-emerald-100 text-emerald-700" },
-  { value: "custom", label: "Custom", icon: MapPinned, color: "bg-purple-100 text-purple-700" },
+  { value: 'home', label: 'Home', icon: Home, color: 'bg-blue-100 text-blue-700' },
+  { value: 'work', label: 'Work', icon: Briefcase, color: 'bg-amber-100 text-amber-700' },
+  {
+    value: 'school',
+    label: 'School',
+    icon: GraduationCap,
+    color: 'bg-emerald-100 text-emerald-700',
+  },
+  { value: 'custom', label: 'Custom', icon: MapPinned, color: 'bg-purple-100 text-purple-700' },
 ];
 
 const SEVERITY_CONFIG = {
-  low: { color: "text-mag-text-muted", bg: "bg-mag-surface", label: "Low" },
-  medium: { color: "text-amber-400", bg: "bg-amber-500/10", label: "Medium" },
-  high: { color: "text-red-400", bg: "bg-red-500/10", label: "High" },
+  low: { color: 'text-mag-text-muted', bg: 'bg-mag-surface', label: 'Low' },
+  medium: { color: 'text-amber-400', bg: 'bg-amber-500/10', label: 'Medium' },
+  high: { color: 'text-red-400', bg: 'bg-red-500/10', label: 'High' },
 };
 
 export function SmartGeofence() {
@@ -67,12 +72,12 @@ export function SmartGeofence() {
   const [anomalies, setAnomalies] = useState<Anomaly[]>([]);
   const [patterns, setPatterns] = useState<RoutinePattern[]>([]);
   const [showAddForm, setShowAddForm] = useState(false);
-  const [activeTab, setActiveTab] = useState<"zones" | "anomalies" | "patterns">("zones");
+  const [activeTab, setActiveTab] = useState<'zones' | 'anomalies' | 'patterns'>('zones');
   const [loading, setLoading] = useState(false);
   const [autoDiscovering, setAutoDiscovering] = useState(false);
   const [form, setForm] = useState({
-    name: "",
-    zone_type: "custom",
+    name: '',
+    zone_type: 'custom',
     lat: 6.5244,
     lng: 3.3792,
     radius_meters: 200,
@@ -84,8 +89,8 @@ export function SmartGeofence() {
 
   const fetchZones = useCallback(async () => {
     try {
-      const res = await fetch("/api/geofence/zones", {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      const res = await fetch('/api/geofence/zones', {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       if (res.ok) {
         const data = await res.json();
@@ -98,8 +103,8 @@ export function SmartGeofence() {
 
   const fetchAnomalies = useCallback(async () => {
     try {
-      const res = await fetch("/api/geofence/anomalies", {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      const res = await fetch('/api/geofence/anomalies', {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       if (res.ok) {
         const data = await res.json();
@@ -112,8 +117,8 @@ export function SmartGeofence() {
 
   const fetchPatterns = useCallback(async () => {
     try {
-      const res = await fetch("/api/geofence/patterns", {
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      const res = await fetch('/api/geofence/patterns', {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       if (res.ok) {
         const data = await res.json();
@@ -135,11 +140,11 @@ export function SmartGeofence() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/geofence/zone", {
-        method: "POST",
+      const res = await fetch('/api/geofence/zone', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
         body: JSON.stringify(form),
       });
@@ -147,8 +152,8 @@ export function SmartGeofence() {
       if (res.ok) {
         setShowAddForm(false);
         setForm({
-          name: "",
-          zone_type: "custom",
+          name: '',
+          zone_type: 'custom',
           lat: 6.5244,
           lng: 3.3792,
           radius_meters: 200,
@@ -167,12 +172,12 @@ export function SmartGeofence() {
   };
 
   const deleteZone = async (id: string) => {
-    if (!confirm("Delete this smart zone?")) return;
+    if (!confirm('Delete this smart zone?')) return;
 
     try {
       await fetch(`/api/geofence/zone/${id}`, {
-        method: "DELETE",
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       fetchZones();
     } catch {
@@ -183,9 +188,9 @@ export function SmartGeofence() {
   const autoDiscover = async () => {
     setAutoDiscovering(true);
     try {
-      const res = await fetch("/api/geofence/auto-discover", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      const res = await fetch('/api/geofence/auto-discover', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       });
       if (res.ok) {
         const data = await res.json();
@@ -206,7 +211,7 @@ export function SmartGeofence() {
 
   const getZoneColor = (type: string) => {
     const found = ZONE_TYPES.find((z) => z.value === type);
-    return found ? found.color : "bg-mag-surface text-mag-text";
+    return found ? found.color : 'bg-mag-surface text-mag-text';
   };
 
   return (
@@ -228,7 +233,7 @@ export function SmartGeofence() {
             disabled={autoDiscovering}
             className="flex items-center gap-2 px-4 py-2 bg-mag-primary text-white rounded-lg hover:bg-mag-primary-dim disabled:opacity-50 text-sm font-medium"
           >
-            <RefreshCw size={16} className={autoDiscovering ? "animate-spin" : ""} />
+            <RefreshCw size={16} className={autoDiscovering ? 'animate-spin' : ''} />
             Auto-Discover
           </button>
           <button
@@ -244,17 +249,17 @@ export function SmartGeofence() {
       {/* Tabs */}
       <div className="flex gap-1 bg-mag-surface rounded-lg p-1">
         {[
-          { id: "zones" as const, label: "Zones", count: zones.length },
-          { id: "anomalies" as const, label: "Anomalies", count: anomalies.length },
-          { id: "patterns" as const, label: "Patterns", count: patterns.length },
+          { id: 'zones' as const, label: 'Zones', count: zones.length },
+          { id: 'anomalies' as const, label: 'Anomalies', count: anomalies.length },
+          { id: 'patterns' as const, label: 'Patterns', count: patterns.length },
         ].map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
               activeTab === tab.id
-                ? "bg-mag-surface-raised text-mag-text shadow-sm"
-                : "text-mag-text-muted hover:text-mag-text-dim"
+                ? 'bg-mag-surface-raised text-mag-text shadow-sm'
+                : 'text-mag-text-muted hover:text-mag-text-dim'
             }`}
           >
             {tab.label}
@@ -274,7 +279,9 @@ export function SmartGeofence() {
 
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-mag-text-muted mb-1">Zone Name</label>
+              <label className="block text-sm font-medium text-mag-text-muted mb-1">
+                Zone Name
+              </label>
               <input
                 type="text"
                 value={form.name}
@@ -295,7 +302,7 @@ export function SmartGeofence() {
                       className={`flex items-center gap-1 px-3 py-2 rounded-lg border-2 text-sm ${
                         form.zone_type === type.value
                           ? `border-mag-primary ${type.color}`
-                          : "border-mag-border/50 text-mag-text-muted"
+                          : 'border-mag-border/50 text-mag-text-muted'
                       }`}
                     >
                       <TypeIcon size={14} />
@@ -319,7 +326,9 @@ export function SmartGeofence() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-mag-text-muted mb-1">Longitude</label>
+              <label className="block text-sm font-medium text-mag-text-muted mb-1">
+                Longitude
+              </label>
               <input
                 type="number"
                 step="0.0001"
@@ -329,7 +338,9 @@ export function SmartGeofence() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-mag-text-muted mb-1">Radius (m)</label>
+              <label className="block text-sm font-medium text-mag-text-muted mb-1">
+                Radius (m)
+              </label>
               <input
                 type="number"
                 value={form.radius_meters}
@@ -341,14 +352,18 @@ export function SmartGeofence() {
 
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-medium text-mag-text-muted mb-1">Active Hours</label>
+              <label className="block text-sm font-medium text-mag-text-muted mb-1">
+                Active Hours
+              </label>
               <div className="flex gap-2">
                 <input
                   type="number"
                   min="0"
                   max="23"
                   value={form.active_hours_start}
-                  onChange={(e) => setForm({ ...form, active_hours_start: parseInt(e.target.value) })}
+                  onChange={(e) =>
+                    setForm({ ...form, active_hours_start: parseInt(e.target.value) })
+                  }
                   className="w-20 px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary-bright text-mag-text"
                 />
                 <span className="self-center text-mag-text-muted">to</span>
@@ -393,7 +408,7 @@ export function SmartGeofence() {
               disabled={loading || !form.name}
               className="px-4 py-2 bg-mag-primary text-white rounded-lg hover:bg-mag-primary-dim disabled:opacity-50 text-sm font-medium"
             >
-              {loading ? "Creating..." : "Create Zone"}
+              {loading ? 'Creating...' : 'Create Zone'}
             </button>
             <button
               onClick={() => setShowAddForm(false)}
@@ -406,7 +421,7 @@ export function SmartGeofence() {
       )}
 
       {/* Zones Tab */}
-      {activeTab === "zones" && (
+      {activeTab === 'zones' && (
         <div className="space-y-3">
           {zones.length === 0 ? (
             <div className="bg-mag-surface rounded-xl p-8 text-center">
@@ -425,13 +440,16 @@ export function SmartGeofence() {
                   className="bg-mag-surface rounded-xl border border-mag-border p-4 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-lg ${getZoneColor(zone.zone_type)} flex items-center justify-center`}>
+                    <div
+                      className={`w-10 h-10 rounded-lg ${getZoneColor(zone.zone_type)} flex items-center justify-center`}
+                    >
                       <ZoneIcon size={18} />
                     </div>
                     <div>
                       <p className="font-medium text-mag-text">{zone.name}</p>
                       <p className="text-sm text-mag-text-muted">
-                        {zone.radius_meters}m radius · {zone.active_hours_start}:00-{zone.active_hours_end}:00
+                        {zone.radius_meters}m radius · {zone.active_hours_start}:00-
+                        {zone.active_hours_end}:00
                       </p>
                     </div>
                   </div>
@@ -464,7 +482,7 @@ export function SmartGeofence() {
       )}
 
       {/* Anomalies Tab */}
-      {activeTab === "anomalies" && (
+      {activeTab === 'anomalies' && (
         <div className="space-y-3">
           {anomalies.length === 0 ? (
             <div className="bg-mag-surface rounded-xl p-8 text-center">
@@ -478,10 +496,7 @@ export function SmartGeofence() {
             anomalies.map((anomaly, i) => {
               const sevConfig = SEVERITY_CONFIG[anomaly.severity as keyof typeof SEVERITY_CONFIG];
               return (
-                <div
-                  key={i}
-                  className="bg-mag-surface rounded-xl border border-mag-border p-4"
-                >
+                <div key={i} className="bg-mag-surface rounded-xl border border-mag-border p-4">
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-3">
                       <AlertTriangle size={18} className={sevConfig.color} />
@@ -494,7 +509,9 @@ export function SmartGeofence() {
                         </p>
                       </div>
                     </div>
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${sevConfig.bg} ${sevConfig.color}`}>
+                    <span
+                      className={`px-2 py-1 rounded-full text-xs font-medium ${sevConfig.bg} ${sevConfig.color}`}
+                    >
                       {sevConfig.label}
                     </span>
                   </div>
@@ -506,7 +523,7 @@ export function SmartGeofence() {
       )}
 
       {/* Patterns Tab */}
-      {activeTab === "patterns" && (
+      {activeTab === 'patterns' && (
         <div className="space-y-3">
           {patterns.length === 0 ? (
             <div className="bg-mag-surface rounded-xl p-8 text-center">
@@ -518,16 +535,15 @@ export function SmartGeofence() {
             </div>
           ) : (
             patterns.map((pattern, i) => (
-              <div
-                key={i}
-                className="bg-mag-surface rounded-xl border border-mag-border p-4"
-              >
+              <div key={i} className="bg-mag-surface rounded-xl border border-mag-border p-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-medium text-mag-text">{pattern.location_name}</p>
                     <p className="text-sm text-mag-text-muted">
-                      Usually {Math.floor(pattern.avg_arrival_hour)}:{String(Math.round((pattern.avg_arrival_hour % 1) * 60)).padStart(2, "0")} -{" "}
-                      {Math.floor(pattern.avg_departure_hour)}:{String(Math.round((pattern.avg_departure_hour % 1) * 60)).padStart(2, "0")}
+                      Usually {Math.floor(pattern.avg_arrival_hour)}:
+                      {String(Math.round((pattern.avg_arrival_hour % 1) * 60)).padStart(2, '0')} -{' '}
+                      {Math.floor(pattern.avg_departure_hour)}:
+                      {String(Math.round((pattern.avg_departure_hour % 1) * 60)).padStart(2, '0')}
                     </p>
                   </div>
                   <div className="text-right">

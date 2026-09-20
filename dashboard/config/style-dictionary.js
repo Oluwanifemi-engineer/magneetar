@@ -21,7 +21,7 @@ StyleDictionary.registerTransform({
   type: 'name',
   transformer: (token) => {
     return token.path.join('-').toLowerCase();
-  }
+  },
 });
 
 // Custom format for Tailwind config
@@ -44,7 +44,7 @@ StyleDictionary.registerFormat({
     });
 
     return JSON.stringify(theme, null, 2);
-  }
+  },
 });
 
 // Custom format for TypeScript constants
@@ -54,12 +54,12 @@ StyleDictionary.registerFormat({
     const lines = ['// Auto-generated from Figma design tokens', '// Do not edit manually', ''];
 
     dictionary.allTokens.forEach((token) => {
-      const name = token.path.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+      const name = token.path.map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('');
       lines.push(`export const ${name} = '${token.value}';`);
     });
 
     return lines.join('\n');
-  }
+  },
 });
 
 // Configuration
@@ -76,10 +76,10 @@ const config = {
           format: 'css/variables',
           options: {
             selector: ':root',
-            outputReferences: true
-          }
-        }
-      ]
+            outputReferences: true,
+          },
+        },
+      ],
     },
 
     // Tailwind CSS theme
@@ -89,9 +89,9 @@ const config = {
       files: [
         {
           destination: 'tailwind-theme.json',
-          format: 'json/tailwind'
-        }
-      ]
+          format: 'json/tailwind',
+        },
+      ],
     },
 
     // TypeScript constants
@@ -101,11 +101,11 @@ const config = {
       files: [
         {
           destination: 'tokens.ts',
-          format: 'typescript/constants'
-        }
-      ]
-    }
-  }
+          format: 'typescript/constants',
+        },
+      ],
+    },
+  },
 };
 
 // Build

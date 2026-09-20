@@ -10,7 +10,9 @@ export function OurStory() {
       <div className="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-8">
           <Heart size={12} className="text-emerald-400" />
-          <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">OUR STORY</span>
+          <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">
+            OUR STORY
+          </span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
@@ -23,8 +25,8 @@ export function OurStory() {
           <p className="text-[15px] leading-relaxed text-mag-text-muted">
             At universities across Nigeria and Africa, your phone is how you stay connected to
             family. When it gets stolen, you learn fast that Google Find My Device does not work
-            reliably on most Android phones. Recovery agents charge tens of thousands of naira
-            with no guarantee.
+            reliably on most Android phones. Recovery agents charge tens of thousands of naira with
+            no guarantee.
           </p>
 
           <p className="text-[15px] leading-relaxed text-mag-text-muted">

@@ -24,7 +24,7 @@ const config: Config = {
           // These are deliberately lighter than mag.bg so landing cards pop
           // against the page; they mirror the dashboard surface scale but sit
           // between mag.bg and mag.surface for a lifted hero feel.
-          'landing': '#0c1220',
+          landing: '#0c1220',
           'landing-chrome': '#0a0e18',
           'landing-side': '#080c14',
           'landing-border': '#1f2937',
@@ -89,7 +89,7 @@ const config: Config = {
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 6s ease-in-out infinite',
+        float: 'float 6s ease-in-out infinite',
         'float-slow': 'float 8s ease-in-out infinite',
         'glow-pulse': 'glowPulse 3s ease-in-out infinite',
         'slide-up': 'slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',

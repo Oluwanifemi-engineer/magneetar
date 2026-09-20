@@ -7,23 +7,23 @@
  * Docs: https://docs.sentry.io/platforms/javascript/guides/nextjs/
  */
 
-import * as Sentry from "@sentry/nextjs";
+import * as Sentry from '@sentry/nextjs';
 
 Sentry.init({
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
   // Environment
-  environment: process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.NODE_ENV || "development",
+  environment: process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.NODE_ENV || 'development',
 
   // Release tracking
-  release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA || "unknown",
+  release: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA || 'unknown',
 
   // Performance Monitoring
-  tracesSampleRate: process.env.NODE_ENV === "production" ? 0.1 : 1.0,
+  tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
 
   // Session Replay for debugging
-  replaysSessionSampleRate: 0.01,  // 1% of sessions
-  replaysOnErrorSampleRate: 1.0,    // 100% of error sessions
+  replaysSessionSampleRate: 0.01, // 1% of sessions
+  replaysOnErrorSampleRate: 1.0, // 100% of error sessions
 
   // Integrations
   integrations: [
@@ -62,5 +62,5 @@ Sentry.init({
   },
 
   // Debug mode in development
-  debug: process.env.NODE_ENV === "development",
+  debug: process.env.NODE_ENV === 'development',
 });

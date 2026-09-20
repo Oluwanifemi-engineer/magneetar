@@ -19,15 +19,23 @@ export function EvidencePanel() {
 
   const fetchEvidence = useCallback(async () => {
     if (!selectedDeviceId) return;
-    try { const api = getAPI(); const res = await api.getEvidence(selectedDeviceId); setEvidence(res); }
-    catch (e) { console.error('Failed to fetch evidence:', e); }
+    try {
+      const api = getAPI();
+      const res = await api.getEvidence(selectedDeviceId);
+      setEvidence(res);
+    } catch (e) {
+      console.error('Failed to fetch evidence:', e);
+    }
   }, [selectedDeviceId]);
 
-  useEffect(() => { fetchEvidence(); }, [fetchEvidence]);
+  useEffect(() => {
+    fetchEvidence();
+  }, [fetchEvidence]);
 
   const handleGenerate = async () => {
     if (!selectedDeviceId) return;
-    setGenerating(true); setError('');
+    setGenerating(true);
+    setError('');
     try {
       const api = getAPI();
       await api.generateEvidencePDF(selectedDeviceId);
@@ -35,8 +43,11 @@ export function EvidencePanel() {
       await fetchEvidence();
     } catch (e: any) {
       const message = e?.message || 'Failed to generate dossier';
-      setError(message); toast(message, 'error');
-    } finally { setGenerating(false); }
+      setError(message);
+      toast(message, 'error');
+    } finally {
+      setGenerating(false);
+    }
   };
 
   return (
@@ -53,18 +64,26 @@ export function EvidencePanel() {
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-2">
               <div className="mag-stat-tile">
-                <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">Case ID</div>
+                <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">
+                  Case ID
+                </div>
                 <div className="text-sm font-mono font-bold text-mag-text">#{evidence.case_id}</div>
               </div>
-              <div className={cn(
-                'mag-stat-tile',
-                evidence.status === 'active' ? 'border-amber-500/20 bg-amber-500/5' : ''
-              )}>
-                <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">Status</div>
-                <div className={cn(
-                  'text-sm font-mono font-bold uppercase',
-                  evidence.status === 'active' ? 'text-amber-400' : 'text-mag-text'
-                )}>
+              <div
+                className={cn(
+                  'mag-stat-tile',
+                  evidence.status === 'active' ? 'border-amber-500/20 bg-amber-500/5' : '',
+                )}
+              >
+                <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">
+                  Status
+                </div>
+                <div
+                  className={cn(
+                    'text-sm font-mono font-bold uppercase',
+                    evidence.status === 'active' ? 'text-amber-400' : 'text-mag-text',
+                  )}
+                >
                   {evidence.status?.toUpperCase()}
                 </div>
               </div>
@@ -77,8 +96,12 @@ export function EvidencePanel() {
                 { label: 'AUDIO', value: evidence.item_counts?.audio || 0 },
               ].map(({ label, value }) => (
                 <div key={label} className="mag-stat-tile">
-                  <div className="font-mono text-lg font-bold text-mag-text tabular-nums">{value}</div>
-                  <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">{label}</div>
+                  <div className="font-mono text-lg font-bold text-mag-text tabular-nums">
+                    {value}
+                  </div>
+                  <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">
+                    {label}
+                  </div>
                 </div>
               ))}
             </div>
@@ -115,13 +138,11 @@ export function EvidencePanel() {
         </MagButton>
       )}
 
-      {error && (
-        <div className="text-[11px] font-mono text-red-400 break-words">{error}</div>
-      )}
+      {error && <div className="text-[11px] font-mono text-red-400 break-words">{error}</div>}
 
       <p className="text-[11px] font-mono text-mag-text-muted leading-relaxed">
-        One-click PDF for police or insurers: device info, location trail, command
-        timeline, tamper-evident photos & audio, and alert history.
+        One-click PDF for police or insurers: device info, location trail, command timeline,
+        tamper-evident photos & audio, and alert history.
       </p>
     </div>
   );

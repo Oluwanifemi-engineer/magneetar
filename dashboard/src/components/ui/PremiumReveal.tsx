@@ -63,10 +63,13 @@ export function PremiumReveal({
         if (entry.isIntersecting) {
           Array.from(children).forEach((child, i) => {
             const htmlEl = child as HTMLElement;
-            setTimeout(() => {
-              htmlEl.style.opacity = '1';
-              htmlEl.style.transform = 'none';
-            }, delay + i * stagger);
+            setTimeout(
+              () => {
+                htmlEl.style.opacity = '1';
+                htmlEl.style.transform = 'none';
+              },
+              delay + i * stagger,
+            );
           });
           if (once) observer.disconnect();
         } else if (!once) {
@@ -81,7 +84,7 @@ export function PremiumReveal({
           });
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
 
     observer.observe(el);

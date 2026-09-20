@@ -78,9 +78,7 @@ export function PwaInstallPrompt() {
 
         {/* Content */}
         <div className="flex-1 min-w-0">
-          <div className="text-xs font-bold text-white mb-0.5">
-            Install Magneetar
-          </div>
+          <div className="text-xs font-bold text-white mb-0.5">Install Magneetar</div>
           <p className="text-[11px] text-mag-text-muted leading-relaxed">
             Add to your home screen for instant access and offline support.
           </p>

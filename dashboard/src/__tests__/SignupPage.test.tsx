@@ -8,7 +8,9 @@ import '@testing-library/jest-dom/jest-globals';
 // next/link requires a router context in tests — render a plain anchor instead.
 jest.mock('next/link', () => {
   const Link = ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>{children}</a>
+    <a href={href} {...props}>
+      {children}
+    </a>
   );
   return Link;
 });
@@ -55,12 +57,8 @@ describe('Signup Page', () => {
     await renderPage();
     expect(screen.getByText('Create your account')).toBeInTheDocument();
     expect(screen.getByText('One account.')).toBeInTheDocument();
-    expect(
-      screen.getByText(/Track unlimited smart devices under one email/)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Forensic-grade PDF reports for recovery/)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Track unlimited smart devices under one email/)).toBeInTheDocument();
+    expect(screen.getByText(/Forensic-grade PDF reports for recovery/)).toBeInTheDocument();
   });
 
   it('rejects a password shorter than 8 characters', async () => {
@@ -72,9 +70,7 @@ describe('Signup Page', () => {
     await act(async () => {
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);
     });
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Password must be at least 8 characters.'
-    );
+    expect(screen.getByRole('alert')).toHaveTextContent('Password must be at least 8 characters.');
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
@@ -82,7 +78,9 @@ describe('Signup Page', () => {
     await renderPage();
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'a@b.com' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'StrongPass1' } });
-    fireEvent.change(screen.getByLabelText('Confirm Password'), { target: { value: 'Different1' } });
+    fireEvent.change(screen.getByLabelText('Confirm Password'), {
+      target: { value: 'Different1' },
+    });
 
     await act(async () => {
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);
@@ -94,7 +92,9 @@ describe('Signup Page', () => {
   it('rejects submission without an email', async () => {
     await renderPage();
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'StrongPass1' } });
-    fireEvent.change(screen.getByLabelText('Confirm Password'), { target: { value: 'StrongPass1' } });
+    fireEvent.change(screen.getByLabelText('Confirm Password'), {
+      target: { value: 'StrongPass1' },
+    });
 
     await act(async () => {
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);
@@ -121,7 +121,7 @@ describe('Signup Page', () => {
         method: 'POST',
         // JSON.stringify omits the undefined display_name — assert the concrete wire format.
         body: '{"email":"new@example.com","password":"StrongPass1"}',
-      })
+      }),
     );
     expect(sessionStorage.getItem('mt_auth_mode')).toBe('user');
     expect(sessionStorage.getItem('mt_api_key')).toBe('user-jwt');

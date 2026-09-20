@@ -177,7 +177,6 @@ describe('Sidebar Component', () => {
     expect(dashboardLink).toHaveAttribute('href', '/dashboard');
     const adminLink = screen.getByText('Admin').closest('a');
     expect(adminLink).toHaveAttribute('href', '/admin');
-
   });
 
   it('selects a device when clicked', async () => {

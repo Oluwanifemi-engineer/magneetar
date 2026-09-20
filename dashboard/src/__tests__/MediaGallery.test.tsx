@@ -201,9 +201,7 @@ describe('MediaGallery — audio playback', () => {
   });
 
   it('calls play() explicitly from the PLAY button (user-gesture playback)', async () => {
-    const playMock = jest
-      .spyOn(window.HTMLMediaElement.prototype, 'play')
-      .mockResolvedValue();
+    const playMock = jest.spyOn(window.HTMLMediaElement.prototype, 'play').mockResolvedValue();
     render(<MediaGallery />);
     await waitFor(() => expect(mockGetMedia).toHaveBeenCalled());
 
@@ -216,9 +214,7 @@ describe('MediaGallery — audio playback', () => {
   });
 
   it('pauses when PLAY is pressed again while playing', async () => {
-    const playMock = jest
-      .spyOn(window.HTMLMediaElement.prototype, 'play')
-      .mockResolvedValue();
+    const playMock = jest.spyOn(window.HTMLMediaElement.prototype, 'play').mockResolvedValue();
     const pauseMock = jest
       .spyOn(window.HTMLMediaElement.prototype, 'pause')
       .mockImplementation(() => {});

@@ -1,0 +1,26 @@
+# ── Build output and generated artifacts ────────────────────────────────────
+# Never formatted: not source, and rewriting them fights the build.
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+
+# npm owns the lockfile's formatting.
+package-lock.json
+
+# Generated at build/test time and shipped as an artifact, not authored here.
+public/coverage.json
+public/apk/
+public/screenshots/
+
+# ── Markdown: deliberately excluded ─────────────────────────────────────────
+# The docs tree (132 files under docs/ and the repo root) is hand-maintained
+# prose and hand-aligned tables — docs/SYSTEM_PLAN.md's defect register in
+# particular is laid out to be read, not to be machine-wrapped. Reformatting
+# it would churn every one of those files for no gain, and would rewrite
+# tables that are currently correct by hand.
+#
+# The drift this formatter exists to fix was code. If docs formatting is ever
+# wanted, drop this line — it is a one-line decision, not a migration.
+*.md

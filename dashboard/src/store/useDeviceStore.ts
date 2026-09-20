@@ -71,35 +71,28 @@ export const useDeviceStore = create<DeviceState>()(
         lastFetch: null,
 
         // ── Actions ────────────────────────────────────────────
-        setDevices: (devices) =>
-          set({ devices, lastFetch: Date.now() }, false, 'setDevices'),
+        setDevices: (devices) => set({ devices, lastFetch: Date.now() }, false, 'setDevices'),
 
-        selectDevice: (device) =>
-          set({ selectedDevice: device }, false, 'selectDevice'),
+        selectDevice: (device) => set({ selectedDevice: device }, false, 'selectDevice'),
 
         updateDevice: (deviceId, updates) =>
           set(
             (state) => ({
-              devices: state.devices.map((d) =>
-                d.id === deviceId ? { ...d, ...updates } : d
-              ),
+              devices: state.devices.map((d) => (d.id === deviceId ? { ...d, ...updates } : d)),
               selectedDevice:
                 state.selectedDevice?.id === deviceId
                   ? { ...state.selectedDevice, ...updates }
                   : state.selectedDevice,
             }),
             false,
-            'updateDevice'
+            'updateDevice',
           ),
 
-        setLoading: (isLoading) =>
-          set({ isLoading }, false, 'setLoading'),
+        setLoading: (isLoading) => set({ isLoading }, false, 'setLoading'),
 
-        setError: (error) =>
-          set({ error, isLoading: false }, false, 'setError'),
+        setError: (error) => set({ error, isLoading: false }, false, 'setError'),
 
-        clearError: () =>
-          set({ error: null }, false, 'clearError'),
+        clearError: () => set({ error: null }, false, 'clearError'),
 
         refreshDevices: async () => {
           set({ isLoading: true, error: null }, false, 'refreshDevices');
@@ -110,7 +103,7 @@ export const useDeviceStore = create<DeviceState>()(
             set(
               { devices: data.devices || [], isLoading: false, lastFetch: Date.now() },
               false,
-              'refreshDevices/success'
+              'refreshDevices/success',
             );
           } catch (err) {
             set(
@@ -119,23 +112,19 @@ export const useDeviceStore = create<DeviceState>()(
                 isLoading: false,
               },
               false,
-              'refreshDevices/error'
+              'refreshDevices/error',
             );
           }
         },
 
         // ── Selectors ──────────────────────────────────────────
-        getDeviceById: (deviceId) =>
-          get().devices.find((d) => d.id === deviceId),
+        getDeviceById: (deviceId) => get().devices.find((d) => d.id === deviceId),
 
-        getOnlineDevices: () =>
-          get().devices.filter((d) => d.is_online),
+        getOnlineDevices: () => get().devices.filter((d) => d.is_online),
 
-        getOfflineDevices: () =>
-          get().devices.filter((d) => !d.is_online),
+        getOfflineDevices: () => get().devices.filter((d) => !d.is_online),
 
-        getStolenDevices: () =>
-          get().devices.filter((d) => d.is_stolen),
+        getStolenDevices: () => get().devices.filter((d) => d.is_stolen),
       }),
       {
         name: 'magneetar-devices',
@@ -143,8 +132,8 @@ export const useDeviceStore = create<DeviceState>()(
           devices: state.devices,
           lastFetch: state.lastFetch,
         }),
-      }
+      },
     ),
-    { name: 'DeviceStore' }
-  )
+    { name: 'DeviceStore' },
+  ),
 );

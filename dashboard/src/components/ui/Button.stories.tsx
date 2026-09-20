@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { Button } from "./Button";
+import type { Meta, StoryObj } from '@storybook/react';
+import { Button } from './Button';
 
 /**
  * Button component for Magneetar dashboard.
@@ -14,38 +14,38 @@ import { Button } from "./Button";
  * ```
  */
 const meta = {
-  title: "UI/Button",
+  title: 'UI/Button',
   component: Button,
   parameters: {
-    layout: "centered",
+    layout: 'centered',
     design: {
-      type: "figma",
-      url: "https://www.figma.com/file/YOUR_FIGMA_FILE/Button?node-id=1-2",
+      type: 'figma',
+      url: 'https://www.figma.com/file/YOUR_FIGMA_FILE/Button?node-id=1-2',
     },
   },
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   argTypes: {
     variant: {
-      control: "select",
-      options: ["primary", "secondary", "danger", "ghost", "outline"],
-      description: "Visual style of the button",
+      control: 'select',
+      options: ['primary', 'secondary', 'danger', 'ghost', 'outline'],
+      description: 'Visual style of the button',
     },
     size: {
-      control: "select",
-      options: ["sm", "md", "lg"],
-      description: "Size of the button",
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
+      description: 'Size of the button',
     },
     disabled: {
-      control: "boolean",
-      description: "Whether the button is disabled",
+      control: 'boolean',
+      description: 'Whether the button is disabled',
     },
     loading: {
-      control: "boolean",
-      description: "Whether the button shows a loading spinner",
+      control: 'boolean',
+      description: 'Whether the button shows a loading spinner',
     },
     fullWidth: {
-      control: "boolean",
-      description: "Whether the button takes full width",
+      control: 'boolean',
+      description: 'Whether the button takes full width',
     },
   },
 } satisfies Meta<typeof Button>;
@@ -58,8 +58,8 @@ type Story = StoryObj<typeof meta>;
  */
 export const Primary: Story = {
   args: {
-    children: "Primary Button",
-    variant: "primary",
+    children: 'Primary Button',
+    variant: 'primary',
   },
 };
 
@@ -68,8 +68,8 @@ export const Primary: Story = {
  */
 export const Secondary: Story = {
   args: {
-    children: "Secondary Button",
-    variant: "secondary",
+    children: 'Secondary Button',
+    variant: 'secondary',
   },
 };
 
@@ -78,8 +78,8 @@ export const Secondary: Story = {
  */
 export const Danger: Story = {
   args: {
-    children: "Delete Device",
-    variant: "danger",
+    children: 'Delete Device',
+    variant: 'danger',
   },
 };
 
@@ -88,8 +88,8 @@ export const Danger: Story = {
  */
 export const Ghost: Story = {
   args: {
-    children: "Ghost Button",
-    variant: "ghost",
+    children: 'Ghost Button',
+    variant: 'ghost',
   },
 };
 
@@ -98,8 +98,8 @@ export const Ghost: Story = {
  */
 export const Outline: Story = {
   args: {
-    children: "Outline Button",
-    variant: "outline",
+    children: 'Outline Button',
+    variant: 'outline',
   },
 };
 
@@ -108,8 +108,8 @@ export const Outline: Story = {
  */
 export const Small: Story = {
   args: {
-    children: "Small",
-    size: "sm",
+    children: 'Small',
+    size: 'sm',
   },
 };
 
@@ -118,8 +118,8 @@ export const Small: Story = {
  */
 export const Large: Story = {
   args: {
-    children: "Large Button",
-    size: "lg",
+    children: 'Large Button',
+    size: 'lg',
   },
 };
 
@@ -128,7 +128,7 @@ export const Large: Story = {
  */
 export const Disabled: Story = {
   args: {
-    children: "Disabled",
+    children: 'Disabled',
     disabled: true,
   },
 };
@@ -138,7 +138,7 @@ export const Disabled: Story = {
  */
 export const Loading: Story = {
   args: {
-    children: "Saving...",
+    children: 'Saving...',
     loading: true,
   },
 };
@@ -148,7 +148,7 @@ export const Loading: Story = {
  */
 export const FullWidth: Story = {
   args: {
-    children: "Full Width Button",
+    children: 'Full Width Button',
     fullWidth: true,
   },
 };

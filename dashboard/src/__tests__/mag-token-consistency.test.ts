@@ -96,7 +96,12 @@ function collectSourceFiles(root: string): string[] {
       try {
         const st = statSync(full);
         if (st.isDirectory()) {
-          if (entry === 'node_modules' || entry === 'static' || entry === '__tests__' || entry === '.next') {
+          if (
+            entry === 'node_modules' ||
+            entry === 'static' ||
+            entry === '__tests__' ||
+            entry === '.next'
+          ) {
             continue;
           }
           stack.push(full);

@@ -78,10 +78,12 @@ let mockDeleteDeviceImpl: any = null;
 
 jest.mock('@/lib/api', () => ({
   getAPI: () => ({
-    updateDeviceAlertSettings: jest.fn(async (deviceId: string, phone: string, email: string, opts?: any) => {
-      mockUpdateCalls.push({ deviceId, phone, email, opts });
-      return { status: 'ok', alert_phone: phone, alert_email: email };
-    }),
+    updateDeviceAlertSettings: jest.fn(
+      async (deviceId: string, phone: string, email: string, opts?: any) => {
+        mockUpdateCalls.push({ deviceId, phone, email, opts });
+        return { status: 'ok', alert_phone: phone, alert_email: email };
+      },
+    ),
     getDevices: jest.fn(async () => ({ devices: mockDevicesResponse })),
     updateDeviceAlias: jest.fn(async () => ({ status: 'ok' })),
     deleteDevice: jest.fn(async (deviceId: string, password: string) => {
@@ -202,9 +204,15 @@ describe('DevicePanel — alert settings', () => {
     fireEvent.click(screen.getByText('Alert Settings'));
 
     // whatsapp enabled (pressed), email not in the stored list -> unpressed
-    expect(screen.getByLabelText('Toggle whatsapp channel')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Toggle whatsapp channel')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     expect(screen.getByLabelText('Toggle email channel')).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByLabelText('Toggle Offline alert type')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Toggle Offline alert type')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     // quiet hours prefilled
     expect((screen.getByLabelText('Quiet hours start') as HTMLSelectElement).value).toBe('23');
     expect((screen.getByLabelText('Quiet hours end') as HTMLSelectElement).value).toBe('6');
@@ -317,7 +325,9 @@ describe('DevicePanel — password-gated permanent deletion (step-up)', () => {
 
     await waitFor(() => expect(receivedPassword).toBe('correct-password'));
     // Success closes the confirm card and clears the password field
-    await waitFor(() => expect(screen.queryByLabelText('Confirm deletion password')).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.queryByLabelText('Confirm deletion password')).not.toBeInTheDocument(),
+    );
   });
 
   it('keeps the confirm card open and shows the error when the password is wrong', async () => {

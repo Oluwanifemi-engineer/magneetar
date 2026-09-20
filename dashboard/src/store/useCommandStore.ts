@@ -55,25 +55,18 @@ export const useCommandStore = create<CommandState>()(
       error: null,
 
       // ── Actions ────────────────────────────────────────────
-      setCommands: (commands) =>
-        set({ commands }, false, 'setCommands'),
+      setCommands: (commands) => set({ commands }, false, 'setCommands'),
 
       addCommand: (command) =>
-        set(
-          (state) => ({ commands: [command, ...state.commands] }),
-          false,
-          'addCommand'
-        ),
+        set((state) => ({ commands: [command, ...state.commands] }), false, 'addCommand'),
 
       updateCommand: (commandId, updates) =>
         set(
           (state) => ({
-            commands: state.commands.map((c) =>
-              c.id === commandId ? { ...c, ...updates } : c
-            ),
+            commands: state.commands.map((c) => (c.id === commandId ? { ...c, ...updates } : c)),
           }),
           false,
-          'updateCommand'
+          'updateCommand',
         ),
 
       removeCommand: (commandId) =>
@@ -82,14 +75,12 @@ export const useCommandStore = create<CommandState>()(
             commands: state.commands.filter((c) => c.id !== commandId),
           }),
           false,
-          'removeCommand'
+          'removeCommand',
         ),
 
-      setLoading: (isLoading) =>
-        set({ isLoading }, false, 'setLoading'),
+      setLoading: (isLoading) => set({ isLoading }, false, 'setLoading'),
 
-      setError: (error) =>
-        set({ error, isLoading: false }, false, 'setError'),
+      setError: (error) => set({ error, isLoading: false }, false, 'setError'),
 
       // ── Optimistic Actions ─────────────────────────────────
       issueCommand: async (deviceId, command, params) => {
@@ -124,9 +115,7 @@ export const useCommandStore = create<CommandState>()(
         } catch (err) {
           // Rollback on failure
           get().removeCommand(optimisticCommand.id);
-          get().setError(
-            err instanceof Error ? err.message : 'Failed to issue command'
-          );
+          get().setError(err instanceof Error ? err.message : 'Failed to issue command');
         }
       },
 
@@ -145,15 +134,12 @@ export const useCommandStore = create<CommandState>()(
       },
 
       // ── Selectors ──────────────────────────────────────────
-      getPendingCommands: () =>
-        get().commands.filter((c) => c.status === 'pending'),
+      getPendingCommands: () => get().commands.filter((c) => c.status === 'pending'),
 
-      getCompletedCommands: () =>
-        get().commands.filter((c) => c.status === 'completed'),
+      getCompletedCommands: () => get().commands.filter((c) => c.status === 'completed'),
 
-      getFailedCommands: () =>
-        get().commands.filter((c) => c.status === 'failed'),
+      getFailedCommands: () => get().commands.filter((c) => c.status === 'failed'),
     }),
-    { name: 'CommandStore' }
-  )
+    { name: 'CommandStore' },
+  ),
 );

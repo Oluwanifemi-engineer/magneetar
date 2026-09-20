@@ -104,8 +104,15 @@ export default function PrivacyPage() {
       {/* Ambient background */}
       <div className="absolute inset-0 landing-vignette pointer-events-none" />
       <div className="absolute inset-0 landing-grid opacity-40 pointer-events-none" />
-      <div className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-[#FFFFFF]/10 blur-[130px] animate-aurora pointer-events-none" aria-hidden="true" />
-      <div className="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-[#06B6D4]/8 blur-[120px] animate-aurora pointer-events-none" style={{ animationDelay: '-6s' }} aria-hidden="true" />
+      <div
+        className="absolute -top-40 left-1/3 w-[600px] h-[400px] rounded-full bg-[#FFFFFF]/10 blur-[130px] animate-aurora pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-[#06B6D4]/8 blur-[120px] animate-aurora pointer-events-none"
+        style={{ animationDelay: '-6s' }}
+        aria-hidden="true"
+      />
 
       <LandingNav authed={authed} />
 
@@ -123,7 +130,9 @@ export default function PrivacyPage() {
         <header className="mt-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-200 bg-gray-50 mb-5">
             <ShieldCheck size={12} className="text-gray-900" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">PRIVACY POLICY</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">
+              PRIVACY POLICY
+            </span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-display font-extrabold tracking-tight leading-[1.1]">
             Your data.
@@ -131,9 +140,9 @@ export default function PrivacyPage() {
             <span className="text-mag-text-dim">Under your command.</span>
           </h1>
           <p className="mt-5 text-mag-text-muted leading-relaxed max-w-2xl text-[15px]">
-            Magneetar protects devices — and the people who own them. This policy explains what we collect,
-            why we collect it, and the controls you have over your information. It applies to the Magneetar
-            Android app, the web command center, and the Magneetar API.
+            Magneetar protects devices — and the people who own them. This policy explains what we
+            collect, why we collect it, and the controls you have over your information. It applies
+            to the Magneetar Android app, the web command center, and the Magneetar API.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -163,11 +172,19 @@ export default function PrivacyPage() {
                   <section.icon size={18} className="text-gray-900" />
                 </div>
                 <div className="flex-1">
-                  <h2 className="text-lg font-display font-bold tracking-tight text-gray-900">{section.title}</h2>
+                  <h2 className="text-lg font-display font-bold tracking-tight text-gray-900">
+                    {section.title}
+                  </h2>
                   <ul className="mt-4 space-y-3">
                     {section.body.map((point) => (
-                      <li key={point} className="flex gap-3 text-[13.5px] leading-relaxed text-mag-text-muted">
-                        <span className="mt-[7px] w-1.5 h-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#FFFFFF] to-[#06B6D4]" aria-hidden="true" />
+                      <li
+                        key={point}
+                        className="flex gap-3 text-[13.5px] leading-relaxed text-mag-text-muted"
+                      >
+                        <span
+                          className="mt-[7px] w-1.5 h-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#FFFFFF] to-[#06B6D4]"
+                          aria-hidden="true"
+                        />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -181,10 +198,15 @@ export default function PrivacyPage() {
         {/* Contact block */}
         <div className="mt-12 rounded-2xl border border-[#FFFFFF]/20 bg-gradient-to-br from-[#FFFFFF]/[0.06] to-[#06B6D4]/[0.04] p-8 text-center">
           <Lock size={20} className="mx-auto text-[#FFFFFF]" />
-          <h2 className="mt-3 text-xl font-display font-bold tracking-tight">Questions about your privacy?</h2>
+          <h2 className="mt-3 text-xl font-display font-bold tracking-tight">
+            Questions about your privacy?
+          </h2>
           <p className="mt-2 text-[13.5px] text-mag-text-muted max-w-lg mx-auto">
             Email our data protection contact at{' '}
-            <a href="mailto:privacy@magneetar.me" className="text-gray-900 hover:text-[#22D3EE] font-semibold transition-colors">
+            <a
+              href="mailto:privacy@magneetar.me"
+              className="text-gray-900 hover:text-[#22D3EE] font-semibold transition-colors"
+            >
               privacy@magneetar.me
             </a>{' '}
             — we respond to every privacy request within 30 days.

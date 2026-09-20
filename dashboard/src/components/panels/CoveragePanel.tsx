@@ -86,7 +86,8 @@ export function CoveragePanel() {
     <div className="p-4 space-y-4">
       <div className="flex items-center gap-2 mb-3">
         <BarChart3 className="w-4 h-4 text-blue-400" />
-        <h3 className="text-sm font-semibold text-white">Test Coverage</h3>          <span className="text-xs text-mag-text-muted ml-auto">
+        <h3 className="text-sm font-semibold text-white">Test Coverage</h3>{' '}
+        <span className="text-xs text-mag-text-muted ml-auto">
           {new Date(data.timestamp).toLocaleDateString()}
         </span>
       </div>
