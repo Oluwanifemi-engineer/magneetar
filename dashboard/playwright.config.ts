@@ -29,6 +29,9 @@ export default defineConfig({
   ],
   use: {
     baseURL: process.env.DASHBOARD_URL || 'http://localhost:3000',
+    // Optional: run against an already-installed Chrome (PW_CHANNEL=chrome)
+    // instead of the bundled Chromium build.
+    ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL as 'chrome' } : {}),
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
