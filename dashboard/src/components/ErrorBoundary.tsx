@@ -115,7 +115,7 @@ function DefaultErrorFallback({ error }: { error: Error | null }) {
       <div className="flex gap-3">
         <button
           onClick={handleRetry}
-          className="px-5 py-2.5 bg-emerald-500 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-emerald-400 transition-colors shadow-glow-md"
+          className="px-5 py-2.5 bg-mag-primary text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-mag-primary-dim transition-colors shadow-glow-md"
         >
           Try Again
         </button>

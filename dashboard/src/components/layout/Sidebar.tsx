@@ -533,7 +533,7 @@ export function Sidebar() {
                 <button
                   onClick={handleCreateCircle}
                   disabled={circleLoading}
-                  className="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-white text-[11px] font-bold font-mono uppercase tracking-wider transition-all"
+                  className="w-full py-2.5 rounded-xl bg-mag-primary hover:bg-mag-primary-dim disabled:opacity-50 text-white text-[11px] font-bold font-mono uppercase tracking-wider transition-all"
                 >
                   {circleLoading ? 'Creating...' : 'Create Circle'}
                 </button>

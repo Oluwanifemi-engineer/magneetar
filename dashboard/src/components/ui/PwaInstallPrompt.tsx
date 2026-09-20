@@ -89,7 +89,7 @@ export function PwaInstallPrompt() {
             <button
               onClick={handleInstall}
               disabled={installing}
-              className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-[11px] font-bold text-white transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-mag-primary hover:bg-mag-primary-dim disabled:opacity-50 text-[11px] font-bold text-white transition-colors"
             >
               {installing ? 'Installing...' : 'Install'}
             </button>

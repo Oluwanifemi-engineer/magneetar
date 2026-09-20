@@ -9,8 +9,9 @@ const SRC_ROOT = resolve('src');
 // globals.css primitives (glass-card, mag-panel, mag-badge, etc.).
 //
 // NOT caught (intentional, not decay):
-// - token-usage patterns like bg-emerald-500/15, text-emerald-400/70  (these
-//   are mag-accent usage via opacity, not drift)
+// - container tints like bg-emerald-500/15, border-emerald-500/25  (alpha on a
+//   background or border is fine — it is text alpha that broke contrast, and
+//   legibility.test.ts guards that separately)
 // - map-specific polyline/fill colors in leaflet pathOptions / TileLayer
 // - class-name construction in utilities (lib/utils.ts)
 

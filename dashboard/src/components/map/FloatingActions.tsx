@@ -90,7 +90,7 @@ export function FloatingActions() {
             <button
               onClick={() => handleCommand(confirmAction)}
               disabled={!!sending}
-              className="flex-1 py-1.5 rounded-xl bg-emerald-500 text-white text-[11px] font-mono font-bold uppercase"
+              className="flex-1 py-1.5 rounded-xl bg-mag-primary text-white text-[11px] font-mono font-bold uppercase"
             >
               {sending === confirmAction ? '...' : 'Yes'}
             </button>

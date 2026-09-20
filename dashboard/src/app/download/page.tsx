@@ -391,7 +391,7 @@ export default function DownloadPage() {
               href={downloadUrl ?? '#'}
               aria-disabled={minting || !downloadUrl}
               onClick={handleDownload}
-              className={`group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-10 py-5 rounded-2xl text-[14px] font-bold uppercase tracking-wider bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 hover:shadow-emerald-500/30 transition-all duration-200 ${minting ? 'opacity-70 cursor-wait' : ''}`}
+              className={`group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-10 py-5 rounded-2xl text-[14px] font-bold uppercase tracking-wider bg-mag-primary text-white shadow-lg shadow-mag-primary/20 hover:bg-mag-primary-dim hover:shadow-mag-primary/30 transition-all duration-200 ${minting ? 'opacity-70 cursor-wait' : ''}`}
             >
               <Download size={18} className={`transition-transform group-hover:translate-y-0.5 ${minting ? 'animate-bounce' : ''}`} />
               {minting ? 'Preparing download…' : 'Download Magneetar'}
@@ -644,7 +644,7 @@ export default function DownloadPage() {
               <p className="mt-4 text-mag-text-muted text-[15px] max-w-lg mx-auto">
                 Create your account in 30 seconds, then link your device during setup.
               </p>
-              <Link href="/signup" className="mt-8 inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-[14px] font-bold uppercase tracking-wider bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition-all duration-200">
+              <Link href="/signup" className="mt-8 inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-[14px] font-bold uppercase tracking-wider bg-mag-primary text-white shadow-lg shadow-mag-primary/20 hover:bg-mag-primary-dim transition-all duration-200">
                 Get started
                 <ArrowRight size={16} />
               </Link>

@@ -157,7 +157,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                 }`}
               >
                 {tier.bestValue && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-emerald-500 text-[11px] font-mono font-bold tracking-[0.2em] text-white shadow-glow-md whitespace-nowrap">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-mag-primary text-[11px] font-mono font-bold tracking-[0.2em] text-white shadow-glow-md whitespace-nowrap">
                     BEST VALUE
                   </div>
                 )}
@@ -216,7 +216,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                   ) : (
                     <Link
                       href="/signup"
-                      className="group mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-emerald-500 text-white hover:bg-emerald-400 shadow-glow-md hover:shadow-glow-lg transition-all duration-300"
+                      className="group mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-mag-primary text-white hover:bg-mag-primary-dim shadow-glow-md hover:shadow-glow-lg transition-all duration-300"
                     >
                       Get Started Free
                       <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
@@ -227,7 +227,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                     onClick={() => handleUpgrade(tier)}
                     className={`group mt-7 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all duration-300 w-full ${
                       tier.bestValue
-                        ? 'bg-emerald-500 text-white hover:bg-emerald-400 shadow-glow-md hover:shadow-glow-lg'
+                        ? 'bg-mag-primary text-white hover:bg-mag-primary-dim shadow-glow-md hover:shadow-glow-lg'
                         : 'border-mag-border/50 text-mag-text-muted hover:bg-mag-surface hover:border-mag-border hover:text-mag-text'
                     }`}
                   >

@@ -205,7 +205,7 @@ export function MediaGallery() {
                       {manageMode && (
                         <span className={cn(
                           'absolute top-2 right-2 w-4 h-4 rounded border flex items-center justify-center text-[11px] font-bold transition-all',
-                          checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-mag-border text-transparent'
+                          checked ? 'bg-mag-primary border-mag-primary text-white' : 'border-mag-border text-transparent'
                         )}>✓</span>
                       )}
                       <div className="flex items-center justify-center h-16 mb-2 rounded-lg bg-mag-surface/40 border border-mag-border/50">

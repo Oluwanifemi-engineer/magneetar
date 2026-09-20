@@ -25,7 +25,7 @@ export default function DashboardError({
         </pre>
         <button
           onClick={reset}
-          className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-bold transition-colors shadow-glow-md"
+          className="px-6 py-3 rounded-xl bg-mag-primary hover:bg-mag-primary-dim text-white text-sm font-bold transition-colors shadow-glow-md"
         >
           Try Again
         </button>

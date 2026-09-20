@@ -53,7 +53,7 @@ export const MagButton = forwardRef<HTMLButtonElement, MagButtonProps>(
 
     const variants: Record<MagButtonVariant, string> = {
       primary:
-        'bg-emerald-500 text-white shadow-glow-md hover:bg-emerald-400 hover:shadow-glow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed',
+        'bg-mag-primary text-white shadow-glow-md hover:bg-mag-primary-dim hover:shadow-glow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed',
       ghost:
         'bg-transparent text-mag-text-dim border border-mag-border hover:bg-surface-hover hover:border-mag-border/50 hover:text-mag-text active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed',
       danger:

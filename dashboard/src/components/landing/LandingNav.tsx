@@ -69,7 +69,7 @@ export function LandingNav({ authed }: { authed: boolean }) {
           {authed ? (
             <Link
               href="/dashboard"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 hover:shadow-emerald-500/30 transition-all duration-200 active:scale-[0.97]"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-mag-primary text-white shadow-lg shadow-mag-primary/20 hover:bg-mag-primary-dim hover:shadow-mag-primary/30 transition-all duration-200 active:scale-[0.97]"
             >
               Launch Dashboard
               <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
@@ -84,7 +84,7 @@ export function LandingNav({ authed }: { authed: boolean }) {
               </Link>
               <Link
                 href="/signup"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 hover:shadow-emerald-500/30 transition-all duration-200 active:scale-[0.97]"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-mag-primary text-white shadow-lg shadow-mag-primary/20 hover:bg-mag-primary-dim hover:shadow-mag-primary/30 transition-all duration-200 active:scale-[0.97]"
               >
                 Get Started
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
@@ -134,7 +134,7 @@ export function LandingNav({ authed }: { authed: boolean }) {
               <Link
                 href="/dashboard"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-emerald-500 text-white"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-mag-primary text-white"
               >
                 Launch Dashboard <ArrowRight size={13} />
               </Link>
@@ -150,7 +150,7 @@ export function LandingNav({ authed }: { authed: boolean }) {
                 <Link
                   href="/signup"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-emerald-500 text-white"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[12px] font-bold uppercase tracking-wider bg-mag-primary text-white"
                 >
                   Get Started <ArrowRight size={13} />
                 </Link>

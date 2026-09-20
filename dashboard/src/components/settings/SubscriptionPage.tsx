@@ -181,7 +181,7 @@ export function SubscriptionPage() {
               }`}
             >
               {plan.popular && !isCurrent && (
-                <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-[11px] font-mono font-bold text-white">
+                <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-mag-primary text-[11px] font-mono font-bold text-white">
                   POPULAR
                 </div>
               )}
