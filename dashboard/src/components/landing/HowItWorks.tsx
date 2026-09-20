@@ -70,7 +70,7 @@ export function HowItWorks() {
                 </div>
 
                 <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-5 group-hover:bg-emerald-500/15 transition-all duration-300">
-                  <step.icon size={20} className="text-emerald-400/70 group-hover:text-emerald-400 transition-colors duration-300" />
+                  <step.icon size={20} className="text-emerald-400 group-hover:text-emerald-400 transition-colors duration-300" />
                 </div>
 
                 <h3 className="text-mag-text font-bold text-lg tracking-tight">{step.title}</h3>
@@ -80,7 +80,7 @@ export function HowItWorks() {
                 {i < STEPS.length - 1 && (
                   <ArrowRight
                     size={14}
-                    className="hidden md:block absolute -right-[11px] top-20 text-emerald-500/20 z-10"
+                    className="hidden md:block absolute -right-[11px] top-20 text-emerald-500 z-10"
                   />
                 )}
               </div>

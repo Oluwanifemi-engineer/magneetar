@@ -134,8 +134,8 @@ export default function LoginPage() {
 
   const inputClass =
     'w-full pl-10 pr-4 py-3 bg-mag-surface border-mag-border rounded-xl text-mag-text text-sm ' +
-    'placeholder:text-mag-text-muted/40 focus:outline-none focus:border-emerald-500/50 focus:bg-mag-surface-raised ' +
-    'focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200';
+    'placeholder:text-mag-text-muted focus:outline-none focus:border-mag-primary-bright focus:bg-mag-surface-raised ' +
+    'focus:ring-1 focus:ring-mag-primary-bright transition-all duration-200';
 
   return (
     <div className="min-h-screen bg-mag-bg text-mag-text relative overflow-hidden">
@@ -260,7 +260,7 @@ export default function LoginPage() {
                     <div key={copy}>
                       {TICKER_LINES.map((line) => (
                         <div key={`${copy}-${line}`} className="px-4 py-1 text-[11px] font-mono text-mag-text-muted tracking-wider whitespace-nowrap leading-[18px]">
-                          <span className="text-emerald-500/50 mr-1.5">▸</span>
+                          <span className="text-emerald-500 mr-1.5">▸</span>
                           {line}
                         </div>
                       ))}
@@ -357,7 +357,7 @@ export default function LoginPage() {
                         </div>
 
                         {error && (
-                          <div key={error} className="flex items-center gap-3 text-red-400/90 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake" role="alert">
+                          <div key={error} className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake" role="alert">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="shrink-0" aria-hidden="true">
                               <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                             </svg>
@@ -366,7 +366,7 @@ export default function LoginPage() {
                         )}
 
                         <button type="submit" disabled={loading}
-                          className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/35 hover:brightness-110 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden">
+                          className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-mag-primary text-white shadow-glow-md hover:bg-mag-primary-dim hover:shadow-glow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden">
                           {loading ? (
                             <span className="flex items-center justify-center gap-2.5">
                               <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
@@ -450,7 +450,7 @@ export default function LoginPage() {
                         )}
 
                         {error && (
-                          <div key={error} className="flex items-center gap-3 text-red-400/90 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake" role="alert">
+                          <div key={error} className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake" role="alert">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="shrink-0" aria-hidden="true">
                               <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
                             </svg>
@@ -459,7 +459,7 @@ export default function LoginPage() {
                         )}
 
                         <button type="submit" disabled={loading}
-                          className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/35 hover:brightness-110 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden">
+                          className="group relative w-full py-3.5 rounded-xl text-[12px] font-bold uppercase tracking-[0.2em] font-mono bg-mag-primary text-white shadow-glow-md hover:bg-mag-primary-dim hover:shadow-glow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] overflow-hidden">
                           <span className="absolute inset-y-0 -left-full w-1/2 bg-white/15 blur-md animate-shimmer" />
                           <span className="relative flex items-center justify-center gap-2.5">
                             {loading ? (
@@ -497,9 +497,9 @@ export default function LoginPage() {
                 { icon: KeyRound, label: 'BCRYPT' },
                 { icon: ShieldCheck, label: 'RATE-LIMITED' },
               ].map((item) => (
-                <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted/60">
+                <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted">
                   <item.icon size={10} />
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted/60">{item.label}</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted">{item.label}</span>
                 </div>
               ))}
             </div>

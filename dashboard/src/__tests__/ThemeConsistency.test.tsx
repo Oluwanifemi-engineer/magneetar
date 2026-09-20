@@ -66,7 +66,8 @@ function assertDarkTheme(container: HTMLElement, pageName: string) {
   // (text-gray-900 on a dark bg = invisible text)
   const hasGray900 =
     html.includes('text-gray-900"') ||
-    html.includes('text-gray-900/');
+    html.includes('text-gray-900/') ||
+    html.includes('text-gray-800');
   // Only flag if there's NO corresponding dark bg to justify it
   if (hasGray900) {
     // Check if the page has a dark overall background — if so, gray-900 is wrong
@@ -104,5 +105,15 @@ describe('Theme Consistency — all pages use dark theme', () => {
     const VerifyEmailPage = mod.default;
     const { container } = render(<VerifyEmailPage />);
     assertDarkTheme(container, 'verify-email');
+  });
+
+  // reset-password shipped as a light page (bg-white + text-gray-900) while
+  // every other auth page was dark — and it was the one page this list did not
+  // cover, which is exactly why it stayed broken. It is covered now.
+  it('reset-password page uses dark theme', async () => {
+    const mod = await import('@/app/reset-password/page');
+    const ResetPasswordPage = mod.default;
+    const { container } = render(<ResetPasswordPage />);
+    assertDarkTheme(container, 'reset-password');
   });
 });

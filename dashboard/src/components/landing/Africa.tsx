@@ -51,7 +51,7 @@ export function Africa() {
         <div className="max-w-3xl mx-auto text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-500/20 bg-red-500/5 mb-5">
             <TrendingDown size={10} className="text-red-400" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-red-400/80">THE PROBLEM</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-red-400">THE PROBLEM</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Built for{' '}
@@ -90,7 +90,7 @@ export function Africa() {
               className="flex items-start gap-4 rounded-2xl border-mag-border bg-gradient-to-b from-mag-surface to-mag-bg p-6 hover:border-emerald-500/15 transition-all duration-400 group"
             >
               <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:bg-emerald-500/15 transition-all">
-                <point.icon size={16} className="text-emerald-400/70 group-hover:text-emerald-400 transition-colors" />
+                <point.icon size={16} className="text-emerald-400 group-hover:text-emerald-400 transition-colors" />
               </div>
               <div>
                 <div className="text-mag-text font-semibold text-sm group-hover:text-emerald-50 transition-colors">{point.title}</div>

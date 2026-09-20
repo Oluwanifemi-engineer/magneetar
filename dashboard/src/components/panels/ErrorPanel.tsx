@@ -102,7 +102,7 @@ export function ErrorPanel() {
         >
           Unresolved only
         </MagButton>
-        <span className="text-[11px] font-mono text-mag-text-muted/60">
+        <span className="text-[11px] font-mono text-mag-text-muted">
           {totalCount} total
         </span>
       </div>
@@ -124,7 +124,7 @@ export function ErrorPanel() {
       {!loading && errors.length === 0 && (
         <div className="mag-empty">
           <div className="mag-empty-icon">
-            <ShieldCheck size={24} className="text-emerald-400/60" />
+            <ShieldCheck size={24} className="text-emerald-400" />
           </div>
           <div className="mag-empty-head">
             {showUnresolvedOnly ? 'All resolved' : 'All clear'}
@@ -182,12 +182,12 @@ export function ErrorPanel() {
                   {error.message}
                 </div>
                 <div className="flex items-center gap-3 mt-1">
-                  <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted/60">
+                  <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted">
                     <Clock size={9} className="text-mag-text-muted" />
                     {formatTimestamp(error.timestamp)}
                   </span>
                   {error.request_ip && (
-                    <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted/60">
+                    <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted">
                       <Wifi size={9} className="text-mag-text-muted" />
                       {error.request_ip}
                     </span>
@@ -201,32 +201,32 @@ export function ErrorPanel() {
               <div className="px-3 pb-3 space-y-2 animate-fade-in border-t" style={{ borderColor: 'rgba(31,41,55,0.4)' }}>
                 {error.request_method && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono text-mag-text-muted/60 w-16">Method:</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted w-16">Method:</span>
                     <span className="text-[11px] font-mono text-mag-text font-bold">{error.request_method}</span>
                   </div>
                 )}
                 {error.request_path && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono text-mag-text-muted/60 w-16">Path:</span>
-                    <span className="text-[11px] font-mono text-mag-text-muted/80 truncate">{error.request_path}</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted w-16">Path:</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted truncate">{error.request_path}</span>
                   </div>
                 )}
                 {error.request_ip && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono text-mag-text-muted/60 w-16">Client IP:</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted w-16">Client IP:</span>
                     <span className="text-[11px] font-mono text-mag-text-muted">{error.request_ip}</span>
                   </div>
                 )}
                 {error.device_id && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono text-mag-text-muted/60 w-16">Device:</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted w-16">Device:</span>
                     <span className="text-[11px] font-mono text-mag-text font-bold">{error.device_id}</span>
                   </div>
                 )}
                 {error.traceback && (
                   <div className="mt-2">
-                    <span className="text-[11px] font-mono text-mag-text-muted/60 block mb-1">Traceback:</span>
-                    <pre className="text-[11px] font-mono text-mag-text-muted/70 bg-mag-surface/40 border border-mag-border rounded p-2 overflow-x-auto max-h-32 leading-relaxed">
+                    <span className="text-[11px] font-mono text-mag-text-muted block mb-1">Traceback:</span>
+                    <pre className="text-[11px] font-mono text-mag-text-muted bg-mag-surface/40 border border-mag-border rounded p-2 overflow-x-auto max-h-32 leading-relaxed">
                       {error.traceback}
                     </pre>
                   </div>

@@ -210,9 +210,9 @@ export function MediaGallery() {
                       )}
                       <div className="flex items-center justify-center h-16 mb-2 rounded-lg bg-mag-surface/40 border border-mag-border/50">
                         {item.type === 'photo' ? (
-                          <Camera size={20} className="text-mag-text-muted/40" />
+                          <Camera size={20} className="text-mag-text-muted" />
                         ) : (
-                          <Music size={20} className="text-mag-text-muted/40" />
+                          <Music size={20} className="text-mag-text-muted" />
                         )}
                       </div>
                       <div className="font-mono text-[11px] text-mag-text-dim font-bold flex items-center gap-1.5">

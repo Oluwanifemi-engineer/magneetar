@@ -41,7 +41,7 @@ export function Testimonials() {
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
             <Quote size={10} className="text-emerald-400" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400/80">REAL USERS</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">REAL USERS</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
             Trusted by families &amp; teams.
@@ -91,7 +91,7 @@ export function Testimonials() {
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4">
           {TRUST_SIGNALS.map((s) => (
             <div key={s.label} className="text-center py-5 rounded-xl bg-gradient-to-b from-mag-surface to-mag-bg border-mag-border hover:border-emerald-500/10 transition-all duration-300 group">
-              <s.icon size={16} className="text-mag-text-muted mx-auto mb-3 group-hover:text-emerald-400/60 transition-colors" />
+              <s.icon size={16} className="text-mag-text-muted mx-auto mb-3 group-hover:text-emerald-400 transition-colors" />
               <div className="text-lg font-extrabold text-mag-text font-mono tabular-nums">{s.value}</div>
               <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider mt-1">{s.label}</div>
             </div>

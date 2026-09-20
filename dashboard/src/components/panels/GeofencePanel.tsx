@@ -171,7 +171,7 @@ export function GeofencePanel() {
         <span className="mag-panel-label">Geofence Zones</span>
         <div className="ml-auto flex items-center gap-2">
           {canManage && (
-            <span className="text-[11px] font-mono text-mag-text-muted/60">
+            <span className="text-[11px] font-mono text-mag-text-muted">
               {zones && zones.length ? `${zones.length} zone${zones.length === 1 ? '' : 's'}` : 'No zones'}
             </span>
           )}
@@ -181,7 +181,7 @@ export function GeofencePanel() {
       <div className="space-y-2">
         {loading && !zones ? (
           <div className="text-center py-8">
-            <Loader size={18} className="animate-spin mx-auto text-emerald-500/40" />
+            <Loader size={18} className="animate-spin mx-auto text-emerald-500" />
             <div className="text-mag-text-muted text-[11px] font-mono mt-2">Loading zones...</div>
           </div>
         ) : !zones || zones.length === 0 ? (
@@ -218,7 +218,7 @@ export function GeofencePanel() {
 
               <div className="text-[11px] font-mono text-mag-text-muted leading-relaxed">
                 {formatCoordinate(zone.center_lat, 'lat')}, {formatCoordinate(zone.center_lng, 'lng')}
-                <span className="text-mag-text-muted/60"> · {Math.round(zone.radius_meters)}m</span>
+                <span className="text-mag-text-muted"> · {Math.round(zone.radius_meters)}m</span>
               </div>
 
               <div className="flex items-center justify-between gap-2">
@@ -364,7 +364,7 @@ export function GeofencePanel() {
                   />
                   <div className="flex flex-col">
                     <span className="block text-[11px] font-mono font-bold text-mag-text-dim">{opt.label}</span>
-                    <span className="block text-[11px] font-mono text-mag-text-muted/70 leading-relaxed">{opt.hint}</span>
+                    <span className="block text-[11px] font-mono text-mag-text-muted leading-relaxed">{opt.hint}</span>
                   </div>
                 </label>
               ))}

@@ -76,7 +76,7 @@ function ActivityTimeline() {
             <div className={`absolute left-[-11px] top-1 w-[7px] h-[7px] rounded-full ${event.accent ? 'bg-mag-primary-bright' : 'bg-mag-border/50'} ring-2 ring-[#0f172a]`} />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <event.icon size={10} className={`${event.accent ? 'text-mag-primary-bright/70' : 'text-mag-text-muted'} shrink-0`} />
+                <event.icon size={10} className={`${event.accent ? 'text-mag-primary-bright' : 'text-mag-text-muted'} shrink-0`} />
                 <span className="text-[11px] font-mono text-mag-text-muted truncate">{event.text}</span>
               </div>
               <span className="text-[11px] font-mono text-mag-text-muted">{event.time}</span>
@@ -176,7 +176,7 @@ export function Hero({ authed }: { authed: boolean }) {
                 <div className="flex items-center justify-between px-5 py-3.5 border-b border-mag-border/50">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-mag-primary/10 border border-mag-primary/25 flex items-center justify-center">
-                      <Smartphone size={14} className="text-mag-primary-bright/80" />
+                      <Smartphone size={14} className="text-mag-primary-bright" />
                     </div>
                     <div>
                       <div className="text-[11px] font-bold text-mag-text tracking-wide">Galaxy S24</div>
@@ -217,7 +217,7 @@ export function Hero({ authed }: { authed: boolean }) {
                       <div className="flex-1 h-1 rounded-full border-mag-border/50 overflow-hidden">
                         <div className="h-full rounded-full bg-emerald-400/60" style={{ width: '12%' }} />
                       </div>
-                      <span className="text-[11px] font-mono text-emerald-400/70">SAFE</span>
+                      <span className="text-[11px] font-mono text-emerald-400">SAFE</span>
                     </div>
                   </div>
                 </div>
@@ -225,13 +225,13 @@ export function Hero({ authed }: { authed: boolean }) {
                 {/* Live Telemetry Bar */}
                 <div className="flex items-center gap-x-4 gap-y-1 flex-wrap px-5 py-3 border-t border-mag-border/25 bg-mag-surface">
                   <div className="flex items-center gap-1.5">
-                    <MapPin size={10} className="text-mag-primary-bright/50" />
+                    <MapPin size={10} className="text-mag-primary-bright" />
                     <span className="text-[11px] font-mono text-mag-text-dim hero-num-tick">6.5244°N 3.3792°E</span>
                   </div>
                   <div className="w-px h-3 border-mag-border/50" />
                   <span className="text-[11px] font-mono text-mag-text-dim">38 km/h</span>
                   <div className="w-px h-3 border-mag-border/50" />
-                  <span className="text-[11px] font-mono text-emerald-400/50 hero-live-blink">● LIVE</span>
+                  <span className="text-[11px] font-mono text-emerald-400 hero-live-blink">● LIVE</span>
                   <div className="ml-auto flex items-center gap-1">
                     <Battery size={10} className="text-mag-text-muted" />
                     <span className="text-[11px] font-mono text-mag-text-muted">87%</span>
@@ -247,12 +247,12 @@ export function Hero({ authed }: { authed: boolean }) {
 
               {/* Floating chips */}
               <div className="absolute -bottom-3 left-4 sm:left-8 px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-landing/90 backdrop-blur-sm shadow-elevation-2 flex items-center gap-2 hero-chip-float" style={{ animationDelay: '0.8s' }}>
-                <ShieldCheck size={11} className="text-mag-primary-bright/70" />
+                <ShieldCheck size={11} className="text-mag-primary-bright" />
                 <span className="text-[11px] font-mono font-bold text-mag-text-dim">Recovery armed · 3 layers</span>
               </div>
 
               <div className="absolute -bottom-3 right-4 sm:right-8 px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-landing/90 backdrop-blur-sm shadow-elevation-2 flex items-center gap-2 hero-chip-float" style={{ animationDelay: '1s' }}>
-                <Zap size={11} className="text-mag-primary-bright/60" />
+                <Zap size={11} className="text-mag-primary-bright" />
                 <span className="text-[11px] font-mono font-bold text-mag-text-dim">3s GPS updates</span>
               </div>
             </div>

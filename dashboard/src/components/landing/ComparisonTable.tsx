@@ -55,7 +55,7 @@ export function ComparisonTable() {
               className="flex flex-col rounded-2xl border-mag-border bg-gradient-to-b from-mag-surface to-mag-bg p-6 hover:border-emerald-500/15 transition-all duration-400 group"
             >
               <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:bg-emerald-500/15 transition-all mb-4">
-                <Check size={16} className="text-emerald-400/70 group-hover:text-emerald-400 transition-colors" />
+                <Check size={16} className="text-emerald-400 group-hover:text-emerald-400 transition-colors" />
               </div>
               <div className="text-mag-text font-semibold text-sm group-hover:text-emerald-50 transition-colors">{item.title}</div>
               <div className="text-[12.5px] text-mag-text-muted leading-relaxed mt-2">{item.description}</div>

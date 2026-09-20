@@ -47,7 +47,7 @@ export function Security() {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
             <Lock size={10} className="text-emerald-400" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400/80">SECURITY</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">SECURITY</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Your phone. Your data.
@@ -84,19 +84,19 @@ export function Security() {
               className="absolute inset-6 rounded-full border border-dashed border-mag-border/50 animate-slow-spin"
               style={{ animationDirection: 'reverse', animationDuration: '18s' }}
             >
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-mag-text-muted/50" />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-mag-text-mag-text-muted" />
             </div>
 
             {/* Core shield */}
             <div className="absolute inset-16 rounded-full bg-gradient-to-b from-emerald-500/[0.06] to-transparent border border-emerald-500/10 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-16 h-16 text-emerald-400/70" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+              <svg viewBox="0 0 24 24" className="w-16 h-16 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <path d="M9 12l2 2 4-4" />
               </svg>
             </div>
 
             {/* Status chips */}
-            <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-full border border-emerald-500/20 bg-mag-landing text-[11px] font-mono font-bold text-emerald-400/80 shadow-elevation-2">
+            <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-full border border-emerald-500/20 bg-mag-landing text-[11px] font-mono font-bold text-emerald-400 shadow-elevation-2">
               2FA PROTECTED
             </div>
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-full border border-mag-border/50 bg-mag-landing text-[11px] font-mono font-bold text-mag-text-dim shadow-elevation-2">

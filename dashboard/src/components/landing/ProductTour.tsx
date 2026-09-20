@@ -243,7 +243,7 @@ export function ProductTour() {
                   <div
                     key={i}
                     className={`w-1.5 h-1.5 rounded-full transition-all ${
-                      i === activeStep ? 'bg-mag-text w-4' : 'bg-mag-text-muted/50'
+                      i === activeStep ? 'bg-mag-text w-4' : 'bg-mag-text-mag-text-muted'
                     }`}
                   />
                 ))}

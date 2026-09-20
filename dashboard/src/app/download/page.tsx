@@ -399,7 +399,7 @@ export default function DownloadPage() {
             </a>
 
             {ticketError && (
-              <p className="mt-4 text-[13px] text-amber-400/80">
+              <p className="mt-4 text-[13px] text-amber-400">
                 Download link unavailable — tap Download again for a fresh link.
               </p>
             )}
@@ -412,7 +412,7 @@ export default function DownloadPage() {
                 { icon: Zap, text: 'Source released per version' },
               ].map((item) => (
                 <div key={item.text} className="flex items-center gap-2">
-                  <item.icon size={12} className="text-emerald-400/60" />
+                  <item.icon size={12} className="text-emerald-400" />
                   <span className="text-mag-text-muted">{item.text}</span>
                 </div>
               ))}
@@ -473,7 +473,7 @@ export default function DownloadPage() {
               <div key={step.title} className="rounded-2xl border-mag-border bg-mag-surface mb-4 group cursor-default">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:border-emerald-500/30 transition-all duration-300">
-                    <step.icon size={18} className="text-emerald-400/70 group-hover:text-emerald-400 transition-colors" />
+                    <step.icon size={18} className="text-emerald-400 group-hover:text-emerald-400 transition-colors" />
                   </div>
                   <div>
                     <h3 className="text-mag-text font-bold text-[14px] tracking-tight">{step.title}</h3>
@@ -565,7 +565,7 @@ export default function DownloadPage() {
             ].map((card) => (
               <div key={card.title} className="rounded-2xl border-mag-border bg-mag-surface mb-4 group cursor-default">
                 <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4 group-hover:border-emerald-500/30 transition-all duration-300">
-                  <card.icon size={22} className="text-emerald-400/70" />
+                  <card.icon size={22} className="text-emerald-400" />
                 </div>
                 <div className="text-mag-text font-bold text-[15px] mb-2">{card.title}</div>
                 <div className="text-[13px] leading-relaxed text-mag-text-muted">{card.body}</div>
@@ -581,7 +581,7 @@ export default function DownloadPage() {
               <div>
                 <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">SHA-256 CHECKSUM — APK</div>
                 {checksum ? (
-                  <code className="text-[13px] font-mono text-emerald-400/70 break-all">{checksum.sha256}</code>
+                  <code className="text-[13px] font-mono text-emerald-400 break-all">{checksum.sha256}</code>
                 ) : (
                   <span className="text-[13px] font-mono text-mag-text-muted">Loading...</span>
                 )}
@@ -601,7 +601,7 @@ export default function DownloadPage() {
               <div className="min-w-0">
                 <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">SOURCE TARBALL — SHA-256 (open source, per release)</div>
                 {sourceChecksum ? (
-                  <code className="text-[13px] font-mono text-emerald-400/70 break-all">{sourceChecksum.sha256}</code>
+                  <code className="text-[13px] font-mono text-emerald-400 break-all">{sourceChecksum.sha256}</code>
                 ) : (
                   <span className="text-[13px] font-mono text-mag-text-muted">Loading...</span>
                 )}

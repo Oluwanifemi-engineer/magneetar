@@ -337,7 +337,7 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
               <div className="w-2 h-2 rounded-full bg-cyan-500" />
               <span className="font-mono text-[11px] text-mag-text-dim font-bold uppercase tracking-wider">YOU</span>
             </div>
-            <svg width="14" height="14" viewBox="0 0 16 16" className="text-mag-text-muted/50">
+            <svg width="14" height="14" viewBox="0 0 16 16" className="text-mag-text-muted">
               <path d="M1 8h14M8 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             <div className="flex items-center gap-2">
@@ -354,7 +354,7 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
               <line x1="12" y1="9" x2="12" y2="13"/>
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
-            <span className="font-mono text-[11px] text-amber-400/80 font-bold">
+            <span className="font-mono text-[11px] text-amber-400 font-bold">
               IP-derived (±{formatAccuracyMeters(userAccuracy!)}). Pin your spot for accuracy.
             </span>
           </div>
@@ -375,7 +375,7 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
           <div className="w-2 h-2 rounded-full bg-cyan-500 group-hover/y:scale-125 transition-transform" />
           <span className="font-mono text-[11px] text-mag-text-dim font-bold group-hover/y:text-mag-text transition-colors">YOU</span>
         </button>
-        <svg width="14" height="14" viewBox="0 0 16 16" className="text-mag-text-muted/50">
+        <svg width="14" height="14" viewBox="0 0 16 16" className="text-mag-text-muted">
           <path d="M1 8h14M8 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
         <button
@@ -392,7 +392,7 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
         </span>
         <span className="font-mono text-[11px] text-mag-text-muted font-bold">away</span>
         {!userPinned && userAccuracy != null && userAccuracy > USER_ACCURACY_DISTANCE_MAX && (
-          <span className="font-mono text-[11px] text-amber-400/70 font-bold">
+          <span className="font-mono text-[11px] text-amber-400 font-bold">
             ±{formatAccuracyMeters(userAccuracy)}
           </span>
         )}
@@ -838,7 +838,7 @@ export function MapView() {
             onClick={() => setFollowDevice(!followDevice)}
             className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
               followDevice
-                ? 'bg-emerald-500/15 text-emerald-400/80 border border-emerald-500/20'
+                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
                 : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
             }`}
             title={followDevice ? 'Stop following' : 'Follow device'}
@@ -892,7 +892,7 @@ export function MapView() {
             <button
               onClick={handleNavigate}
               disabled={navigating}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all bg-emerald-500/15 text-emerald-400/80 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-50"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-50"
               title="Navigate to device"
             >
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -922,7 +922,7 @@ export function MapView() {
               }}
               className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
                 showPathTracker
-                  ? 'bg-blue-500/15 text-blue-400/80 border border-blue-500/20'
+                  ? 'bg-blue-500/15 text-blue-400 border border-blue-500/20'
                   : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
               }`}
               title={showPathTracker ? 'Close replay' : 'Replay trail'}

@@ -126,7 +126,7 @@ export function SentinelRing({ score, threatLevel, anomalies = [] }: SentinelRin
       {/* Anomalies List */}
       {anomalies.length > 0 && (
         <div className="mt-4 w-full max-w-[200px]">
-          <div className="text-[11px] font-mono text-mag-text-dim/60 uppercase tracking-wider mb-1.5 font-bold">
+          <div className="text-[11px] font-mono text-mag-text-dim uppercase tracking-wider mb-1.5 font-bold">
             Anomalies Detected
           </div>
           <div className="space-y-1">

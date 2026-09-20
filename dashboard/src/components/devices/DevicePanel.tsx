@@ -421,7 +421,7 @@ export function DevicePanel() {
                   </MagButton>
                   {shareError && <div className="text-[11px] font-mono text-red-400">{shareError}</div>}
                   {shareMsg && (
-                    <div className="flex items-start gap-1.5 text-[11px] font-mono text-emerald-400/70 leading-relaxed">
+                    <div className="flex items-start gap-1.5 text-[11px] font-mono text-emerald-400 leading-relaxed">
                       <ShieldCheck size={11} className="shrink-0 mt-0.5" />
                       {shareMsg}
                     </div>

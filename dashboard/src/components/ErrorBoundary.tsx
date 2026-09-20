@@ -106,7 +106,7 @@ function DefaultErrorFallback({ error }: { error: Error | null }) {
       </p>
 
       {process.env.NODE_ENV === "development" && error && (
-        <pre className="text-xs text-left bg-mag-surface/40 p-4 rounded-lg mb-6 max-w-2xl overflow-auto border border-mag-border text-red-400/80">
+        <pre className="text-xs text-left bg-mag-surface/40 p-4 rounded-lg mb-6 max-w-2xl overflow-auto border border-mag-border text-red-400">
           {error.message}
           {error.stack && `\n\n${error.stack}`}
         </pre>

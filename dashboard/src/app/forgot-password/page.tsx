@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
 
   const inputClass =
     'w-full pl-10 pr-4 py-3 bg-mag-surface border-mag-border rounded-xl text-mag-text text-sm ' +
-    'placeholder:text-mag-text-muted/40 focus:outline-none focus:border-emerald-500/50 focus:bg-mag-surface-raised ' +
+    'placeholder:text-mag-text-muted focus:outline-none focus:border-emerald-500/50 focus:bg-mag-surface-raised ' +
     'focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200';
 
   return (
@@ -127,7 +127,7 @@ export default function ForgotPasswordPage() {
                   {error && (
                     <div
                       key={error}
-                      className="flex items-center gap-3 text-red-400/90 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake"
+                      className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake"
                       role="alert"
                     >
                       <span>{error}</span>

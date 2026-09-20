@@ -51,9 +51,9 @@ function ScreenshotFrame({ src, alt }: { src: string; alt: string }) {
       {/* Window chrome — deliberately plain, no fake controls */}
       <div className="flex items-center gap-2 px-3 py-2 bg-mag-landing-chrome border-b border-mag-border/50">
         <div className="flex gap-1.5" aria-hidden="true">
-          <div className="w-2.5 h-2.5 rounded-full bg-mag-text-muted/30" />
-          <div className="w-2.5 h-2.5 rounded-full bg-mag-text-muted/30" />
-          <div className="w-2.5 h-2.5 rounded-full bg-mag-text-muted/30" />
+          <div className="w-2.5 h-2.5 rounded-full bg-mag-text-mag-text-muted" />
+          <div className="w-2.5 h-2.5 rounded-full bg-mag-text-mag-text-muted" />
+          <div className="w-2.5 h-2.5 rounded-full bg-mag-text-mag-text-muted" />
         </div>
         <span className="mx-auto px-3 py-0.5 rounded-md bg-mag-surface text-[11px] font-mono text-mag-text-dim">
           magneetar.me/dashboard
@@ -154,7 +154,7 @@ export function ProductShowcase() {
                       <p className="text-xs text-mag-text-muted mt-0.5 leading-relaxed">{s.description}</p>
                     )}
                   </div>
-                  {i === activeTab && <ChevronRight size={14} className="text-emerald-400/50 shrink-0" />}
+                  {i === activeTab && <ChevronRight size={14} className="text-emerald-400 shrink-0" />}
                 </div>
               </button>
             ))}

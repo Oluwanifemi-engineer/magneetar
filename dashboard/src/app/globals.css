@@ -145,9 +145,9 @@
   .mag-badge {
     @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[11px] font-mono font-bold uppercase tracking-wider;
   }
-  .mag-badge-secure   { @apply mag-badge border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-400/80; }
-  .mag-badge-elevated { @apply mag-badge border-amber-500/25 bg-amber-500/[0.08] text-amber-400/80; }
-  .mag-badge-danger   { @apply mag-badge border-red-500/25 bg-red-500/[0.08] text-red-400/80; }
+  .mag-badge-secure   { @apply mag-badge border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-400; }
+  .mag-badge-elevated { @apply mag-badge border-amber-500/25 bg-amber-500/[0.08] text-amber-400; }
+  .mag-badge-danger   { @apply mag-badge border-red-500/25 bg-red-500/[0.08] text-red-400; }
   .mag-badge-muted    { @apply mag-badge border-mag-border/50 bg-mag-surface text-mag-text-muted; }
 
   /* Stat card — KPI tile (battery, speed, accuracy, last seen, etc.) */
@@ -247,12 +247,12 @@
 
   /* Form field — consistent input chrome across dashboard forms */
   .mag-field {
-    @apply w-full rounded-lg px-3 py-2 text-[11px] font-mono text-mag-text placeholder:text-mag-text-muted/40 focus:outline-none transition-colors;
+    @apply w-full rounded-lg px-3 py-2 text-[11px] font-mono text-mag-text placeholder:text-mag-text-muted focus:outline-none transition-colors;
     background: rgba(31,41,55,0.4);
     border: 1px solid rgba(31,41,55,0.6);
   }
   .mag-field-strong {
-    @apply w-full rounded-lg px-3 py-2 text-sm font-mono text-mag-text placeholder:text-mag-text-muted/40 focus:outline-none transition-colors;
+    @apply w-full rounded-lg px-3 py-2 text-sm font-mono text-mag-text placeholder:text-mag-text-muted focus:outline-none transition-colors;
     background: rgba(31,41,55,0.4);
     border: 1px solid rgba(31,41,55,0.6);
   }

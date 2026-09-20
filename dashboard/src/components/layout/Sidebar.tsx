@@ -209,7 +209,7 @@ export function Sidebar() {
                     'w-1.5 h-1.5 rounded-full transition-all duration-300',
                     isConnected ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse' : 'bg-mag-surface-raised'
                   )} />
-                  <span className="text-[11px] font-mono text-emerald-400/70 tracking-wider font-bold uppercase">
+                  <span className="text-[11px] font-mono text-emerald-400 tracking-wider font-bold uppercase">
                     {isConnected ? 'LIVE' : 'OFFLINE'}
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export function Sidebar() {
                 </div>
                 {isAdmin && (
                   <div className="px-1.5 py-0.5 rounded bg-amber-500/[0.08] border border-amber-500/15">
-                    <span className="text-[11px] font-mono text-amber-400/70 tracking-wider font-bold uppercase">ADMIN</span>
+                    <span className="text-[11px] font-mono text-amber-400 tracking-wider font-bold uppercase">ADMIN</span>
                   </div>
                 )}
               </div>
@@ -238,7 +238,7 @@ export function Sidebar() {
               {isAdmin && (
                 <Link
                   href="/admin"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all hover:bg-amber-500/10 text-amber-400/70 hover:text-amber-300 border border-amber-500/15 hover:border-amber-500/30"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all hover:bg-amber-500/10 text-amber-400 hover:text-amber-300 border border-amber-500/15 hover:border-amber-500/30"
                   title="Admin Panel"
                 >
                   <Shield size={9} />
@@ -266,7 +266,7 @@ export function Sidebar() {
                   </div>
                   <div className="text-right">
                     <div className="flex items-center gap-1.5 justify-end">
-                      <Wifi size={10} className="text-emerald-400/60" />
+                      <Wifi size={10} className="text-emerald-400" />
                       <span className="font-mono text-sm font-bold text-emerald-400 tabular-nums">{stats.active_devices}</span>
                     </div>
                     <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider mt-0.5">Active</div>
@@ -319,7 +319,7 @@ export function Sidebar() {
                       <div className="text-[11px] font-mono text-mag-text-muted">{c.member_count || 0} members</div>
                     </div>
                     {c.my_role === 'admin' && (
-                      <span className="text-[11px] font-mono font-bold text-emerald-400/50">ADMIN</span>
+                      <span className="text-[11px] font-mono font-bold text-emerald-400">ADMIN</span>
                     )}
                   </div>
                 ))}
@@ -328,13 +328,13 @@ export function Sidebar() {
             <div className="flex gap-1">
               <button
                 onClick={() => { setShowCircleModal('create'); setCircleError(''); }}
-                className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400/70 hover:text-emerald-300 hover:bg-emerald-500/10 border border-emerald-500/15 hover:border-emerald-500/30 transition-all"
+                className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 border border-emerald-500/15 hover:border-emerald-500/30 transition-all"
               >
                 + Create
               </button>
               <button
                 onClick={() => { setShowCircleModal('join'); setCircleError(''); }}
-                className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-blue-400/70 hover:text-blue-300 hover:bg-blue-500/10 border border-blue-500/15 hover:border-blue-500/30 transition-all"
+                className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 border border-blue-500/15 hover:border-blue-500/30 transition-all"
               >
                 Join
               </button>
@@ -348,7 +348,7 @@ export function Sidebar() {
               <span className="text-[11px] font-mono text-mag-text-2 uppercase tracking-[0.2em] font-bold">Devices</span>
               <span className="ml-auto flex items-center gap-2 text-[11px] font-mono font-bold tabular-nums">
                 {archivedDevices.length > 0 && (
-                  <span className="text-amber-400/70">{archivedDevices.length} archived</span>
+                  <span className="text-amber-400">{archivedDevices.length} archived</span>
                 )}
                 <span className="text-mag-text-2">{activeDevices.length}</span>
               </span>
@@ -356,7 +356,7 @@ export function Sidebar() {
                 onClick={() => setShowClaimModal(true)}
                 title="Link a device"
                 aria-label="Link a device"
-                className="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400/70 hover:text-emerald-300 hover:bg-emerald-500/10 border border-emerald-500/15 hover:border-emerald-500/30 transition-all"
+                className="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 border border-emerald-500/15 hover:border-emerald-500/30 transition-all"
               >
                 <Link2 size={9} />
                 Link
@@ -416,7 +416,7 @@ export function Sidebar() {
                       </span>
                       <div className="flex items-center gap-1.5">
                         {archived && (
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border border-amber-500/15 text-amber-400/70 bg-amber-500/[0.06] shrink-0">
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border border-amber-500/15 text-amber-400 bg-amber-500/[0.06] shrink-0">
                             Archived
                           </span>
                         )}
@@ -425,9 +425,9 @@ export function Sidebar() {
                             className={cn(
                               'text-[11px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0',
                               device.access_role === 'admin'
-                                ? 'border-emerald-500/25 text-emerald-400/70 bg-emerald-500/[0.08]'
+                                ? 'border-emerald-500/25 text-emerald-400 bg-emerald-500/[0.08]'
                                 : device.access_role === 'viewer'
-                                  ? 'border-blue-500/25 text-blue-400/70 bg-blue-500/[0.08]'
+                                  ? 'border-blue-500/25 text-blue-400 bg-blue-500/[0.08]'
                                   : 'border-mag-border text-mag-text-muted bg-mag-surface-raised'
                             )}
                             title={`Shared access — ${device.access_role} role`}
@@ -484,7 +484,7 @@ export function Sidebar() {
           {/* Sidebar Footer */}
           <div className="px-4 py-2 border-t border-mag-border flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-1 text-[11px] font-mono font-bold text-emerald-400/70">
+              <span className="flex items-center gap-1 text-[11px] font-mono font-bold text-emerald-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 {onlineCount} online
               </span>

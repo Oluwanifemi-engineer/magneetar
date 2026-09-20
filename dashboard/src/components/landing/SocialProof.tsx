@@ -60,7 +60,7 @@ export function SocialProof() {
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
             <ShieldCheck size={10} className="text-emerald-400" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400/80">WHY MAGNEETAR</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">WHY MAGNEETAR</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
             Why people trust Magneetar.
@@ -74,7 +74,7 @@ export function SocialProof() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-14">
           {VERIFIABLE_CLAIMS.map((item) => (
             <div key={item.label} className="text-center py-6 rounded-xl bg-gradient-to-b from-mag-surface to-mag-bg border-mag-border hover:border-emerald-500/10 transition-all duration-300 group">
-              <item.icon size={18} className="text-mag-text-muted mx-auto mb-3 group-hover:text-emerald-400/60 transition-colors" />
+              <item.icon size={18} className="text-mag-text-muted mx-auto mb-3 group-hover:text-emerald-400 transition-colors" />
               <div className="text-2xl font-extrabold text-mag-text font-mono tabular-nums">{item.metric}</div>
               <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider mt-1.5 font-semibold">{item.label}</div>
               <div className="text-[11px] text-mag-text-muted mt-1.5 leading-relaxed">{item.detail}</div>
@@ -87,7 +87,7 @@ export function SocialProof() {
           {ARCHITECTURE_FACTS.map((fact) => (
             <div key={fact.title} className="flex items-start gap-4 rounded-2xl border-mag-border bg-gradient-to-b from-mag-surface to-mag-bg p-6 hover:border-emerald-500/15 transition-all duration-400 group">
               <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:bg-emerald-500/15 transition-all">
-                <fact.icon size={16} className="text-emerald-400/70 group-hover:text-emerald-400 transition-colors" />
+                <fact.icon size={16} className="text-emerald-400 group-hover:text-emerald-400 transition-colors" />
               </div>
               <div>
                 <div className="text-mag-text font-semibold text-sm">{fact.title}</div>
@@ -101,7 +101,7 @@ export function SocialProof() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-[11px] font-mono text-mag-text-muted">
           <span>BUILT IN NIGERIA · FOR NIGERIA</span>
           <span className="w-1 h-1 rounded-full bg-emerald-500/30" />
-          <span className="text-emerald-400/60">FREE TO START · NO CREDIT CARD</span>
+          <span className="text-emerald-400">FREE TO START · NO CREDIT CARD</span>
         </div>
       </div>
     </section>

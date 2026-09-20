@@ -49,7 +49,7 @@ export function Provenance() {
               <div className="absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-emerald-500/0 to-transparent group-hover:via-emerald-500/30 transition-all duration-500" />
 
               <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-5 group-hover:bg-emerald-500/15 transition-all">
-                <point.icon size={17} className="text-emerald-400/70 group-hover:text-emerald-400 transition-colors" />
+                <point.icon size={17} className="text-emerald-400 group-hover:text-emerald-400 transition-colors" />
               </div>
               <div className="text-mag-text font-semibold text-sm">{point.title}</div>
               <div className="text-[12.5px] text-mag-text-muted leading-relaxed mt-2">{point.description}</div>

@@ -98,7 +98,7 @@ export function Pricing({ authed }: { authed: boolean }) {
         <div className="max-w-2xl mx-auto text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-5">
             <Crown size={12} className="text-emerald-400" />
-            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400/80">PRICING</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">PRICING</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Protection that scales with
@@ -172,12 +172,12 @@ export function Pricing({ authed }: { authed: boolean }) {
                 <div className="mt-3 flex items-baseline gap-1.5">
                   <span className="text-3xl font-display font-extrabold tracking-tight text-white">{displayPrice}</span>
                   {displayPrice !== 'Custom' && displayPrice !== '₦0' && (
-                    <span className={`text-[11px] font-mono font-semibold ${tier.bestValue ? 'text-emerald-400/60' : 'text-mag-text-muted'}`}>
+                    <span className={`text-[11px] font-mono font-semibold ${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'}`}>
                       {isYearly ? '/YEAR' : '/MO'}
                     </span>
                   )}
                 </div>
-                <div className={`text-[11px] font-mono mt-1 ${tier.bestValue ? 'text-emerald-400/40' : 'text-mag-text-muted'}`}>{displayPeriod}</div>
+                <div className={`text-[11px] font-mono mt-1 ${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'}`}>{displayPeriod}</div>
 
                 <div className={`mt-4 inline-flex self-start px-2.5 py-1 rounded-md border text-[11px] font-mono font-bold tracking-wider ${
                   tier.bestValue ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400' : 'border-mag-border/50 bg-mag-surface text-mag-text-muted'
@@ -190,7 +190,7 @@ export function Pricing({ authed }: { authed: boolean }) {
                 <ul className="mt-5 space-y-2.5 flex-1">
                   {tier.features.map((f) => (
                     <li key={f} className={`flex gap-2.5 text-[12px] leading-relaxed ${tier.bestValue ? 'text-mag-text-dim' : 'text-mag-text-muted'}`}>
-                      <Check size={13} className={`${tier.bestValue ? 'text-emerald-400/60' : 'text-mag-text-muted'} mt-0.5 shrink-0`} />
+                      <Check size={13} className={`${tier.bestValue ? 'text-emerald-400' : 'text-mag-text-muted'} mt-0.5 shrink-0`} />
                       <span>{f}</span>
                     </li>
                   ))}

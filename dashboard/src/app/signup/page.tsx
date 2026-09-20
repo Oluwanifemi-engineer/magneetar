@@ -91,7 +91,7 @@ export default function SignupPage() {
 
   const inputClass =
     'w-full pl-10 pr-4 py-3 bg-mag-surface border-mag-border rounded-xl text-mag-text text-sm ' +
-    'placeholder:text-mag-text-muted/40 focus:outline-none focus:border-emerald-500/50 focus:bg-mag-surface-raised ' +
+    'placeholder:text-mag-text-muted focus:outline-none focus:border-mag-primary-bright focus:bg-mag-surface-raised ' +
     'focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200';
 
   return (
@@ -202,7 +202,7 @@ export default function SignupPage() {
                     {/* Display name */}
                     <div className="space-y-1.5">
                       <label htmlFor="signup-name" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
-                        Display Name <span className="text-mag-text-muted/60 normal-case">(optional)</span>
+                        Display Name <span className="text-mag-text-muted normal-case">(optional)</span>
                       </label>
                       <div className="relative">
                         <User size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
@@ -289,7 +289,7 @@ export default function SignupPage() {
                     {error && (
                       <div
                         key={error}
-                        className="flex items-center gap-3 text-red-400/90 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake"
+                        className="flex items-center gap-3 text-red-400 text-[12px] font-mono bg-red-500/[0.06] border border-red-500/15 rounded-xl px-4 py-3 animate-shake"
                         role="alert"
                       >
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="shrink-0" aria-hidden="true">
@@ -340,9 +340,9 @@ export default function SignupPage() {
                 { icon: ShieldCheck, label: 'RATE-LIMITED' },
                 { icon: Mail, label: 'AUDITED' },
               ].map((item) => (
-                <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted/60">
+                <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted">
                   <item.icon size={10} />
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted/60">{item.label}</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted">{item.label}</span>
                 </div>
               ))}
             </div>

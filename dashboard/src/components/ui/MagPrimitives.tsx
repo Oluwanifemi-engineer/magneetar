@@ -131,10 +131,10 @@ export const MagInput = forwardRef<HTMLInputElement, MagInputProps>(
           {...props}
         />
         {hint && !error && (
-          <p className="text-[11px] font-mono text-mag-text-muted/60 leading-relaxed">{hint}</p>
+          <p className="text-[11px] font-mono text-mag-text-muted leading-relaxed">{hint}</p>
         )}
         {error && typeof error === 'string' && (
-          <p className="text-[11px] font-mono text-red-400/80 leading-relaxed">{error}</p>
+          <p className="text-[11px] font-mono text-red-400 leading-relaxed">{error}</p>
         )}
       </div>
     );
@@ -179,7 +179,7 @@ export const MagSelect = forwardRef<HTMLSelectElement, MagSelectProps>(
             </option>
           ))}
         </select>
-        {error && <p className="text-[11px] font-mono text-red-400/80 leading-relaxed">{error}</p>}
+        {error && <p className="text-[11px] font-mono text-red-400 leading-relaxed">{error}</p>}
       </div>
     );
   },

@@ -10,7 +10,7 @@ export function OurStory() {
       <div className="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 mb-8">
           <Heart size={10} className="text-emerald-400" />
-          <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400/80">OUR STORY</span>
+          <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-emerald-400">OUR STORY</span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
@@ -41,7 +41,7 @@ export function OurStory() {
         <div className="mt-14 grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
           <div className="flex flex-col items-center text-center">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4">
-              <GraduationCap size={20} className="text-emerald-400/70" />
+              <GraduationCap size={20} className="text-emerald-400" />
             </div>
             <div className="text-white font-semibold text-sm">Built by students</div>
             <div className="text-[12px] text-mag-text-muted mt-1 leading-relaxed">
@@ -51,7 +51,7 @@ export function OurStory() {
 
           <div className="flex flex-col items-center text-center">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4">
-              <Shield size={20} className="text-emerald-400/70" />
+              <Shield size={20} className="text-emerald-400" />
             </div>
             <div className="text-white font-semibold text-sm">Built for real failure</div>
             <div className="text-[12px] text-mag-text-muted mt-1 leading-relaxed">
@@ -61,7 +61,7 @@ export function OurStory() {
 
           <div className="flex flex-col items-center text-center">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4">
-              <Heart size={20} className="text-emerald-400/70" />
+              <Heart size={20} className="text-emerald-400" />
             </div>
             <div className="text-white font-semibold text-sm">Free to start</div>
             <div className="text-[12px] text-mag-text-muted mt-1 leading-relaxed">

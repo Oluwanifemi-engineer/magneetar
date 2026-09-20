@@ -70,9 +70,9 @@ export function SentinelPanel() {
           <span className={cn(
             'text-[11px] font-mono font-bold uppercase tracking-[0.2em]',
             isStolen ? 'text-red-400' :
-            isHighRisk ? 'text-red-400/70' :
-            isElevated ? 'text-amber-400/70' :
-            'text-emerald-400/70'
+            isHighRisk ? 'text-red-400' :
+            isElevated ? 'text-amber-400' :
+            'text-emerald-400'
           )}>
             {isStolen ? 'STOLEN' : sentinelLabel(score)}
           </span>
@@ -82,7 +82,7 @@ export function SentinelPanel() {
         <div className={cn(
           'font-mono text-5xl font-bold tabular-nums leading-none mb-2',
           isStolen ? 'text-red-400' :
-          isHighRisk ? 'text-red-400/80' :
+          isHighRisk ? 'text-red-400' :
           isElevated ? 'text-amber-400' :
           'text-emerald-400'
         )}>
@@ -119,7 +119,7 @@ export function SentinelPanel() {
         ].map((stat) => (
           <div key={stat.label} className="mag-stat-tile">
             <div className="mag-stat flex items-center gap-1.5 mb-1.5">
-              <stat.icon size={10} className="text-mag-text-muted/50" />
+              <stat.icon size={10} className="text-mag-text-muted" />
               <span className="mag-stat-label">{stat.label}</span>
             </div>
             <span className="mag-stat-value">

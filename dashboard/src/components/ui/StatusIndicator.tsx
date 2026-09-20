@@ -21,7 +21,7 @@ export function StatusIndicator({ isOnline, signal, lastSeen, className }: Statu
     strong: 'bg-mag-primary',
     medium: 'bg-mag-primary',
     weak: 'bg-mag-warning',
-    none: 'bg-mag-text-dim/40',
+    none: 'bg-mag-text-mag-text-dim',
   };
 
   const bars = signalBars[signal];
@@ -46,13 +46,13 @@ export function StatusIndicator({ isOnline, signal, lastSeen, className }: Statu
       {/* Status dot */}
       <div className={cn(
         'w-1.5 h-1.5 rounded-full transition-colors duration-300',
-        isOnline ? 'bg-mag-primary shadow-[0_0_6px_rgba(34,197,94,0.4)]' : 'bg-mag-text-dim/30'
+        isOnline ? 'bg-mag-primary shadow-[0_0_6px_rgba(34,197,94,0.4)]' : 'bg-mag-text-mag-text-dim'
       )} />
 
       {/* Status text */}
       <span className={cn(
         'text-[11px] font-mono font-bold uppercase tracking-wider',
-        isOnline ? 'text-mag-primary/80' : 'text-mag-text-dim/50'
+        isOnline ? 'text-mag-primary-bright' : 'text-mag-text-dim'
       )}>
         {isOnline ? 'ONLINE' : 'OFFLINE'}
       </span>
