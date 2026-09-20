@@ -67,6 +67,13 @@ dashboard/dist/
 dashboard/public/*.html
 dashboard/public/*.txt
 
+# Playwright output — `test-results/` from the default outputDir and
+# `playwright-report/` from the html reporter in dashboard/playwright.config.ts.
+# Both are written by `npm run test:e2e` / `npm run check:design-system`;
+# CI uploads the report as an artifact on failure, so neither belongs in git.
+dashboard/test-results/
+dashboard/playwright-report/
+
 # ── Large Binaries ────────────────────────────────────────────────────────────
 *.deb
 *.rpm
