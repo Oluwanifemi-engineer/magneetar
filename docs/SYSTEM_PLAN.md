@@ -53,22 +53,33 @@ Ingress for `magneetar.me` / `app.magneetar.me` is a **Cloudflare Tunnel**
 | Real capture assets | All four `*.webp` return `200` with correct byte sizes on `magneetar.me` |
 | Android build | `applicationId com.magneetar.app`, `versionCode 17`, flavors `sideload` + `play` |
 | Android icon assets | Adaptive icon background/monochrome layers + legacy PNGs on-brand; resource compile passes |
+| New-user journey | `/signup` driven through the real UI lands on `/dashboard`, and the session survives a reload (Playwright, 16 s) |
+| Returning-user journey | `/login` driven through the real UI lands on `/dashboard` |
 
 ### 1.3 Known defects and false claims
 
-Ordered by severity. Every row is grounded in a command run on 2026-09-20.
+Ordered by severity. Every row is grounded in a command or measurement run on 2026-09-20.
+Defect numbers were renumbered into strict severity order during the visual audit of
+2026-09-20; earlier references to D1/D2 map to the same two critical defects.
 
 | # | Severity | Defect | Evidence |
 |---|---|---|---|
 | D1 | **Critical** | The production website runs on the owner's personal workstation. Sleep, reboot, or a `docker` restart takes `magneetar.me` down. | `docker ps` → `magneetar-dashboard` local, behind local `magneetar-tunnel` |
 | D2 | **Critical** | CI deploy is dead: `.github/workflows/deploy.yml` requires `secrets.PRODUCTION_HOST`, which is unset, so it prints a warning and **skips**. Every push to `main` is a no-op for the website. | Workflow source + no deploy triggered on the last push |
-| D3 | **High** | No email provider is configured in production, so `forgot-password`, `reset-password`, and `verify-email` cannot complete. `docs/roadmap.md` claims *"Resend provider — reset/verify links finally reach users"*. | No `RESEND*`/`SMTP*`/`MAIL*` vars on the Railway service |
-| D4 | **High** | The password-reset path being dead means a forgotten password has **no** self-serve remedy, and there is **no** change-password endpoint in the API. | No `change-password` route in `server/`; no `RESEND` config |
-| D5 | **High** | Secrets hygiene: a Neon connection string was exposed to scrollback during the migration and Neon itself is quota-dead but not deleted. | Neon `InsufficientResourcesError` (compute quota exceeded) |
-| D6 | **Medium** | Railway hosts a **second, empty** Postgres service (`Postgres-yZf-`) plus a volume, consuming the project's 3-volume limit. | `railway` volume listing |
-| D7 | **Medium** | `docs/roadmap.md` reports test counts (558/211) and feature states (Guardian mesh "live") that no longer match reality (671 backend / 209 dashboard; mesh has no opt-in flow and is labelled off in-product). | Suite runs this session; mesh route inspection |
-| D8 | **Medium** | Two competing ADR directories exist: `docs/adr/` (10 files) and `docs/adrs/` (1 file, `ADR-0001-database-choice.md`), which contradicts `docs/adr/0001-sqlite-as-primary-database.md`. Three ADR files are zero bytes. | Directory listings |
-| D9 | **Low** | Dead/stale config: tunnel rule for `api.magneetar.me`; six overlapping deploy scripts; local `magneetar-server` pinned at 1.4.4. | `deploy/cloudflared/config.yml`; `scripts/deploy-*.sh` |
+| D3 | **Critical** | The landing page's four product tabs show **one** screenshot plus the **same image three times**, and the distinct one is 96.7 % bright on a `#030712` background. Shipped 2026-09-20 (`e856982`) after verifying file sizes and HTTP 200s rather than image content. | Pairwise pixel diffs of `public/screenshots/*.webp`: `evidence`/`remote`/`theft` differ by 0.5–0.9/255. `command-center.webp` mean luminance 208/255 |
+| D4 | **High** | The source capture set is untrustworthy: **five of the seven** "distinct" desktop captures are pixel-identical, because the tab was never actually switched during capture. | Pairwise diffs on `dashboard/design/stitch/captures/`: `03-desktop-sentinel` vs `04-desktop-{commands,evidence,location,zones}` all < 1.0/255 |
+| D5 | **High** | No email provider is configured in production, so `forgot-password`, `reset-password`, and `verify-email` cannot complete. `docs/roadmap.md` claims *"Resend provider — reset/verify links finally reach users"*. | No `RESEND*`/`SMTP*`/`MAIL*` vars on the Railway service |
+| D6 | **High** | The password-reset path being dead means a forgotten password has **no** self-serve remedy, and there is **no** change-password endpoint in the API. | No `change-password` route in `server/`; no `RESEND` config |
+| D7 | **High** | Secrets hygiene: a Neon connection string was exposed to scrollback during the migration and Neon itself is quota-dead but not deleted. | Neon `InsufficientResourcesError` (compute quota exceeded) |
+| D8 | **High** | A Content-Security-Policy violation blocks the Cloudflare Insights beacon on **every** page, so web analytics has never recorded anything. | Browser console on `/`, `/login`, `/dashboard`: `script-src` rejects `static.cloudflareinsights.com` |
+| D9 | **High** | The app pages are a separate design generation from the landing: the login page still carries `'EVIDENCE SEALED · TAMPER-EVIDENT'`, decorative `teal-500`/`cyan-500` glows that exist nowhere in the brand contract, a `text-[8px]` DEMO badge, and an emerald primary CTA. | `dashboard/src/app/login/page.tsx:34,145-147,196,369` |
+| D10 | **Medium** | Railway hosts a **second, empty** Postgres service (`Postgres-yZf-`) plus a volume, consuming the project's 3-volume limit. | `railway` volume listing |
+| D11 | **Medium** | `docs/roadmap.md` reports test counts (558/211) and feature states (Guardian mesh "live") that no longer match reality (671 backend / 209 dashboard; mesh has no opt-in flow and is labelled off in-product). | Suite runs this session; mesh route inspection |
+| D12 | **Medium** | Two competing ADR directories exist: `docs/adr/` (10 files) and `docs/adrs/` (1 file, `ADR-0001-database-choice.md`), which contradicts `docs/adr/0001-sqlite-as-primary-database.md`. Three ADR files are zero bytes. | Directory listings |
+| D13 | **Medium** | `/login`, `/signup`, and `/dashboard` all report the landing marketing title, because the app pages are client components with no metadata of their own. | `page.title()` captured per route during the Playwright audit |
+| D14 | **Medium** | A new user's dashboard opens behind a blocking "Install Magneetar — download the APK" modal, shown even in a desktop browser where installing an APK is impossible. | Visible-text capture of `/dashboard` after a real signup |
+| D15 | **Low** | Dead/stale config: tunnel rule for `api.magneetar.me`; six overlapping deploy scripts; local `magneetar-server` pinned at 1.4.4. | `deploy/cloudflared/config.yml`; `scripts/deploy-*.sh` |
+| D16 | **Low** | Micro-text survives in the app chrome (`10px: Menu`, `10px: Commands`, `8px: Devices`); the landing sweep covered `components/landing/` only. | Computed font sizes during the Playwright audit |
 
 ### 1.4 Explicitly UNVERIFIED — do not present as working
 
@@ -118,6 +129,10 @@ Users ─┬─ magneetar.me / app.magneetar.me
 4. **Fail closed.** Unprovisioned channels stay disabled rather than falling back to
    insecure defaults.
 5. **Nothing is "done" without an exit criterion.** "It compiles" is not evidence.
+6. **Verify content, not plumbing.** A file that is the right size, returns `200`, and has a
+   unique checksum can still contain the wrong picture. D3 shipped because `md5`, byte size,
+   and HTTP status all passed while the image itself was never compared to its neighbours.
+   Any claim of the form "this shows X" must be checked against X.
 
 ---
 
@@ -148,6 +163,10 @@ P0.3 must precede P0.4.
 | P1.5 | Verify monitoring fires | A deliberately induced error appears in the error tracker within minutes |
 | P1.6 | Reconcile the docs to reality | `roadmap.md` test counts and feature states corrected; `docs/adr` vs `docs/adrs` resolved; empty files removed or filled |
 | P1.7 | Root-cause the interference-shaped test failures | Full suite green with zero unexplained failures in a single run |
+| P1.8 | Re-capture the product screenshots: one genuinely distinct view per tab, in dark theme, from a device populated via `scripts/device_simulator.py` | Four captures, each visibly different, none of them a light UI dropped on a dark page |
+| P1.9 | Add an automated distinctness check for the showcase assets | A test fails if any two showcase images are visually identical, so D3 cannot recur |
+| P1.10 | Bring the app pages into the brand and truth pass | Login/signup/dashboard use the brand accent, no unqualified tamper-evident copy, no sub-11px chrome text |
+| P1.11 | Fix the CSP so analytics can record | Cloudflare Insights loads with no CSP violation on any page |
 
 **Exit criterion for the phase:** a stranger can read `docs/`, find one deploy procedure, and
 reproduce a working deployment.
@@ -228,6 +247,7 @@ on a Mac. Deliberately unspecified until P3 produces real-world data.
 | OD-2 | Confirm Cloudflare Pages as the home for the static dashboard | Owner | P0.3 |
 | OD-3 | Evidence media: Railway volume vs object storage (e.g. Cloudflare R2) | Owner | P1.4 |
 | OD-4 | Whether the local compose stack is retired entirely or kept as a dev environment | Owner | P1.1 |
+| OD-5 | Landing screenshot strategy: re-capture properly (P1.8) vs. reduce to the two genuinely distinct views and stop implying four features | Owner | P1.8 |
 
 ---
 
@@ -236,3 +256,4 @@ on a Mac. Deliberately unspecified until P3 produces real-world data.
 | Date | Change |
 |---|---|
 | 2026-09-20 | Created. §1 verified by direct inspection of Railway, the tunnel host, the production database, and public HTTP responses. |
+| 2026-09-20 | Visual audit against the live site (Playwright, desktop + mobile). Added D3, D4, D8, D9, D13, D14, D16; renumbered defects into severity order; added rule 6, P1.8–P1.11, and OD-5. The audit found no horizontal overflow, no broken images, and no navigation failure on any page — the defects above are content and consistency defects, not layout collapse. |
