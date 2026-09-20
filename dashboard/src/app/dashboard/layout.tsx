@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { useDevices } from '@/hooks/useDevices';
@@ -52,9 +53,7 @@ function PremiumLoadingScreen() {
           </div>
         </div>
         <div className="flex items-center justify-center gap-2 text-mag-text-muted text-[11px] font-mono font-bold">
-          <svg className="animate-spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
-          </svg>
+          <Loader2 size={12} className="animate-spin" aria-hidden="true" />
           {status}
         </div>
         <div className="mt-8 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-mag-border bg-mag-surface/40">

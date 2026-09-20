@@ -42,6 +42,18 @@ const SIZE_ALLOWLIST: Array<{ file: string; token: string; why: string }> = [
  */
 const ALPHA_TEXT_ALLOWLIST = ['text-white/70', 'text-white/85', 'text-mag-text-muted/10'];
 
+/**
+ * Illstrations, not UI icons. A hero mark rendered at 64px reads better with a
+ * thin stroke, so it may set its own — but the exception is named here with a
+ * reason rather than left implicit, and UI icons get no such licence.
+ */
+const STROKE_ALLOWLIST: Array<{ file: string; why: string }> = [
+  {
+    file: 'src/components/landing/Security.tsx',
+    why: 'hero shield illustration at 64px — a default 2px stroke reads as a blob at that size',
+  },
+];
+
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
     // These rules govern rendered UI. Test source is never shipped, and this
@@ -143,7 +155,10 @@ describe('Legibility floor', () => {
       lines.forEach((line, i) => {
         // A stroke override means this icon renders at a different weight than
         // every other icon on the page.
-        if (/strokeWidth=\{/.test(line)) offenders.push(`${rel}:${i + 1} strokeWidth override — "${line.trim().slice(0, 80)}"`);
+        const strokeAllowed = STROKE_ALLOWLIST.some((a) => a.file === rel);
+        if (/strokeWidth=\{/.test(line) && !strokeAllowed) {
+          offenders.push(`${rel}:${i + 1} strokeWidth override — "${line.trim().slice(0, 80)}"`);
+        }
         for (const lib of SECOND_ICON_LIBRARIES) {
           if (line.includes(`from '${lib}`)) offenders.push(`${rel}:${i + 1} second icon library: ${lib}`);
         }

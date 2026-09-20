@@ -1,6 +1,6 @@
 'use client';
 
-import { KeyRound, Lock, FileCheck2, Fingerprint, Globe } from 'lucide-react';
+import { KeyRound, Lock, FileCheck2, Fingerprint, Globe, ShieldCheck } from 'lucide-react';
 
 const SECURITY_POINTS = [
   {
@@ -84,15 +84,15 @@ export function Security() {
               className="absolute inset-6 rounded-full border border-dashed border-mag-border/50 animate-slow-spin"
               style={{ animationDirection: 'reverse', animationDuration: '18s' }}
             >
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-mag-text-mag-text-muted" />
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-mag-text-muted" />
             </div>
 
             {/* Core shield */}
             <div className="absolute inset-16 rounded-full bg-gradient-to-b from-emerald-500/[0.06] to-transparent border border-emerald-500/10 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-16 h-16 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
+              {/* Hero illustration: renders a deliberately thin stroke, which is
+                  the one documented exception to the icon stroke rule (see
+                  STROKE_ALLOWLIST in legibility.test.ts). */}
+              <ShieldCheck size={64} className="text-emerald-400" strokeWidth={1.2} aria-hidden="true" />
             </div>
 
             {/* Status chips */}

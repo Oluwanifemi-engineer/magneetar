@@ -111,7 +111,7 @@ const Popup = dynamic(() => import('react-leaflet').then(m => m.Popup), { ssr: f
 const Circle = dynamic(() => import('react-leaflet').then(m => m.Circle), { ssr: false });
 
 import { useMap } from 'react-leaflet';
-import { MapPin } from 'lucide-react';
+import { MapPin, AlertTriangle, Activity, Navigation, Play, Pause } from 'lucide-react';
 
 // ─── Professional SVG Map Icons ──────────────────────────────────────────────
 
@@ -349,11 +349,7 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
             <span className="font-mono text-[11px] text-mag-text-muted font-bold">away</span>
           </div>
           <div className="flex items-center gap-1.5 mt-2">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-amber-500 shrink-0">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-              <line x1="12" y1="9" x2="12" y2="13"/>
-              <line x1="12" y1="17" x2="12.01" y2="17"/>
-            </svg>
+            <AlertTriangle size={12} className="text-amber-500 shrink-0" aria-hidden="true" />
             <span className="font-mono text-[11px] text-amber-400 font-bold">
               IP-derived (±{formatAccuracyMeters(userAccuracy!)}). Pin your spot for accuracy.
             </span>
@@ -843,7 +839,7 @@ export function MapView() {
             }`}
             title={followDevice ? 'Stop following' : 'Follow device'}
           >
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r={followDevice ? '3' : '1'} />
             </svg>
             {followDevice ? 'Track' : 'Follow'}
@@ -859,9 +855,7 @@ export function MapView() {
             }`}
             title={showTrail ? 'Hide trail' : 'Show trail'}
           >
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M3 17l4-4 4 4 4-4 4 4"/>
-            </svg>
+            <Activity size={12} aria-hidden="true" />
             Trail
           </button>
 
@@ -875,7 +869,7 @@ export function MapView() {
             }`}
             title={showSatellite ? 'Map view' : 'Satellite view'}
           >
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               {showSatellite ? (
                 <><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></>
               ) : (
@@ -895,9 +889,7 @@ export function MapView() {
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-50"
               title="Navigate to device"
             >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M3 11l19-9-9 19-2-8-8-2z"/>
-              </svg>
+              <Navigation size={12} aria-hidden="true" />
               {navigating ? '...' : 'Nav'}
             </button>
           )}
@@ -927,9 +919,7 @@ export function MapView() {
               }`}
               title={showPathTracker ? 'Close replay' : 'Replay trail'}
             >
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polygon points="5 3 19 12 5 21 5 3"/>
-              </svg>
+              <Play size={12} aria-hidden="true" />
               {showPathTracker ? 'Close' : 'Replay'}
             </button>
           )}
@@ -946,13 +936,9 @@ export function MapView() {
               className="w-8 h-8 flex items-center justify-center rounded-lg bg-mag-surface-raised text-mag-text-dim hover:bg-mag-surface hover:text-mag-text transition-colors"
             >
               {pathPlaying ? (
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                  <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
-                </svg>
+                <Pause size={12} fill="currentColor" aria-hidden="true" />
               ) : (
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
+                <Play size={12} fill="currentColor" aria-hidden="true" />
               )}
             </button>
 

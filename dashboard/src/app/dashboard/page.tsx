@@ -23,7 +23,7 @@ import { cn, isOnline, deviceDisplayName, relativeTime } from '@/lib/utils';
 import {
   Shield, Terminal, MapPin, Fence, Camera,
   ClipboardList, Bug,
-  ChevronLeft, ChevronRight, Menu, Radio, X
+  ChevronLeft, ChevronRight, Menu, Radio, X, MoreVertical
 } from 'lucide-react';
 
 const PANEL_TABS = [
@@ -221,9 +221,7 @@ export default function DashboardPage() {
           {mobileMenuOpen ? (
             <X size={16} className="text-mag-text-dim" />
           ) : (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
-            </svg>
+            <MoreVertical size={14} className="text-mag-text-dim" aria-hidden="true" />
           )}
         </button>
 

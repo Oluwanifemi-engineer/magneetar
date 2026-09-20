@@ -69,8 +69,9 @@ export const RHYTHM = {
  *  12 → inline glyph beside 11px text    |  20 → prominent control
  *  14 → compact control                   |  24 → feature / modal mark
  *  16 → default (buttons, list rows)      |  32, 40 → hero and empty states
+ *  64 → hero illustration (not a UI icon)
  */
-export const ICON_SIZES = [12, 14, 16, 18, 20, 24, 32, 40] as const;
+export const ICON_SIZES = [12, 14, 16, 18, 20, 24, 32, 40, 64] as const;
 
 /** Lucide's own default. Any override is a drift signal — do not add one. */
 export const ICON_STROKE_WIDTH = 2;
