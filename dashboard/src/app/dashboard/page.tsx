@@ -171,10 +171,13 @@ export default function DashboardPage() {
   const [desktopMenuOpen, setDesktopMenuOpen] = useState(false);
   const isMobile = useIsMobile();
 
-  // Close the floating command menu when the sidebar opens (avoids overlap)
+  // Close the floating command menu when the sidebar opens (avoids overlap).
+  // desktopMenuOpen must be a dependency: the toggle is only rendered while the
+  // sidebar is closed, but the menu is collapsed whenever both are true, so the
+  // effect has to re-run when either one changes.
   useEffect(() => {
     if (sidebarOpen && desktopMenuOpen) setDesktopMenuOpen(false);
-  }, [sidebarOpen]);
+  }, [sidebarOpen, desktopMenuOpen]);
 
   const selectedDevice = devices.find(d => d.id === selectedDeviceId);
   const accessRole: 'owner' | 'admin' | 'viewer' | 'device_only' = selectedDevice?.access_role ?? 'owner';
@@ -281,7 +284,8 @@ export default function DashboardPage() {
       {/* ═══ Floating menu — positioned next to sidebar ═══ */}
       {!sidebarOpen && (
         <button
-          onClick={() => setDesktopMenuOpen(!desktopMenuOpen)}           className="hidden md:flex fixed top-4 left-[52px] z-[1500] h-10 px-3 items-center gap-2 rounded-xl mag-map-glass shadow-lg hover:bg-surface-hover hover:border-mag-border/50 transition-all group"
+          onClick={() => setDesktopMenuOpen(!desktopMenuOpen)}
+          className="hidden md:flex fixed top-4 left-[52px] z-[1500] h-10 px-3 items-center gap-2 rounded-xl mag-map-glass shadow-lg hover:bg-surface-hover hover:border-mag-border/50 transition-all group"
           aria-label="Open menu"
         >
           {desktopMenuOpen ? (
@@ -294,8 +298,6 @@ export default function DashboardPage() {
           )}
         </button>
       )}
-
-      {sidebarOpen && desktopMenuOpen && null}
 
       {/* ═══ Desktop feature dropdown ═══ */}
       {desktopMenuOpen && (
@@ -325,7 +327,8 @@ export default function DashboardPage() {
       {/* ═══ Right Panel Toggle — only visible when panel is closed ═══ */}
       {!rightPanelOpen && (
         <button
-          onClick={() => setRightPanelOpen(true)}           className="hidden md:flex fixed top-4 right-4 z-[1500] h-10 px-3 items-center gap-2 rounded-xl mag-map-glass shadow-lg hover:bg-surface-hover hover:border-mag-border/50 transition-all group"
+          onClick={() => setRightPanelOpen(true)}
+          className="hidden md:flex fixed top-4 right-4 z-[1500] h-10 px-3 items-center gap-2 rounded-xl mag-map-glass shadow-lg hover:bg-surface-hover hover:border-mag-border/50 transition-all group"
           aria-label="Open panel"
         >
           <Terminal size={14} className="text-mag-text-dim" />
@@ -360,7 +363,8 @@ export default function DashboardPage() {
                 </span>
               </div>
               <button
-                onClick={() => setRightPanelOpen(false)}                 className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-surface-hover transition-colors"
+                onClick={() => setRightPanelOpen(false)}
+                className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-surface-hover transition-colors"
                 aria-label="Close panel"
               >
                 <X size={14} className="text-mag-text-muted" />

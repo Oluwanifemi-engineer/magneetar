@@ -169,7 +169,8 @@ export function OnboardingFlow({
         {/* Skip link */}
         {!isLast && (
           <button
-            onClick={onSkip}              className="w-full py-3 text-mag-text-muted text-sm font-bold hover:text-mag-text transition-colors"
+            onClick={onSkip}
+            className="w-full py-3 text-mag-text-muted text-sm font-bold hover:text-mag-text transition-colors"
           >
             Skip for now
           </button>

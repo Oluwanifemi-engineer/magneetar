@@ -326,6 +326,16 @@ jobs:
           cd dashboard
           npx tsc --noEmit
 
+      - name: Lint
+        # BLOCKING on purpose, matching the flake8 gate in test-backend.
+        # `next lint` exits 0 even when it prints warnings, so `npm run lint`
+        # alone cannot fail a build — one real warning (a missing useEffect
+        # dependency in app/dashboard/page.tsx) sat in the tree unnoticed.
+        # --max-warnings=0 turns a warning into a failure.
+        run: |
+          cd dashboard
+          npm run lint -- --max-warnings=0
+
       - name: Run tests
         run: |
           cd dashboard

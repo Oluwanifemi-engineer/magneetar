@@ -104,7 +104,8 @@ export function PwaInstallPrompt() {
 
         {/* Close */}
         <button
-          onClick={handleDismiss}            className="text-mag-text-muted hover:text-mag-text-dim transition-colors shrink-0"
+          onClick={handleDismiss}
+          className="text-mag-text-muted hover:text-mag-text-dim transition-colors shrink-0"
           aria-label="Dismiss install prompt"
         >
           <X size={14} />
