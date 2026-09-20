@@ -371,8 +371,13 @@ export function Sidebar() {
             ) : devices.length === 0 ? (
               <div className="p-6 text-center">
                 <Smartphone size={20} className="mx-auto text-mag-text-muted mb-3" />
-                <div className="text-mag-text-dim text-sm font-bold">No devices registered.</div>
-                <div className="text-mag-text-muted text-[11px] font-mono mt-1">Connect to server first.</div>
+                {/* This branch only renders when isConnected is true, so the old
+                    "Connect to server first." told a connected user to do the one
+                    thing they had already done. Say what is actually left to do. */}
+                <div className="text-mag-text-dim text-sm font-bold">No devices linked yet.</div>
+                <div className="text-mag-text-muted text-[11px] font-mono mt-1">
+                  Install the app on a phone and link it to see it here.
+                </div>
               </div>
             ) : (
               [...activeDevices, ...archivedDevices]

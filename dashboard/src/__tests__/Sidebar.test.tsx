@@ -193,7 +193,10 @@ describe('Sidebar Component', () => {
     await act(async () => {
       render(<Sidebar />);
     });
-    expect(screen.getByText('No devices registered.')).toBeInTheDocument();
+    // The copy must not tell a connected user to connect to the server — this
+    // branch only renders when isConnected is true.
+    expect(screen.getByText('No devices linked yet.')).toBeInTheDocument();
+    expect(screen.queryByText(/Connect to server first/i)).not.toBeInTheDocument();
   });
 
   it('shows offline devices differently', async () => {
