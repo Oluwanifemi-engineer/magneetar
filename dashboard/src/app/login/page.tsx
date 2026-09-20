@@ -166,7 +166,7 @@ export default function LoginPage() {
               <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
               <div className="leading-none">
                 <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-                <div className="text-[8px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
               </div>
             </Link>
 
@@ -188,12 +188,12 @@ export default function LoginPage() {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-                <span className="ml-3 text-[9px] font-mono text-white/20 tracking-widest font-bold">
+                <span className="ml-3 text-[11px] font-mono text-mag-text-muted tracking-widest font-bold">
                   MAGNEETAR — COMMAND CENTER
                 </span>
                 <span className="ml-auto flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-mag-surface border-mag-border">
                   <Radar size={9} className="text-amber-400" />
-                  <span className="text-[8px] font-mono font-bold tracking-wider text-amber-400">DEMO</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-amber-400">DEMO</span>
                 </span>
               </div>
 
@@ -218,25 +218,25 @@ export default function LoginPage() {
                   </defs>
                 </svg>
                 <div className="absolute top-3 left-3 px-2.5 py-1.5 rounded-lg bg-mag-bg/80 border-mag-border/50 backdrop-blur-md">
-                  <span className="text-[9px] font-mono font-bold tracking-wider text-mag-text-dim">6.5244° N, 3.3792° E</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-dim">6.5244° N, 3.3792° E</span>
                 </div>
                 <div className="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-lg bg-mag-bg/80 border-mag-border/50 backdrop-blur-md flex items-center gap-1.5">
                   <MapPin size={10} className="text-mag-text-muted" />
-                  <span className="text-[9px] font-mono font-bold tracking-wider text-mag-text-dim">12 m · 38 km/h</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-dim">12 m · 38 km/h</span>
                 </div>
               </div>
 
               {/* Readouts */}
               <div className="grid grid-cols-3 gap-px bg-mag-surface border-t border-mag-border/50">
                 <div className="bg-mag-surface px-4 py-3">
-                  <div className="text-[8px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">THREAT</div>
+                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">THREAT</div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]" />
                     <span className="text-mag-text-dim text-sm font-bold font-mono">SAFE</span>
                   </div>
                 </div>
                 <div className="bg-mag-surface px-4 py-3">
-                  <div className="text-[8px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">SENTINEL</div>
+                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">SENTINEL</div>
                   <div className="flex items-center gap-2">
                     <span className="text-mag-text text-sm font-bold font-mono">12</span>
                     <div className="flex-1 h-1 rounded-full border-mag-border/50 overflow-hidden">
@@ -245,7 +245,7 @@ export default function LoginPage() {
                   </div>
                 </div>
                 <div className="bg-mag-surface px-4 py-3">
-                  <div className="text-[8px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">EVIDENCE</div>
+                  <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-1.5">EVIDENCE</div>
                   <div className="flex items-center gap-1.5">
                     <Camera size={12} className="text-mag-text-muted" />
                     <span className="text-mag-text-dim text-sm font-bold font-mono">3 files</span>
@@ -259,7 +259,7 @@ export default function LoginPage() {
                   {[0, 1].map((copy) => (
                     <div key={copy}>
                       {TICKER_LINES.map((line) => (
-                        <div key={`${copy}-${line}`} className="px-4 py-1 text-[9px] font-mono text-mag-text-muted tracking-wider whitespace-nowrap leading-[18px]">
+                        <div key={`${copy}-${line}`} className="px-4 py-1 text-[11px] font-mono text-mag-text-muted tracking-wider whitespace-nowrap leading-[18px]">
                           <span className="text-emerald-500/50 mr-1.5">▸</span>
                           {line}
                         </div>
@@ -276,13 +276,13 @@ export default function LoginPage() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
                 <span className="relative inline-flex rounded-full w-2 h-2 bg-emerald-500" />
               </span>
-              <span className="text-[10px] font-mono font-bold text-mag-text-dim">Galaxy S24 · Demo device</span>
+              <span className="text-[11px] font-mono font-bold text-mag-text-dim">Galaxy S24 · Demo device</span>
             </div>
             <div className="absolute -bottom-4 -left-3 sm:-left-6 px-3.5 py-2 rounded-xl border-mag-border/50 bg-mag-surface shadow-xl shadow-black/50 animate-float-slow flex items-center gap-2" style={{ animationDelay: '-2.5s' }}>
               <span className="w-4 h-4 rounded-full bg-emerald-500/[0.1] border border-emerald-500/20 flex items-center justify-center">
                 <Check size={9} className="text-emerald-400" />
               </span>
-              <span className="text-[10px] font-mono font-bold text-mag-text-dim">Recovery enabled</span>
+              <span className="text-[11px] font-mono font-bold text-mag-text-dim">Recovery enabled</span>
             </div>
           </div>
         </div>
@@ -295,7 +295,7 @@ export default function LoginPage() {
               <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
               <div className="leading-none">
                 <div className="text-mag-text text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-                <div className="text-[8px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
               </div>
             </Link>
 
@@ -306,7 +306,7 @@ export default function LoginPage() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
                   <span className="relative inline-flex rounded-full w-1.5 h-1.5 bg-emerald-500" />
                 </span>
-                <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">SECURE ACCESS</span>
+                <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">SECURE ACCESS</span>
               </div>
               <h2 className="text-2xl font-display font-extrabold tracking-tight text-mag-text">Welcome back</h2>
               <p className="mt-2 text-mag-text-muted text-sm">
@@ -329,18 +329,18 @@ export default function LoginPage() {
                       </div>
                       <div>
                         <h3 className="text-[15px] font-display font-extrabold tracking-tight text-mag-text">Two-factor authentication</h3>
-                        <div className="text-[10px] font-mono text-mag-text-muted font-bold mt-0.5">SECOND FACTOR REQUIRED</div>
+                        <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5">SECOND FACTOR REQUIRED</div>
                       </div>
                     </div>
                     <p className="text-[12px] text-mag-text-muted leading-relaxed mb-6">
                       Enter the 6-digit code from your authenticator app
-                      <span className="block mt-1 text-white/20 font-mono text-[10px]">for {email}</span>
+                      <span className="block mt-1 text-mag-text-muted font-mono text-[11px]">for {email}</span>
                     </p>
 
                     <form onSubmit={handleTwoFactorSubmit} noValidate>
                       <div className="space-y-4">
                         <div className="space-y-1.5">
-                          <label htmlFor="login-2fa-code" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                          <label htmlFor="login-2fa-code" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
                             Authenticator code
                           </label>
                           <input
@@ -413,9 +413,9 @@ export default function LoginPage() {
                         {mode === 'account' ? (
                           <>
                             <div className="space-y-1.5">
-                              <label htmlFor="login-email" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">Email</label>
+                              <label htmlFor="login-email" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">Email</label>
                               <div className="relative">
-                                <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/15 pointer-events-none" />
+                                <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                                 <input id="login-email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                                   placeholder="you@example.com" autoComplete="email" className={inputClass} />
                               </div>
@@ -423,8 +423,8 @@ export default function LoginPage() {
 
                             <div className="space-y-1.5">
                               <div className="flex items-center justify-between">
-                                <label htmlFor="login-password" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">Password</label>
-                                <Link href="/forgot-password" className="text-[10px] font-mono text-mag-text-muted hover:text-mag-text font-bold transition-colors">Forgot password?</Link>
+                                <label htmlFor="login-password" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">Password</label>
+                                <Link href="/forgot-password" className="text-[11px] font-mono text-mag-text-muted hover:text-mag-text font-bold transition-colors">Forgot password?</Link>
                               </div>
                               <div className="relative">
                                 <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
@@ -440,7 +440,7 @@ export default function LoginPage() {
                           </>
                         ) : (
                           <div className="space-y-1.5">
-                            <label htmlFor="api-key-input" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">API Key</label>
+                            <label htmlFor="api-key-input" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">API Key</label>
                             <div className="relative">
                               <KeyRound size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                               <input id="api-key-input" name="apiKey" type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)}
@@ -499,7 +499,7 @@ export default function LoginPage() {
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted/60">
                   <item.icon size={10} />
-                  <span className="text-[9px] font-mono font-bold tracking-wider text-mag-text-muted/60">{item.label}</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted/60">{item.label}</span>
                 </div>
               ))}
             </div>

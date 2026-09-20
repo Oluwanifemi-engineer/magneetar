@@ -113,7 +113,7 @@ export function SentinelRing({ score, threatLevel, anomalies = [] }: SentinelRin
 
       {/* Threat Level Badge */}
       <div
-        className="mt-2.5 px-3 py-1 rounded-lg font-mono text-[10px] font-bold uppercase tracking-widest"
+        className="mt-2.5 px-3 py-1 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest"
         style={{
           color: color,
           backgroundColor: getScoreBg(score),
@@ -126,14 +126,14 @@ export function SentinelRing({ score, threatLevel, anomalies = [] }: SentinelRin
       {/* Anomalies List */}
       {anomalies.length > 0 && (
         <div className="mt-4 w-full max-w-[200px]">
-          <div className="text-[10px] font-mono text-mag-text-dim/60 uppercase tracking-wider mb-1.5 font-bold">
+          <div className="text-[11px] font-mono text-mag-text-dim/60 uppercase tracking-wider mb-1.5 font-bold">
             Anomalies Detected
           </div>
           <div className="space-y-1">
             {anomalies.slice(0, 5).map((anomaly, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-1.5 text-[10px] font-mono text-mag-warning bg-mag-warning/8 border border-mag-warning/15 rounded-lg px-2.5 py-1.5 font-bold"
+                className="flex items-start gap-1.5 text-[11px] font-mono text-mag-warning bg-mag-warning/8 border border-mag-warning/15 rounded-lg px-2.5 py-1.5 font-bold"
               >
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 mt-0.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 {anomaly}

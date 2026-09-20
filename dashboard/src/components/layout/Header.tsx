@@ -19,7 +19,7 @@ export function Header() {
             : 'bg-mag-surface-raised'
         )} />
         <span className={cn(
-          'text-[9px] font-mono uppercase tracking-widest font-bold transition-colors',
+          'text-[11px] font-mono uppercase tracking-widest font-bold transition-colors',
           isConnected ? 'text-emerald-400/70' : 'text-mag-text-muted'
         )}>
           {isConnected ? 'LIVE' : 'OFFLINE'}
@@ -29,7 +29,7 @@ export function Header() {
       {/* Trust Signal — Security Badge */}
       <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-mag-surface border-mag-border">
         <Shield size={8} className="text-emerald-400/60" />
-        <span className="text-[7px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">
+        <span className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">
           E2E
         </span>
       </div>
@@ -37,7 +37,7 @@ export function Header() {
       {/* Admin Badge */}
       {isAdmin && (
         <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500/[0.06] border border-amber-500/15">
-          <span className="text-[7px] font-mono text-amber-400/70 uppercase tracking-wider font-bold">
+          <span className="text-[11px] font-mono text-amber-400/70 uppercase tracking-wider font-bold">
             ADMIN
           </span>
         </div>
@@ -48,7 +48,7 @@ export function Header() {
       {/* Disconnect — Minimal */}
       <button
         onClick={logout}
-        className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-[9px] font-mono font-bold text-mag-text-muted hover:text-red-400/70 hover:bg-red-500/[0.06] border border-transparent hover:border-red-500/15 transition-all duration-200 active:scale-95"
+        className="flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] font-mono font-bold text-mag-text-muted hover:text-red-400/70 hover:bg-red-500/[0.06] border border-transparent hover:border-red-500/15 transition-all duration-200 active:scale-95"
       >
         <LogOut size={10} />
         EXIT

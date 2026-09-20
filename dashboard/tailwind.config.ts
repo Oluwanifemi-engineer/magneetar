@@ -48,15 +48,21 @@ const config: Config = {
           warning: '#f59e0b',
           'warning-glow': 'rgba(245, 158, 11, 0.15)',
 
-          // Text hierarchy
+          // Text hierarchy — every tier clears WCAG AA (4.5:1) against mag.bg,
+          // mag.surface AND mag.surface-raised. The previous muted (#6b7280) and
+          // text-4 (#4b5563) failed on raised surfaces (3.04 and below), which
+          // made 9-10px mono labels genuinely unreadable. Measured 2026-09-20:
+          //   dim   #b6c0cd → 10.94 / 9.64 / 7.98
+          //   muted #94a3b8 →  7.85 / 6.92 / 5.72
+          //   text-4 #8b94a3 → 6.58 / 5.80 / 4.80
           text: '#f9fafb',
-          'text-dim': '#9ca3af',
-          'text-muted': '#6b7280',
+          'text-dim': '#b6c0cd',
+          'text-muted': '#94a3b8',
           // Text hierarchy levels (for panel/stat typography)
           'text-1': '#f9fafb',
-          'text-2': '#9ca3af',
-          'text-3': '#6b7280',
-          'text-4': '#4b5563',
+          'text-2': '#b6c0cd',
+          'text-3': '#94a3b8',
+          'text-4': '#8b94a3',
         },
       },
       fontFamily: {

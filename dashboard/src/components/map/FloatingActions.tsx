@@ -83,20 +83,20 @@ export function FloatingActions() {
       {/* Confirmation tooltip */}
       {confirmAction && (
         <div className="mag-map-glass-compact animate-fade-in max-w-[200px]">
-          <div className="text-[10px] font-mono text-mag-text-dim mb-2">
+          <div className="text-[11px] font-mono text-mag-text-dim mb-2">
             Send {getCommandLabel(confirmAction)} command?
           </div>
           <div className="flex gap-2">
             <button
               onClick={() => handleCommand(confirmAction)}
               disabled={!!sending}
-              className="flex-1 py-1.5 rounded-xl bg-emerald-500 text-white text-[9px] font-mono font-bold uppercase"
+              className="flex-1 py-1.5 rounded-xl bg-emerald-500 text-white text-[11px] font-mono font-bold uppercase"
             >
               {sending === confirmAction ? '...' : 'Yes'}
             </button>
             <button
               onClick={() => setConfirmAction(null)}
-              className="flex-1 py-1.5 rounded-xl border border-mag-border text-mag-text-muted text-[9px] font-mono font-bold uppercase"
+              className="flex-1 py-1.5 rounded-xl border border-mag-border text-mag-text-muted text-[11px] font-mono font-bold uppercase"
             >
               No
             </button>
@@ -180,7 +180,7 @@ export function FloatingActions() {
                 }}
                 className="flex flex-col items-center gap-1 py-2 px-1 rounded-xl hover:bg-mag-surface-hover transition-colors"
               >
-                <span className={cn('text-[9px] font-mono font-bold uppercase', item.color)}>
+                <span className={cn('text-[11px] font-mono font-bold uppercase', item.color)}>
                   {item.label}
                 </span>
               </button>

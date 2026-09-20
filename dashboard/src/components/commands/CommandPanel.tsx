@@ -171,7 +171,7 @@ export function CommandPanel() {
           <Radio size={13} className="text-mag-text-muted mt-0.5 shrink-0" />
           <div>
             <div className="text-[11px] font-bold text-mag-text-dim">No device selected</div>
-            <div className="text-[10px] font-mono text-mag-text-muted leading-relaxed">
+            <div className="text-[11px] font-mono text-mag-text-muted leading-relaxed">
               Select a device to send remote commands — locate, lock, alarm or wipe.
             </div>
           </div>
@@ -182,7 +182,7 @@ export function CommandPanel() {
       {smsRelayActive && (
         <div className="flex items-start gap-2.5 px-3 py-3 rounded-xl bg-blue-500/[0.08] border border-blue-500/15 text-blue-400/80 animate-fade-in">
           <MessageSquareText size={14} className="shrink-0 mt-0.5" />
-          <div className="text-[10px] font-mono leading-relaxed">
+          <div className="text-[11px] font-mono leading-relaxed">
             <span className="font-bold">Offline — SMS mode</span>
             <span className="opacity-70"> Commands sent to {selectedDevice?.sms_phone}</span>
           </div>
@@ -192,7 +192,7 @@ export function CommandPanel() {
       {/* Quick Actions — owner/admin only */}
       {canCommand && (
       <div>
-        <div className="text-[11px] font-mono text-white/30 uppercase tracking-wider font-bold mb-2.5 px-1">
+        <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider font-bold mb-2.5 px-1">
           Quick Actions
         </div>
         <div className="space-y-2">
@@ -239,7 +239,7 @@ export function CommandPanel() {
                       <span className="text-[12px] font-mono font-bold uppercase tracking-wider text-mag-text-dim block">
                         {group.label}
                       </span>
-                      <span className="text-[9px] font-mono text-mag-text-muted block mt-0.5">
+                      <span className="text-[11px] font-mono text-mag-text-muted block mt-0.5">
                         {group.commands.length} command{group.commands.length !== 1 ? 's' : ''}
                       </span>
                     </div>
@@ -278,13 +278,13 @@ export function CommandPanel() {
 
         {/* Feedback strip */}
         {commandError && (
-          <div className="mt-3 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-red-500/[0.08] border border-red-500/15 text-red-400/80 text-[10px] font-mono font-bold animate-fade-in">
+          <div className="mt-3 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-red-500/[0.08] border border-red-500/15 text-red-400/80 text-[11px] font-mono font-bold animate-fade-in">
             <AlertTriangle size={12} className="shrink-0" />
             {commandError}
           </div>
         )}
         {!commandError && lastSent && (
-          <div className="mt-3 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/15 text-emerald-400/80 text-[10px] font-mono font-bold animate-fade-in">
+          <div className="mt-3 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/15 text-emerald-400/80 text-[11px] font-mono font-bold animate-fade-in">
             <CheckCircle2 size={12} className="shrink-0" />
             {getCommandLabel(lastSent)} command sent
           </div>
@@ -299,7 +299,7 @@ export function CommandPanel() {
                 <div className="text-[11px] font-mono text-red-400/80 font-bold uppercase tracking-wider">
                   Permanent Wipe
                 </div>
-                <div className="text-[10px] font-mono text-white/35 mt-1 leading-relaxed">
+                <div className="text-[11px] font-mono text-mag-text-dim mt-1 leading-relaxed">
                   This erases ALL data. Cannot be undone.
                 </div>
               </div>
@@ -319,7 +319,7 @@ export function CommandPanel() {
                 }
               }}
             />
-            {wipeError && <div className="text-[10px] font-mono text-red-400">{wipeError}</div>}
+            {wipeError && <div className="text-[11px] font-mono text-red-400">{wipeError}</div>}
             <div className="flex gap-2">
               <button
                 onClick={() => {
@@ -330,7 +330,7 @@ export function CommandPanel() {
                   handleSend('wipe', 'CONFIRMED_WIPE', wipePassword);
                 }}
                 disabled={sending === 'wipe'}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-[10px] font-mono font-bold uppercase tracking-wider transition-all shadow-lg shadow-red-600/20"
+                className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-[11px] font-mono font-bold uppercase tracking-wider transition-all shadow-lg shadow-red-600/20"
               >
                 {sending === 'wipe' ? 'SENDING...' : 'Confirm Wipe'}
               </button>
@@ -351,13 +351,13 @@ export function CommandPanel() {
       {/* Command History */}
       <div>
         <div className="flex items-center justify-between mb-2 px-1">
-          <div className="text-[11px] font-mono text-white/30 uppercase tracking-wider font-bold">
+          <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">
             Recent Commands
           </div>
           {canCommand && commands.filter(c => c.status !== 'pending').length > 0 && deleteTarget !== 'all-finished' && (
             <button
               onClick={() => { setDeleteTarget('all-finished'); setDeleteError(''); }}
-              className="flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider text-white/25 hover:text-red-400/70 transition-colors"
+              className="flex items-center gap-1 text-[11px] font-mono font-bold uppercase tracking-wider text-mag-text-muted hover:text-red-400/70 transition-colors"
               title="Remove ALL finished commands"
             >
               <Trash2 size={10} />
@@ -369,7 +369,7 @@ export function CommandPanel() {
         {/* Step-up confirm card */}
         {deleteTarget !== null && (
           <div className="mb-3 rounded-xl border border-red-500/15 bg-red-500/[0.04] p-3.5 space-y-2.5 animate-fade-in">
-            <div className="text-[10px] font-mono text-red-400/70 leading-relaxed">
+            <div className="text-[11px] font-mono text-red-400/70 leading-relaxed">
               {deleteTarget === 'all-finished'
                 ? 'Delete all finished commands? Pending kept. Cannot be undone.'
                 : `Delete this ${getCommandLabel(commands.find(c => c.id === deleteTarget)?.command || '')} command? Cannot be undone.`}
@@ -389,12 +389,12 @@ export function CommandPanel() {
                 }
               }}
             />
-            {deleteError && <div className="text-[10px] font-mono text-red-400">{deleteError}</div>}
+            {deleteError && <div className="text-[11px] font-mono text-red-400">{deleteError}</div>}
             <div className="flex gap-2">
               <button
                 onClick={confirmDelete}
                 disabled={deleting}
-                className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-[10px] font-bold transition-all shadow-lg shadow-red-600/20"
+                className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-[11px] font-bold transition-all shadow-lg shadow-red-600/20"
               >
                 <Trash2 size={11} />
                 {deleting ? 'Deleting...' : 'Delete'}
@@ -420,7 +420,7 @@ export function CommandPanel() {
                 <Zap size={18} className="text-mag-text-muted" />
               </div>
               <div className="text-mag-text-dim text-[11px] font-bold mb-1">No commands yet</div>
-              <div className="text-mag-text-muted text-[9px] font-mono leading-relaxed max-w-[180px] mx-auto">
+              <div className="text-mag-text-muted text-[11px] font-mono leading-relaxed max-w-[180px] mx-auto">
                 Use the buttons above to send your first command.
               </div>
             </div>
@@ -429,9 +429,9 @@ export function CommandPanel() {
               {/* Table header */}
               <div className="flex items-center gap-3 px-3 py-2 border-b border-mag-border">
                 <div className="w-2 shrink-0" />
-                <span className="flex-1 text-[8px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">Command</span>
-                <span className="w-20 text-right text-[8px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">Time</span>
-                <span className="w-16 text-right text-[8px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">Status</span>
+                <span className="flex-1 text-[11px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">Command</span>
+                <span className="w-20 text-right text-[11px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">Time</span>
+                <span className="w-16 text-right text-[11px] font-mono text-mag-text-muted uppercase tracking-wider font-bold">Status</span>
                 {canCommand && <div className="w-6" />}
               </div>
 
@@ -467,13 +467,13 @@ export function CommandPanel() {
                   </span>
 
                   {/* Timestamp — right-aligned tabular */}
-                  <span className="w-20 text-right font-mono text-[9px] text-mag-text-muted tabular-nums shrink-0">
+                  <span className="w-20 text-right font-mono text-[11px] text-mag-text-muted tabular-nums shrink-0">
                     {formatTimestamp(cmd.issued_at).split(' ')[1] || formatTimestamp(cmd.issued_at)}
                   </span>
 
                   {/* Status chip — color = state only */}
                   <span className={cn(
-                    'w-16 text-right text-[8px] font-mono font-bold uppercase shrink-0',
+                    'w-16 text-right text-[11px] font-mono font-bold uppercase shrink-0',
                     cmd.status === 'executed' ? 'text-emerald-400/60' :
                     cmd.status === 'failed' ? 'text-red-400/70' :
                     cmd.status === 'pending' ? 'text-amber-400/60' :

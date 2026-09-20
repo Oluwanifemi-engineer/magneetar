@@ -130,7 +130,7 @@ export function SubscriptionPage() {
           </div>
           {subscription?.current_period_end && (
             <div className="text-right">
-              <div className="text-[10px] font-mono text-mag-text-muted">Renews</div>
+              <div className="text-[11px] font-mono text-mag-text-muted">Renews</div>
               <div className="text-xs font-mono text-mag-text">
                 {new Date(subscription.current_period_end).toLocaleDateString()}
               </div>
@@ -143,7 +143,7 @@ export function SubscriptionPage() {
       <div className="flex items-center gap-2">
         <button
           onClick={() => setBillingCycle('monthly')}
-          className={`px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all ${
+          className={`px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all ${
             billingCycle === 'monthly'
               ? 'bg-mag-surface-raised text-mag-text'
               : 'bg-mag-surface text-mag-text-muted hover:bg-mag-surface-raised'
@@ -153,7 +153,7 @@ export function SubscriptionPage() {
         </button>
         <button
           onClick={() => setBillingCycle('yearly')}
-          className={`px-3 py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all ${
+          className={`px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all ${
             billingCycle === 'yearly'
               ? 'bg-mag-surface-raised text-mag-text'
               : 'bg-mag-surface text-mag-text-muted hover:bg-mag-surface-raised'
@@ -181,7 +181,7 @@ export function SubscriptionPage() {
               }`}
             >
               {plan.popular && !isCurrent && (
-                <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-[8px] font-mono font-bold text-white">
+                <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-500 text-[11px] font-mono font-bold text-white">
                   POPULAR
                 </div>
               )}
@@ -203,7 +203,7 @@ export function SubscriptionPage() {
                           ? `₦${parseInt(plan.yearlyPrice.replace(/[₦,]/g, '')) / 12}`
                           : plan.price}
                       </span>
-                      <span className={`text-[10px] font-mono ${isCurrent ? 'text-mag-text-muted' : 'text-mag-text-muted'}`}>
+                      <span className={`text-[11px] font-mono ${isCurrent ? 'text-mag-text-muted' : 'text-mag-text-muted'}`}>
                         {billingCycle === 'yearly' ? '/month (billed yearly)' : plan.period}
                       </span>
                     </div>
@@ -213,14 +213,14 @@ export function SubscriptionPage() {
                 {!isCurrent && isUpgrade && (
                   <button
                     onClick={() => handleUpgrade(plan.id)}
-                    className="px-3 py-1.5 rounded-lg bg-mag-primary hover:bg-mag-primary-dim text-white text-[10px] font-bold transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-mag-primary hover:bg-mag-primary-dim text-white text-[11px] font-bold transition-colors"
                   >
                     Upgrade
                   </button>
                 )}
 
                 {isCurrent && (
-                  <span className="px-2 py-1 rounded-lg bg-mag-primary/10 text-[10px] font-mono font-bold text-mag-text-muted">
+                  <span className="px-2 py-1 rounded-lg bg-mag-primary/10 text-[11px] font-mono font-bold text-mag-text-muted">
                     CURRENT
                   </span>
                 )}
@@ -247,7 +247,7 @@ export function SubscriptionPage() {
           <CreditCard size={14} className="text-mag-text-muted" />
           <span className="text-xs font-bold text-mag-text">Payment</span>
         </div>
-        <p className="text-[10px] text-mag-text-muted leading-relaxed">
+        <p className="text-[11px] text-mag-text-muted leading-relaxed">
           Payments are processed securely via Paystack. We accept all Nigerian debit cards,
           bank transfers, and USSD. You can cancel anytime from this page.
         </p>

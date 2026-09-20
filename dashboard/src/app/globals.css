@@ -109,7 +109,7 @@
   .badge-dark {
     @apply inline-flex items-center gap-2 px-3 py-1 rounded-full;
     @apply border-mag-border bg-mag-surface;
-    @apply text-[10px] font-mono font-bold tracking-[0.2em] text-mag-text-muted;
+    @apply text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted;
   }
 
   /* Stat number */
@@ -138,12 +138,12 @@
     border-color: rgba(31,41,55,0.5);
   }
   .mag-panel-label {
-    @apply text-[10px] font-mono font-bold uppercase tracking-widest text-mag-text-dim;
+    @apply text-[11px] font-mono font-bold uppercase tracking-widest text-mag-text-dim;
   }
 
   /* Badge pill — state label, status chip, tier tag */
   .mag-badge {
-    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[8px] font-mono font-bold uppercase tracking-wider;
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[11px] font-mono font-bold uppercase tracking-wider;
   }
   .mag-badge-secure   { @apply mag-badge border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-400/80; }
   .mag-badge-elevated { @apply mag-badge border-amber-500/25 bg-amber-500/[0.08] text-amber-400/80; }
@@ -155,7 +155,7 @@
     @apply flex items-center gap-1.5 mb-1.5;
   }
   .mag-stat-label {
-    @apply text-[9px] font-mono text-mag-text-muted uppercase tracking-wider;
+    @apply text-[11px] font-mono text-mag-text-muted uppercase tracking-wider;
   }
   .mag-stat-value {
     @apply font-mono text-sm font-bold tabular-nums text-mag-text;
@@ -184,7 +184,7 @@
     @apply text-sm font-bold text-mag-text mb-1;
   }
   .mag-empty-sub {
-    @apply text-[10px] font-mono text-mag-text-muted leading-relaxed max-w-[220px];
+    @apply text-[11px] font-mono text-mag-text-muted leading-relaxed max-w-[220px];
   }
 
   /* Basemap inversion — the no-key OpenStreetMap fallback is light and the
@@ -196,7 +196,7 @@
 
   /* Chip / inline tag */
   .mag-chip {
-    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[8px] font-mono font-bold uppercase tracking-wider;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-mono font-bold uppercase tracking-wider;
   }
 
   /* Map overlay glass kit — consistent with mag-panel-elevated for map popovers */
@@ -261,7 +261,7 @@
     background: rgba(31,41,55,0.55);
   }
   .mag-field-label {
-    @apply text-[9px] font-mono text-mag-text-muted font-bold mb-1 block;
+    @apply text-[11px] font-mono text-mag-text-muted font-bold mb-1 block;
   }
 
   /* Action row — consistent button row for forms */
@@ -277,7 +277,7 @@
 
   /* Data table row */
   .mag-table-row {
-    @apply flex items-center gap-2 px-3 py-2 text-[10px] font-mono;
+    @apply flex items-center gap-2 px-3 py-2 text-[11px] font-mono;
     border-b: 1px solid rgba(31,41,55,0.3);
   }
 }
@@ -354,7 +354,7 @@
 .leaflet-container { @apply bg-gray-950; font-family: inherit; }  .leaflet-control-zoom { @apply !border-mag-border/50 !rounded-xl overflow-hidden !shadow-elevation-2; }  .leaflet-control-zoom a { @apply !bg-gray-900 !text-mag-text !w-10 !h-10 !leading-10 !text-lg; @apply !border-mag-border/50 hover:!bg-gray-700 !transition-colors; }
 .leaflet-control-zoom a:first-child { @apply !border-b-white/10; }  .leaflet-popup-content-wrapper { @apply !bg-gray-900 !text-mag-text !rounded-xl !border !border-mag-border/50 !shadow-elevation-3; }
 .leaflet-popup-tip { @apply !bg-gray-900; }
-.leaflet-popup-content { @apply !m-3 !text-sm; }  .leaflet-control-attribution { @apply !bg-transparent !text-mag-text-muted !text-[9px]; }  .leaflet-control-attribution a { @apply !text-mag-text-muted; }
+.leaflet-popup-content { @apply !m-3 !text-sm; }  .leaflet-control-attribution { @apply !bg-transparent !text-mag-text-muted !text-[11px]; }  .leaflet-control-attribution a { @apply !text-mag-text-muted; }
 
 /* ─── Login Shake ──────────────────────────────────────────────────────── */
 @keyframes shake {
@@ -425,4 +425,19 @@ input:-webkit-autofill:focus {
   -webkit-text-fill-color: #f9fafb;
   -webkit-box-shadow: 0 0 0 1000px #111827 inset;
   transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ─── Reduced motion ───────────────────────────────────────────────────── */
+/* Everything animated in this app is decorative — pulsing status dots, aurora
+   glows, the shimmer sweep, hero bars. Honour the OS setting and stop it all.
+   Declared outside @layer so Tailwind's content scanner cannot drop it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

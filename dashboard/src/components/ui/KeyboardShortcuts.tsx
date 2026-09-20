@@ -98,7 +98,7 @@ export function KeyboardShortcutsHelp() {
         <div className="space-y-6">
           {categories.map((category) => (
             <div key={category}>
-              <div className="text-[10px] font-mono font-bold text-mag-text-muted uppercase tracking-wider mb-3">
+              <div className="text-[11px] font-mono font-bold text-mag-text-muted uppercase tracking-wider mb-3">
                 {category}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

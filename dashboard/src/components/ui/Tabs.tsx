@@ -32,7 +32,7 @@ export function Tabs({ tabs, activeTab, onTabChange }: TabsProps) {
                 title={tab.label}
                 className={cn(
                   'flex items-center gap-1.5 px-3 py-2 rounded-lg whitespace-nowrap',
-                  'text-[10px] font-bold font-mono uppercase tracking-wider',
+                  'text-[11px] font-bold font-mono uppercase tracking-wider',
                   'cursor-pointer transition-all duration-200',
                   'active:scale-[0.97] shrink-0',
                   isActive
@@ -43,7 +43,7 @@ export function Tabs({ tabs, activeTab, onTabChange }: TabsProps) {
                 {Icon && <Icon size={12} strokeWidth={2} className={isActive ? 'text-emerald-400' : 'text-mag-text-muted'} />}
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && tab.badge > 0 && (
-                  <span className="px-1 py-0.5 text-[7px] font-bold bg-red-500/90 text-white rounded-full leading-none">
+                  <span className="px-1 py-0.5 text-[11px] font-bold bg-red-500/90 text-white rounded-full leading-none">
                     {tab.badge}
                   </span>
                 )}

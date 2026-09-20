@@ -203,7 +203,7 @@ export function DevicePanel() {
     return (
       <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
         <MagEmpty aria-hidden="true">
-          <MapPin size={24} className="text-white/15" />
+          <MapPin size={24} className="text-mag-text-muted" />
         </MagEmpty>
         <div className="text-mag-text-muted text-sm font-bold mb-1">No device selected</div>
         <div className="text-mag-text-2 text-xs font-mono leading-relaxed max-w-[200px]">
@@ -381,7 +381,7 @@ export function DevicePanel() {
               <Users size={12} className="text-mag-text-4" />
               Sharing
               {shares.length > 0 && (
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-mag-surface-raised text-mag-text-2 border border-mag-border">{shares.length}</span>
+                <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-mag-surface-raised text-mag-text-2 border border-mag-border">{shares.length}</span>
               )}
             </span>
             <span className="text-mag-text-4">{showShares ? '−' : '+'}</span>
@@ -391,7 +391,7 @@ export function DevicePanel() {
               {isOwner ? (
                 <form onSubmit={inviteShare} className="space-y-2">
                   <div>
-                    <label className="text-[10px] font-mono text-mag-text-2 font-bold mb-1 block">Share with (account email)</label>
+                    <label className="text-[11px] font-mono text-mag-text-2 font-bold mb-1 block">Share with (account email)</label>
                     <MagInput
                       value={inviteEmail}
                       onChange={e => setInviteEmail(e.target.value)}
@@ -400,11 +400,11 @@ export function DevicePanel() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-mono text-mag-text-2 font-bold mb-1 block">Role</label>
+                    <label className="text-[11px] font-mono text-mag-text-2 font-bold mb-1 block">Role</label>
                     <select
                       value={inviteRole}
                       onChange={e => setInviteRole(e.target.value as ShareRole)}
-                      className="w-full bg-mag-surface border-mag-border text-mag-text-1 rounded-lg px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-mag-primary/20"
+                      className="w-full bg-mag-surface border-mag-border text-mag-text-1 rounded-lg px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-mag-primary-bright"
                     >
                       <option value="viewer">Viewer — read only</option>
                       <option value="admin">Admin — full control</option>
@@ -419,16 +419,16 @@ export function DevicePanel() {
                   >
                     {shareSaving ? 'Sharing...' : 'Share device'}
                   </MagButton>
-                  {shareError && <div className="text-[10px] font-mono text-red-400">{shareError}</div>}
+                  {shareError && <div className="text-[11px] font-mono text-red-400">{shareError}</div>}
                   {shareMsg && (
-                    <div className="flex items-start gap-1.5 text-[10px] font-mono text-emerald-400/70 leading-relaxed">
+                    <div className="flex items-start gap-1.5 text-[11px] font-mono text-emerald-400/70 leading-relaxed">
                       <ShieldCheck size={11} className="shrink-0 mt-0.5" />
                       {shareMsg}
                     </div>
                   )}
                 </form>
               ) : (
-                <p className="text-[10px] font-mono text-mag-text-3 leading-relaxed">
+                <p className="text-[11px] font-mono text-mag-text-3 leading-relaxed">
                   Only the device owner can manage sharing. You have{' '}
                   <span className="font-bold text-mag-text-2">{ROLE_LABEL[accessRole] ?? accessRole}</span> access.
                 </p>
@@ -438,8 +438,8 @@ export function DevicePanel() {
                   {shares.map(s => (
                     <div key={s.id} className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-mag-surface border-mag-border">
                       <div className="flex-1 min-w-0">
-                        <div className="text-[10px] font-mono text-mag-text-1 font-bold truncate">{s.display_name || s.email}</div>
-                        <div className="text-[9px] font-mono text-mag-text-3 truncate">{s.email}</div>
+                        <div className="text-[11px] font-mono text-mag-text-1 font-bold truncate">{s.display_name || s.email}</div>
+                        <div className="text-[11px] font-mono text-mag-text-3 truncate">{s.email}</div>
                       </div>
                       <MagStatusPill
                         variant={s.role === 'admin' ? 'secure' : 'muted'}
@@ -481,7 +481,7 @@ export function DevicePanel() {
           {showSettings && (
             <div className="space-y-2 pt-1">
               <div>
-                <label className="text-[10px] font-mono text-mag-text-2 font-bold mb-1 block">Alert Phone (E.164)</label>
+                <label className="text-[11px] font-mono text-mag-text-2 font-bold mb-1 block">Alert Phone (E.164)</label>
                 <MagInput
                   value={alertPhone}
                   onChange={e => setAlertPhone(e.target.value)}
@@ -489,7 +489,7 @@ export function DevicePanel() {
                 />
               </div>
               <div>
-                <label className="text-[10px] font-mono text-mag-text-2 font-bold mb-1 block">Alert Email</label>
+                <label className="text-[11px] font-mono text-mag-text-2 font-bold mb-1 block">Alert Email</label>
                 <MagInput
                   value={alertEmail}
                   onChange={e => setAlertEmail(e.target.value)}
@@ -497,7 +497,7 @@ export function DevicePanel() {
                 />
               </div>
               <div>
-                <label className="text-[10px] font-mono text-mag-text-2 font-bold mb-1 block">Channels</label>
+                <label className="text-[11px] font-mono text-mag-text-2 font-bold mb-1 block">Channels</label>
                 <div className="flex flex-wrap gap-1.5">
                   {ALL_CHANNELS.map(ch => {
                     const active = (alertChannels ?? ALL_CHANNELS).includes(ch);
@@ -515,7 +515,7 @@ export function DevicePanel() {
                 </div>
               </div>
               <div>
-                <label className="text-[10px] font-mono text-mag-text-2 font-bold mb-1 block">Alert types</label>
+                <label className="text-[11px] font-mono text-mag-text-2 font-bold mb-1 block">Alert types</label>
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     ['theft_detected', 'Theft'], ['sim_changed', 'SIM change'], ['factory_reset', 'Factory reset'],
@@ -539,23 +539,23 @@ export function DevicePanel() {
                 </div>
               </div>
               <div>
-                <label className="text-[10px] font-mono text-mag-text-2 font-bold mb-1 block">Quiet hours</label>
+                <label className="text-[11px] font-mono text-mag-text-2 font-bold mb-1 block">Quiet hours</label>
                 <div className="flex items-center gap-2">
                   <select
                     value={quietStart ?? ''}
                     onChange={e => setQuietStart(e.target.value === '' ? null : Number(e.target.value))}
                     aria-label="Quiet hours start"
-                    className="flex-1 bg-mag-surface border-mag-border text-mag-text-1 rounded-lg px-2 py-1.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-mag-primary/20"
+                    className="flex-1 bg-mag-surface border-mag-border text-mag-text-1 rounded-lg px-2 py-1.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-mag-primary-bright"
                   >
                     <option value="">Off</option>
                     {Array.from({ length: 24 }, (_, h) => (<option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>))}
                   </select>
-                  <span className="text-mag-text-4 text-[10px] font-mono">to</span>
+                  <span className="text-mag-text-4 text-[11px] font-mono">to</span>
                   <select
                     value={quietEnd ?? ''}
                     onChange={e => setQuietEnd(e.target.value === '' ? null : Number(e.target.value))}
                     aria-label="Quiet hours end"
-                    className="flex-1 bg-mag-surface border-mag-border text-mag-text-1 rounded-lg px-2 py-1.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-mag-primary/20"
+                    className="flex-1 bg-mag-surface border-mag-border text-mag-text-1 rounded-lg px-2 py-1.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-mag-primary-bright"
                   >
                     <option value="">Off</option>
                     {Array.from({ length: 24 }, (_, h) => (<option key={h} value={h}>{String(h).padStart(2, '0')}:00</option>))}
@@ -571,7 +571,7 @@ export function DevicePanel() {
                 >
                   {saving ? 'SAVING...' : saved ? 'SAVED ✓' : 'Save Alert Settings'}
                 </MagButton>
-                {error && <div className="text-[10px] font-mono text-red-400">{error}</div>}
+                {error && <div className="text-[11px] font-mono text-red-400">{error}</div>}
               </div>
             </div>
           )}
@@ -598,7 +598,7 @@ export function DevicePanel() {
           {showSmsSettings && (
             <div className="space-y-2 pt-1">
               <div>
-                <label className="text-[10px] font-mono text-mag-text-2 font-bold mb-1 block">SMS phone number</label>
+                <label className="text-[11px] font-mono text-mag-text-2 font-bold mb-1 block">SMS phone number</label>
                 <MagInput
                   value={smsPhone}
                   onChange={e => setSmsPhone(e.target.value)}
@@ -614,7 +614,7 @@ export function DevicePanel() {
                   className="mag-check"
                   aria-label="Enable offline SMS commands"
                 />
-                <span className="text-[10px] font-mono text-mag-text-2 font-bold">Enable offline SMS relay</span>
+                <span className="text-[11px] font-mono text-mag-text-2 font-bold">Enable offline SMS relay</span>
               </label>
               <MagButton
                 variant="primary"
@@ -624,7 +624,7 @@ export function DevicePanel() {
               >
                 {smsSaving ? 'SAVING...' : smsSaved ? 'SAVED ✓' : 'Save SMS Settings'}
               </MagButton>
-              {smsError && <div className="text-[10px] font-mono text-red-400">{smsError}</div>}
+              {smsError && <div className="text-[11px] font-mono text-red-400">{smsError}</div>}
             </div>
           )}
         </MagPanel>
@@ -653,7 +653,7 @@ export function DevicePanel() {
                 aria-label="Confirm deletion password"
                 variant="danger"
               />
-              {deleteError && <div className="text-[10px] font-mono text-red-400">{deleteError}</div>}
+              {deleteError && <div className="text-[11px] font-mono text-red-400">{deleteError}</div>}
               <div className="flex gap-2">
                 <MagButton
                   variant="danger"

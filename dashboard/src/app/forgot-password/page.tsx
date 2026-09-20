@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
             <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
             <div className="leading-none">
               <div className="text-white text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-              <div className="text-[8px] font-mono text-white/25 tracking-[0.3em] mt-1">COMMAND CENTER</div>
+              <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
             </div>
           </Link>
 
@@ -74,7 +74,7 @@ export default function ForgotPasswordPage() {
                   </div>
                   <h2 className="text-lg font-display font-extrabold tracking-tight text-white">Check your inbox</h2>
                 </div>
-                <p className="text-[13px] text-white/40 leading-relaxed mb-6">
+                <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   If <span className="text-white/70 font-semibold">{email}</span> is registered to an account,
                   a password reset link is on its way. The link expires within 30 minutes — and each
                   reset invalidates any previous link.
@@ -95,21 +95,21 @@ export default function ForgotPasswordPage() {
                   </div>
                   <div>
                     <h2 className="text-lg font-display font-extrabold tracking-tight text-white">Reset your password</h2>
-                    <div className="text-[10px] font-mono text-white/30 font-bold mt-0.5 uppercase tracking-[0.2em]">ACCOUNT RECOVERY</div>
+                    <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5 uppercase tracking-[0.2em]">ACCOUNT RECOVERY</div>
                   </div>
                 </div>
 
-                <p className="text-[13px] text-white/40 leading-relaxed mb-6">
+                <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   Enter the email on your account and we&apos;ll send a secure, single-use reset link.
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="fp-email" className="text-[10px] font-mono text-white/30 uppercase tracking-[0.2em] font-bold">
+                    <label htmlFor="fp-email" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
                       Email
                     </label>
                     <div className="relative">
-                      <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/15 pointer-events-none" />
+                      <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                       <input
                         id="fp-email"
                         name="email"
@@ -155,7 +155,7 @@ export default function ForgotPasswordPage() {
 
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 mt-5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-white/25 hover:text-white/50 transition-colors"
+                  className="inline-flex items-center gap-2 mt-5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-mag-text-muted hover:text-mag-text-dim transition-colors"
                 >
                   <ArrowLeft size={13} />
                   Back to sign in

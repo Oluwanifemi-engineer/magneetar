@@ -55,7 +55,7 @@ function VerifyEmailForm() {
       {icon}
       <div>
         <h2 className="text-lg font-display font-extrabold tracking-tight text-white">{title}</h2>
-        <div className="text-[10px] font-mono text-white/30 font-bold mt-0.5 uppercase tracking-[0.2em]">{subtitle}</div>
+        <div className="text-[11px] font-mono text-mag-text-muted font-bold mt-0.5 uppercase tracking-[0.2em]">{subtitle}</div>
       </div>
     </div>
   );
@@ -72,7 +72,7 @@ function VerifyEmailForm() {
             <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
             <div className="leading-none">
               <div className="text-white text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-              <div className="text-[8px] font-mono text-white/25 tracking-[0.3em] mt-1">COMMAND CENTER</div>
+              <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
             </div>
           </Link>
 
@@ -86,7 +86,7 @@ function VerifyEmailForm() {
                   'Verifying your email',
                   'ACCOUNT SECURITY'
                 )}
-                <p className="text-[13px] text-white/40 leading-relaxed">
+                <p className="text-[13px] text-mag-text-dim leading-relaxed">
                   Confirming your verification link with the Magneetar server…
                 </p>
               </div>
@@ -101,7 +101,7 @@ function VerifyEmailForm() {
                   'Email verified',
                   'SECURE ACCOUNT'
                 )}
-                <p className="text-[13px] text-white/40 leading-relaxed mb-6">
+                <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   Your email is confirmed. This strengthens account recovery and unlocks
                   password-reset links — your Magneetar account is now fully secured.
                 </p>
@@ -123,7 +123,7 @@ function VerifyEmailForm() {
                   'Broken verification link',
                   'INVALID LINK'
                 )}
-                <p className="text-[13px] text-white/40 leading-relaxed mb-6">
+                <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   This link is missing its verification token. Sign in and request a fresh
                   verification email from Settings → Security.
                 </p>
@@ -146,7 +146,7 @@ function VerifyEmailForm() {
                   'Link expired',
                   'REQUEST A NEW ONE'
                 )}
-                <p className="text-[13px] text-white/40 leading-relaxed mb-6">
+                <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   Verification links are single-use and expire after 24 hours. Sign in and
                   resend a fresh verification email from Settings → Security.
                 </p>
@@ -169,7 +169,7 @@ function VerifyEmailForm() {
                   'Could not verify',
                   'TRY AGAIN'
                 )}
-                <p className="text-[13px] text-white/40 leading-relaxed mb-6">
+                <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   {errorMsg || 'Something went wrong while verifying your email.'}
                 </p>
                 <Link

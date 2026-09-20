@@ -79,8 +79,8 @@ function ResetPasswordForm() {
 
   const inputClass =
     'w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900/85 text-sm ' +
-    'placeholder:text-gray-900/15 focus:outline-none focus:border-mag-primary/40 focus:bg-gray-50 ' +
-    'focus:ring-1 focus:ring-mag-primary/15 transition-all duration-200';
+    'placeholder:text-gray-900/15 focus:outline-none focus:border-mag-primary-bright focus:bg-gray-50 ' +
+    'focus:ring-1 focus:ring-mag-primary-bright transition-all duration-200';
 
   return (
     <div className="min-h-screen bg-white text-gray-900 relative overflow-hidden">
@@ -101,7 +101,7 @@ function ResetPasswordForm() {
             </div>
             <div className="leading-none">
               <div className="text-gray-900 text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-              <div className="text-[8px] font-mono text-gray-900/30 tracking-[0.3em] mt-1">COMMAND CENTER</div>
+              <div className="text-[11px] font-mono text-gray-900/30 tracking-[0.3em] mt-1">COMMAND CENTER</div>
             </div>
           </Link>
 
@@ -150,7 +150,7 @@ function ResetPasswordForm() {
                   </div>
                   <div>
                     <h2 className="text-lg font-display font-extrabold tracking-tight text-gray-900">Choose a new password</h2>
-                    <div className="text-[10px] font-mono text-gray-900/35 font-bold mt-0.5 uppercase tracking-[0.2em]">SECURE RECOVERY</div>
+                    <div className="text-[11px] font-mono text-gray-900/35 font-bold mt-0.5 uppercase tracking-[0.2em]">SECURE RECOVERY</div>
                   </div>
                 </div>                  <p className="text-[13px] text-mag-text-dim leading-relaxed mb-6">
                   For <span className="text-gray-800 font-semibold">{email}</span>. Use at least 8 characters
@@ -158,7 +158,7 @@ function ResetPasswordForm() {
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                  <div className="space-y-1.5">                      <label htmlFor="rp-password" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                  <div className="space-y-1.5">                      <label htmlFor="rp-password" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
                       New password
                     </label>
                     <div className="relative">
@@ -185,7 +185,7 @@ function ResetPasswordForm() {
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">                      <label htmlFor="rp-confirm" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                  <div className="space-y-1.5">                      <label htmlFor="rp-confirm" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
                       Confirm password
                     </label>
                     <div className="relative">

@@ -114,14 +114,14 @@ export default function SignupPage() {
               <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
               <div className="leading-none">
                 <div className="text-white text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-                <div className="text-[8px] font-mono text-white/25 tracking-[0.3em] mt-1">COMMAND CENTER</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
               </div>
             </Link>
 
             <h1 className="mt-14 text-4xl xl:text-[42px] font-display font-extrabold tracking-tight leading-[1.12] animate-fade-slide" style={{ animationDelay: '0.05s' }}>
               One account.
               <br />
-              <span className="text-white/30">Every device protected.</span>
+              <span className="text-mag-text-muted">Every device protected.</span>
             </h1>
             <p className="mt-5 text-mag-text-muted leading-relaxed max-w-md text-[15px] animate-fade-slide" style={{ animationDelay: '0.1s' }}>
               Register your email, then link every smart device you own to a single command center.
@@ -147,7 +147,7 @@ export default function SignupPage() {
             ].map((stat) => (
               <div key={stat.label} className="rounded-xl border-mag-border bg-mag-surface px-4 py-3">
                 <div className="text-mag-text text-sm font-bold font-mono tabular-nums">{stat.value}</div>
-                <div className="text-[9px] font-mono text-mag-text-muted uppercase tracking-wider mt-0.5 font-semibold">
+                <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider mt-0.5 font-semibold">
                   {stat.label}
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default function SignupPage() {
               <img src="/magneetar-mhalf.svg" alt="Magneetar" className="w-9 h-9 rounded-lg" />
               <div className="leading-none">
                 <div className="text-white text-[15px] font-bold tracking-[0.25em]">MAGNEETAR</div>
-                <div className="text-[8px] font-mono text-white/25 tracking-[0.3em] mt-1">COMMAND CENTER</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-[0.3em] mt-1">COMMAND CENTER</div>
               </div>
             </Link>
 
@@ -182,7 +182,7 @@ export default function SignupPage() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
                   <span className="relative inline-flex rounded-full w-1.5 h-1.5 bg-emerald-500" />
                 </span>
-                <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">FREE · NO CARD REQUIRED</span>
+                <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">FREE · NO CARD REQUIRED</span>
               </div>
               <h2 className="text-2xl font-display font-extrabold tracking-tight text-mag-text">Create your account</h2>
               <p className="mt-2 text-mag-text-muted text-sm">
@@ -201,11 +201,11 @@ export default function SignupPage() {
                   <div className="space-y-4">
                     {/* Display name */}
                     <div className="space-y-1.5">
-                      <label htmlFor="signup-name" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                      <label htmlFor="signup-name" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
                         Display Name <span className="text-mag-text-muted/60 normal-case">(optional)</span>
                       </label>
                       <div className="relative">
-                        <User size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/15 pointer-events-none" />
+                        <User size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                         <input
                           id="signup-name"
                           name="displayName"
@@ -221,11 +221,11 @@ export default function SignupPage() {
 
                     {/* Email */}
                     <div className="space-y-1.5">
-                      <label htmlFor="signup-email" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                      <label htmlFor="signup-email" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
                         Email
                       </label>
                       <div className="relative">
-                        <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/15 pointer-events-none" />                          <input
+                        <Mail size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />                          <input
                           id="signup-email"
                           name="email"
                           type="email"
@@ -240,11 +240,11 @@ export default function SignupPage() {
 
                     {/* Password */}
                     <div className="space-y-1.5">
-                      <label htmlFor="signup-password" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                      <label htmlFor="signup-password" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
                         Password
                       </label>
                       <div className="relative">
-                        <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/15 pointer-events-none" />
+                        <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                         <input
                           id="signup-password"
                           name="password"
@@ -267,11 +267,11 @@ export default function SignupPage() {
 
                     {/* Confirm */}
                     <div className="space-y-1.5">
-                      <label htmlFor="signup-confirm" className="text-[10px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
+                      <label htmlFor="signup-confirm" className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.2em] font-bold">
                         Confirm Password
                       </label>
                       <div className="relative">
-                        <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/15 pointer-events-none" />
+                        <Lock size={13} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-mag-text-muted pointer-events-none" />
                         <input
                           id="signup-confirm"
                           name="confirm"
@@ -342,7 +342,7 @@ export default function SignupPage() {
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-1.5 text-mag-text-muted/60">
                   <item.icon size={10} />
-                  <span className="text-[9px] font-mono font-bold tracking-wider text-mag-text-muted/60">{item.label}</span>
+                  <span className="text-[11px] font-mono font-bold tracking-wider text-mag-text-muted/60">{item.label}</span>
                 </div>
               ))}
             </div>

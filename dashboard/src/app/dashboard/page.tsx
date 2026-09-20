@@ -118,8 +118,8 @@ function MobilePeekContent() {
             <Radio size={16} className="text-mag-text-muted" />
         </div>
         <div>
-          <div className="text-[12px] font-bold text-white/50">No device selected</div>
-          <div className="text-[9px] font-mono text-white/20">Open device list to select one</div>
+          <div className="text-[12px] font-bold text-mag-text-dim">No device selected</div>
+          <div className="text-[11px] font-mono text-mag-text-muted">Open device list to select one</div>
         </div>
       </div>
     );
@@ -143,21 +143,21 @@ function MobilePeekContent() {
           <div className="text-[13px] font-bold text-white/85">{deviceDisplayName(selectedDevice)}</div>
           <div className="flex items-center gap-2">
             <span className={cn(
-              'text-[9px] font-mono font-bold uppercase',
-              online ? 'text-emerald-400/70' : 'text-white/25'
+              'text-[11px] font-mono font-bold uppercase',
+              online ? 'text-emerald-400/70' : 'text-mag-text-muted'
             )}>
               {online ? 'Online' : 'Offline'}
             </span>
-            <span className="text-[8px] font-mono text-white/20">·</span>
-            <span className="text-[9px] font-mono text-white/25">{relativeTime(selectedDevice.last_seen)}</span>
+            <span className="text-[11px] font-mono text-mag-text-muted">·</span>
+            <span className="text-[11px] font-mono text-mag-text-muted">{relativeTime(selectedDevice.last_seen)}</span>
           </div>
         </div>
       </div>
       <div className="text-right">
-        <div className="text-[10px] font-mono font-bold text-white/30 tabular-nums">
+        <div className="text-[11px] font-mono font-bold text-mag-text-muted tabular-nums">
           {selectedDevice.sentinel_score}
         </div>
-        <div className="text-[7px] font-mono text-white/15 uppercase">Score</div>
+        <div className="text-[11px] font-mono text-mag-text-muted uppercase">Score</div>
       </div>
     </div>
   );
@@ -230,7 +230,7 @@ export default function DashboardPage() {
         {/* ═══ Floating feature grid — appears on menu tap ═══ */}
         {mobileMenuOpen && (
           <div className="fixed top-16 right-3 z-[1600] w-48 mag-map-glass animate-fade-in">
-            <div className="text-[8px] font-mono text-mag-text-muted uppercase tracking-widest mb-2 px-1">Features</div>
+            <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-widest mb-2 px-1">Features</div>
             <div className="grid grid-cols-2 gap-1.5">
               {PANEL_TABS.map(tab => {
                 const Icon = tab.icon;
@@ -244,7 +244,7 @@ export default function DashboardPage() {
                     }}                     className="flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-surface-hover transition-colors text-left"
                   >
                     <Icon size={12} className="text-mag-text-muted" />
-                    <span className="text-[10px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">{tab.label}</span>
+                    <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">{tab.label}</span>
                   </button>
                 );
               })}
@@ -291,7 +291,7 @@ export default function DashboardPage() {
           ) : (
             <>
               <Menu size={14} className="text-mag-text-dim" />
-              <span className="text-[10px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">Menu</span>
+              <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">Menu</span>
             </>
           )}
         </button>
@@ -302,7 +302,7 @@ export default function DashboardPage() {
       {/* ═══ Desktop feature dropdown ═══ */}
       {desktopMenuOpen && (
         <div className="hidden md:block fixed top-16 left-[52px] z-[1600] w-56 mag-map-glass animate-fade-in">
-          <div className="text-[8px] font-mono text-mag-text-muted uppercase tracking-widest mb-2 px-1">Command Center</div>
+          <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-widest mb-2 px-1">Command Center</div>
           <div className="space-y-1">
             {PANEL_TABS.map(tab => {
               const Icon = tab.icon;
@@ -331,7 +331,7 @@ export default function DashboardPage() {
           aria-label="Open panel"
         >
           <Terminal size={14} className="text-mag-text-dim" />
-          <span className="text-[10px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">Commands</span>
+          <span className="text-[11px] font-mono font-bold text-mag-text-dim uppercase tracking-wider">Commands</span>
         </button>
       )}
 
@@ -355,7 +355,7 @@ export default function DashboardPage() {
                     : 'bg-mag-surface-raised'
                 )} />
                 <span className={cn(
-                  'text-[10px] font-mono font-bold uppercase tracking-wider transition-colors',
+                  'text-[11px] font-mono font-bold uppercase tracking-wider transition-colors',
                   isConnected ? 'text-emerald-400/70' : 'text-mag-text-muted'
                 )}>
                   {isConnected ? 'Live' : 'Offline'}

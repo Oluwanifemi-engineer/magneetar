@@ -1,20 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import 'leaflet/dist/leaflet.css';
 import './globals.css';
 import SkipNav from '@/components/ui/SkipNav';
 import FocusIndicator from '@/components/ui/FocusIndicator';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+// Self-hosted (OFL, latin subset, variable weight range). These were previously
+// fetched from Google Fonts at BUILD time, so a network hiccup on fonts.gstatic.com
+// failed the entire production build — which happened on 2026-09-20 and made a
+// deploy look like a code failure. The files live in src/app/fonts/.
+const inter = localFont({
+  src: './fonts/Inter-latin.woff2',
+  weight: '100 900',
+  style: 'normal',
   display: 'swap',
   variable: '--font-inter',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jetbrainsMono = localFont({
+  src: './fonts/JetBrainsMono-latin.woff2',
+  weight: '400 700',
+  style: 'normal',
   display: 'swap',
   variable: '--font-jetbrains',
 });

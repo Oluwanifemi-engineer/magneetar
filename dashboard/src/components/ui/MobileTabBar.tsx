@@ -34,7 +34,7 @@ export function MobileTabBar({ tabs, activeTab, onTabChange, className }: Mobile
               onClick={() => onTabChange(tab.id)}
               className={cn(
                 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap',
-                'text-[10px] font-mono font-bold uppercase tracking-wider',
+                'text-[11px] font-mono font-bold uppercase tracking-wider',
                 'transition-all duration-200 active:scale-[0.95] shrink-0',
                 isActive
                   ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'

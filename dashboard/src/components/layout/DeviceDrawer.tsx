@@ -67,8 +67,8 @@ export function DeviceDrawer() {
           <div className="flex items-center gap-3">
             <img src="/magneetar-mhalf.svg" alt="" className="w-7 h-7 rounded-lg" />
             <div>
-              <div className="text-[10px] font-bold tracking-[0.2em] text-mag-text">MAGNEETAR</div>
-              <div className="text-[8px] font-mono text-mag-text-muted uppercase tracking-wider">Devices</div>
+              <div className="text-[11px] font-bold tracking-[0.2em] text-mag-text">MAGNEETAR</div>
+              <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider">Devices</div>
             </div>
           </div>
           <button
@@ -82,7 +82,7 @@ export function DeviceDrawer() {
 
         {/* Device count */}
         <div className="px-5 py-2 border-b border-mag-border">
-          <div className="flex items-center gap-2 text-[9px] font-mono font-bold text-mag-text-muted uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[11px] font-mono font-bold text-mag-text-muted uppercase tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             {activeDevices.length} active
             {archivedDevices.length > 0 && (
@@ -121,13 +121,13 @@ export function DeviceDrawer() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-[9px] text-mag-text-muted truncate">{device.id}</span>
+                  <span className="font-mono text-[11px] text-mag-text-muted truncate">{device.id}</span>
                   <span className="flex items-center gap-1">
                     <span className={cn(
                       'w-1.5 h-1.5 rounded-full',
                       online ? 'bg-emerald-500' : 'bg-mag-surface-raised'
                     )} />
-                    <span className="font-mono text-[8px] text-mag-text-muted">
+                    <span className="font-mono text-[11px] text-mag-text-muted">
                       {relativeTime(device.last_seen)}
                     </span>
                   </span>
@@ -140,7 +140,7 @@ export function DeviceDrawer() {
             <div className="flex flex-col items-center justify-center py-12 px-6 text-center">
               <Smartphone size={24} className="text-mag-text-muted mb-3" />
               <div className="text-[12px] font-bold text-mag-text mb-1">No devices yet</div>
-              <div className="text-[10px] font-mono text-mag-text-muted leading-relaxed">
+              <div className="text-[11px] font-mono text-mag-text-muted leading-relaxed">
                 Connect your first device to start tracking
               </div>
             </div>

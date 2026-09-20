@@ -147,7 +147,7 @@ export default function TermsPage() {
         <header className="mt-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border-mag-border/50 bg-mag-surface mb-5">
             <ScrollText size={12} className="text-gray-900" />
-            <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">TERMS OF SERVICE</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">TERMS OF SERVICE</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-display font-extrabold tracking-tight leading-[1.1]">
             Clear rules for
@@ -162,13 +162,13 @@ export default function TermsPage() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <span className="px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-surface text-[10px] font-mono text-mag-text-muted">
+            <span className="px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-surface text-[11px] font-mono text-mag-text-muted">
               EFFECTIVE · AUGUST 1, 2026
             </span>
-            <span className="px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-surface text-[10px] font-mono text-mag-text-muted">
+            <span className="px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-surface text-[11px] font-mono text-mag-text-muted">
               VERSION 1.0
             </span>
-            <span className="px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-[10px] font-mono font-bold text-emerald-700 flex items-center gap-1.5">
+            <span className="px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-[11px] font-mono font-bold text-emerald-700 flex items-center gap-1.5">
               <CheckCircle2 size={11} />
               NO-COVERT-SURVEILLANCE COMMITMENT
             </span>

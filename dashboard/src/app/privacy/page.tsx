@@ -123,7 +123,7 @@ export default function PrivacyPage() {
         <header className="mt-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-200 bg-gray-50 mb-5">
             <ShieldCheck size={12} className="text-gray-900" />
-            <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">PRIVACY POLICY</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">PRIVACY POLICY</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-display font-extrabold tracking-tight leading-[1.1]">
             Your data.
@@ -137,13 +137,13 @@ export default function PrivacyPage() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <span className="px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-surface text-[10px] font-mono text-mag-text-muted">
+            <span className="px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-surface text-[11px] font-mono text-mag-text-muted">
               EFFECTIVE · AUGUST 1, 2026
             </span>
-            <span className="px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-surface text-[10px] font-mono text-mag-text-muted">
+            <span className="px-3 py-1.5 rounded-lg border-mag-border/50 bg-mag-surface text-[11px] font-mono text-mag-text-muted">
               VERSION 1.1
             </span>
-            <span className="px-3 py-1.5 rounded-lg border border-emerald-500/20 bg-emerald-500/[0.05] text-[10px] font-mono font-bold text-emerald-300 flex items-center gap-1.5">
+            <span className="px-3 py-1.5 rounded-lg border border-emerald-500/20 bg-emerald-500/[0.05] text-[11px] font-mono font-bold text-emerald-300 flex items-center gap-1.5">
               <CheckCircle2 size={11} />
               GDPR-ALIGNED CONTROLS
             </span>

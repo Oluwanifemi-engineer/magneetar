@@ -65,7 +65,7 @@ export function CommandButton({
           <Icon size={17} strokeWidth={2.2} />
         </div>
       )}
-      <span className="text-[10px] font-mono font-bold uppercase tracking-widest leading-none">
+      <span className="text-[11px] font-mono font-bold uppercase tracking-widest leading-none">
         {label}
       </span>
     </button>

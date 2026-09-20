@@ -53,14 +53,14 @@ export function EvidencePanel() {
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-2">
               <div className="mag-stat-tile">
-                <div className="text-[9px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">Case ID</div>
+                <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">Case ID</div>
                 <div className="text-sm font-mono font-bold text-mag-text">#{evidence.case_id}</div>
               </div>
               <div className={cn(
                 'mag-stat-tile',
                 evidence.status === 'active' ? 'border-amber-500/20 bg-amber-500/5' : ''
               )}>
-                <div className="text-[9px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">Status</div>
+                <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">Status</div>
                 <div className={cn(
                   'text-sm font-mono font-bold uppercase',
                   evidence.status === 'active' ? 'text-amber-400' : 'text-mag-text'
@@ -78,13 +78,13 @@ export function EvidencePanel() {
               ].map(({ label, value }) => (
                 <div key={label} className="mag-stat-tile">
                   <div className="font-mono text-lg font-bold text-mag-text tabular-nums">{value}</div>
-                  <div className="text-[9px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">{label}</div>
+                  <div className="text-[11px] font-mono text-mag-text-muted font-bold uppercase tracking-wider">{label}</div>
                 </div>
               ))}
             </div>
 
             {evidence.sha256_chain && (
-              <div className="text-[10px] font-mono text-mag-text-muted break-all">
+              <div className="text-[11px] font-mono text-mag-text-muted break-all">
                 <span className="text-mag-text-dim font-bold">Integrity Chain: </span>
                 {evidence.sha256_chain.slice(0, 32)}...
               </div>
@@ -116,10 +116,10 @@ export function EvidencePanel() {
       )}
 
       {error && (
-        <div className="text-[10px] font-mono text-red-400 break-words">{error}</div>
+        <div className="text-[11px] font-mono text-red-400 break-words">{error}</div>
       )}
 
-      <p className="text-[10px] font-mono text-mag-text-muted leading-relaxed">
+      <p className="text-[11px] font-mono text-mag-text-muted leading-relaxed">
         One-click PDF for police or insurers: device info, location trail, command
         timeline, tamper-evident photos & audio, and alert history.
       </p>

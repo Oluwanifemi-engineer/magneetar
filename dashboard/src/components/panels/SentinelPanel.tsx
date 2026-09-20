@@ -68,7 +68,7 @@ export function SentinelPanel() {
             <ShieldCheck size={14} className="text-emerald-400" />
           )}
           <span className={cn(
-            'text-[10px] font-mono font-bold uppercase tracking-[0.2em]',
+            'text-[11px] font-mono font-bold uppercase tracking-[0.2em]',
             isStolen ? 'text-red-400' :
             isHighRisk ? 'text-red-400/70' :
             isElevated ? 'text-amber-400/70' :
@@ -104,7 +104,7 @@ export function SentinelPanel() {
         </div>
 
         {/* Sub-label */}
-        <div className="text-[9px] font-mono text-mag-text-muted uppercase tracking-wider mt-2">
+        <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider mt-2">
           Sentinel Score
         </div>
       </div>
@@ -140,7 +140,7 @@ export function SentinelPanel() {
               <div className="text-[11px] font-mono text-red-400 font-bold uppercase tracking-wider">
                 Device Stolen
               </div>
-              <div className="text-[9px] font-mono text-mag-text-muted mt-0.5">
+              <div className="text-[11px] font-mono text-mag-text-muted mt-0.5">
                 All tracking data is being logged for evidence.
               </div>
             </div>

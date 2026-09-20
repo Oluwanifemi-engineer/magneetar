@@ -69,7 +69,7 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-bold text-mag-text">Link a device</h3>
-            <p className="text-[10px] font-mono text-mag-text-dim/50 mt-0.5">
+            <p className="text-[11px] font-mono text-mag-text-dim/50 mt-0.5">
               Claim an unlinked phone into this account
             </p>
           </div>
@@ -93,7 +93,7 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
             {/* How-to hint */}
             <div className="flex items-start gap-2.5 rounded-xl border border-mag-border/30 bg-mag-bg/40 p-3">
               <Smartphone size={13} className="text-mag-primary/70 shrink-0 mt-0.5" />
-              <p className="text-[10px] font-mono text-mag-text-dim/60 leading-relaxed">
+              <p className="text-[11px] font-mono text-mag-text-dim/60 leading-relaxed">
                 On the phone, open the Magneetar app → Home screen shows the
                 <span className="text-mag-primary"> Device ID</span> and
                 <span className="text-mag-primary"> Pairing code</span> (tap to copy).
@@ -102,7 +102,7 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="claim-device-id" className="text-[10px] font-mono text-mag-text-dim/60 font-bold uppercase tracking-wider">
+              <label htmlFor="claim-device-id" className="text-[11px] font-mono text-mag-text-dim/60 font-bold uppercase tracking-wider">
                 Device ID
               </label>
               <input
@@ -112,12 +112,12 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
                 placeholder="mt-1a2b3c4d"
                 autoComplete="off"
                 autoFocus
-                className="w-full bg-mag-bg/60 border border-mag-border/40 rounded-lg px-3 py-2.5 text-xs font-mono text-mag-text placeholder:text-mag-text-dim/30 focus:outline-none focus:border-mag-primary/60 transition-colors"
+                className="w-full bg-mag-bg/60 border border-mag-border/40 rounded-lg px-3 py-2.5 text-xs font-mono text-mag-text placeholder:text-mag-text-dim/30 focus:outline-none focus:border-mag-primary-bright transition-colors"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="claim-pairing-code" className="text-[10px] font-mono text-mag-text-dim/60 font-bold uppercase tracking-wider">
+              <label htmlFor="claim-pairing-code" className="text-[11px] font-mono text-mag-text-dim/60 font-bold uppercase tracking-wider">
                 Pairing code
               </label>
               <input
@@ -128,7 +128,7 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
                 autoComplete="off"
                 maxLength={8}
                 spellCheck={false}
-                className="w-full bg-mag-bg/60 border border-mag-border/40 rounded-lg px-3 py-2.5 text-xs font-mono text-mag-text placeholder:text-mag-text-dim/30 focus:outline-none focus:border-mag-primary/60 transition-colors tracking-widest"
+                className="w-full bg-mag-bg/60 border border-mag-border/40 rounded-lg px-3 py-2.5 text-xs font-mono text-mag-text placeholder:text-mag-text-dim/30 focus:outline-none focus:border-mag-primary-bright transition-colors tracking-widest"
               />
             </div>
 
@@ -146,7 +146,7 @@ export function ClaimDeviceModal({ onClose }: { onClose: () => void }) {
               {claiming ? <Loader2 size={13} className="animate-spin" /> : <Link2 size={13} />}
               {claiming ? 'Linking…' : 'Link Device'}
             </button>
-            <p className="text-[9px] font-mono text-mag-text-dim/35 text-center">
+            <p className="text-[11px] font-mono text-mag-text-dim/35 text-center">
               Only ownerless phones can be linked. Attempts are rate-limited.
             </p>
           </form>

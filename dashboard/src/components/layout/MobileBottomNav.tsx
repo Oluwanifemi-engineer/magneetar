@@ -56,7 +56,7 @@ export function MobileBottomNav() {
             onClick={() => setShowMore(false)}
           />
           <div className="absolute bottom-20 left-2 right-2 bg-mag-surface-raised/95 backdrop-blur-xl rounded-2xl shadow-2xl border-mag-border p-3 animate-fade-in">
-            <div className="text-[8px] font-mono text-mag-text-muted uppercase tracking-wider font-bold px-2 mb-2">
+            <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider font-bold px-2 mb-2">
               More Features
             </div>
             <div className="grid grid-cols-2 gap-1.5">
@@ -109,7 +109,7 @@ export function MobileBottomNav() {
             )}
           >
             <Menu size={18} aria-hidden="true" />
-            <span className="text-[7px] font-bold">Menu</span>
+            <span className="text-[11px] font-bold">Menu</span>
           </button>
 
           {NAV_ITEMS.map((item) => {
@@ -130,7 +130,7 @@ export function MobileBottomNav() {
                 )}
               >
                 <Icon size={18} aria-hidden="true" />
-                <span className="text-[7px] font-bold">{item.shortLabel}</span>
+                <span className="text-[11px] font-bold">{item.shortLabel}</span>
               </button>
             );
           })}
@@ -150,7 +150,7 @@ export function MobileBottomNav() {
             )}
           >
             <Settings size={18} aria-hidden="true" />
-            <span className="text-[7px] font-bold">More</span>
+            <span className="text-[11px] font-bold">More</span>
           </button>
         </div>
       </nav>

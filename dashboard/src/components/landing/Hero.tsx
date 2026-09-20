@@ -35,6 +35,8 @@ function BatteryArc() {
         className="hero-arc-draw"
         style={{ filter: 'drop-shadow(0 0 8px rgba(16,185,129,0.3))' }} />
       <text x="50" y="46" textAnchor="middle" className="fill-white text-[18px] font-bold font-mono">87</text>
+      {/* text-[7px] here is deliberately below the 11px legibility floor: inside an
+          SVG viewBox these are user units that scale with the gauge, not screen pixels. */}
       <text x="50" y="60" textAnchor="middle" className="fill-white/30 text-[7px] font-mono tracking-wider">PERCENT</text>
     </svg>
   );

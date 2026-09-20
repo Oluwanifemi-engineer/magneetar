@@ -23,13 +23,13 @@ export function CoordDisplay({ lat, lng }: CoordDisplayProps) {
           <div className="font-mono text-mag-primary text-sm font-bold tracking-tight">
             {lat.toFixed(6)}
           </div>
-          <div className="text-[10px] font-mono text-mag-text-dim/50 mt-0.5 font-bold">Latitude</div>
+          <div className="text-[11px] font-mono text-mag-text-dim/50 mt-0.5 font-bold">Latitude</div>
         </div>
         <div className="bg-mag-bg/40 border border-mag-border/30 rounded-lg p-3">
           <div className="font-mono text-mag-primary text-sm font-bold tracking-tight">
             {lng.toFixed(6)}
           </div>
-          <div className="text-[10px] font-mono text-mag-text-dim/50 mt-0.5 font-bold">Longitude</div>
+          <div className="text-[11px] font-mono text-mag-text-dim/50 mt-0.5 font-bold">Longitude</div>
         </div>
       </div>
     </div>

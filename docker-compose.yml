@@ -91,6 +91,11 @@ services:
         # Landing-page fallback version badge — deploy.sh exports this from the
         # repo VERSION file so the static fallback never drifts from the release.
         - NEXT_PUBLIC_APP_VERSION=${MT_APP_VERSION:-1.4.4}
+        # Optional. A free MapTiler key upgrades the basemap from the inverted
+        # OpenStreetMap fallback to MapTiler dark-matter (sharper cartography).
+        # Set MT_MAPTILER_KEY in the environment and rebuild the dashboard.
+        # See dashboard/src/lib/mapTiles.ts for the resolution order.
+        - NEXT_PUBLIC_MAPTILER_KEY=${MT_MAPTILER_KEY:-}
     container_name: magneetar-dashboard
     restart: unless-stopped
     ports:

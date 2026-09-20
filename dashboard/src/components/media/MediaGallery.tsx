@@ -130,10 +130,10 @@ export function MediaGallery() {
                   onEnded={() => setPlaying(false)}
                   onError={() => { setPlaying(false); setPlayError('Playback failed — the audio file may be unsupported.'); }} />
                 {playError && (
-                  <div className="mt-3 text-[10px] font-mono text-red-400 animate-fade-in">{playError}</div>
+                  <div className="mt-3 text-[11px] font-mono text-red-400 animate-fade-in">{playError}</div>
                 )}
                 <a href={`data:audio/mp4;base64,${itemData.data_b64}`} download={`evidence_${selectedItem.id}.m4a`}
-                  className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-mag-text-muted hover:text-mag-text transition-colors">
+                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-mag-text-muted hover:text-mag-text transition-colors">
                   <ChevronLeft size={11} className="rotate-90" />
                   DOWNLOAD FILE
                 </a>
@@ -148,7 +148,7 @@ export function MediaGallery() {
 
           <div className="mt-3 space-y-1.5">
             {selectedItem.lat && selectedItem.lng && (
-              <div className="flex justify-between text-[10px] font-mono">
+              <div className="flex justify-between text-[11px] font-mono">
                 <span className="text-mag-text-muted font-bold">Location</span>
                 <span className="text-mag-text font-bold">{selectedItem.lat.toFixed(6)}, {selectedItem.lng.toFixed(6)}</span>
               </div>
@@ -174,7 +174,7 @@ export function MediaGallery() {
           </div>
 
           {deleted && (
-            <div className="mb-2.5 flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/15 text-emerald-400 text-[10px] font-mono font-bold animate-fade-in">
+            <div className="mb-2.5 flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/15 text-emerald-400 text-[11px] font-mono font-bold animate-fade-in">
               <ShieldCheck size={11} />
               {deleted}
             </div>
@@ -204,7 +204,7 @@ export function MediaGallery() {
                       )}>
                       {manageMode && (
                         <span className={cn(
-                          'absolute top-2 right-2 w-4 h-4 rounded border flex items-center justify-center text-[9px] font-bold transition-all',
+                          'absolute top-2 right-2 w-4 h-4 rounded border flex items-center justify-center text-[11px] font-bold transition-all',
                           checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-mag-border text-transparent'
                         )}>✓</span>
                       )}
@@ -219,7 +219,7 @@ export function MediaGallery() {
                         <span>{item.type === 'photo' ? '📷' : '🎤'}</span>
                         {item.type.toUpperCase()}
                       </div>
-                      <div className="font-mono text-[10px] text-mag-text-muted mt-0.5 font-bold">
+                      <div className="font-mono text-[11px] text-mag-text-muted mt-0.5 font-bold">
                         {formatTimestamp(locationTimestamp(item))}
                       </div>
                     </button>
@@ -264,7 +264,7 @@ export function MediaGallery() {
               </div>
               <div className="min-w-0">
                 <div className="text-sm font-bold text-mag-text tracking-wide">DELETE MEDIA</div>
-                <div className="text-[9px] font-mono text-mag-text-muted uppercase tracking-[0.15em] font-bold mt-0.5">
+                <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-[0.15em] font-bold mt-0.5">
                   {selectedIds.size > 0 ? `${selectedIds.size} item(s)` : '1 item'} · irreversible
                 </div>
               </div>
@@ -275,7 +275,7 @@ export function MediaGallery() {
 
             <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg bg-amber-500/5 border border-amber-500/12">
               <Lock size={12} className="text-amber-400 shrink-0 mt-0.5" />
-              <div className="text-[10px] font-mono text-mag-text-dim leading-relaxed">
+              <div className="text-[11px] font-mono text-mag-text-dim leading-relaxed">
                 Deletions require a step-up password: <span className="font-bold text-mag-text">{stepUpPasswordHint()}</span>.
               </div>
             </div>
@@ -291,7 +291,7 @@ export function MediaGallery() {
               placeholder="Enter password"
             />
 
-            {deleteError && <div className="text-[10px] font-mono text-red-400 animate-fade-in">{deleteError}</div>}
+            {deleteError && <div className="text-[11px] font-mono text-red-400 animate-fade-in">{deleteError}</div>}
 
             <div className="flex gap-2">
               <MagButton

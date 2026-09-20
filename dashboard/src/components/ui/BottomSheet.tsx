@@ -221,7 +221,7 @@ export function BottomSheet({
           {state === 'peek' && (
             <button
               onClick={() => { setState('half'); onStateChange?.('half'); }}
-              className="absolute bottom-1 left-1/2 -translate-x-1/2 text-[8px] font-mono text-mag-text-muted uppercase tracking-widest"
+              className="absolute bottom-1 left-1/2 -translate-x-1/2 text-[11px] font-mono text-mag-text-muted uppercase tracking-widest"
             >
               ↑ Swipe up for more
             </button>
@@ -234,7 +234,7 @@ export function BottomSheet({
             {state === 'half' && (
               <button
                 onClick={() => { setState('peek'); onStateChange?.('peek'); }}
-                className="w-full text-center py-2 text-[8px] font-mono text-mag-text-muted uppercase tracking-widest"
+                className="w-full text-center py-2 text-[11px] font-mono text-mag-text-muted uppercase tracking-widest"
               >
                 ↓ Collapse
               </button>

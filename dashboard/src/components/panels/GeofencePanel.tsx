@@ -171,7 +171,7 @@ export function GeofencePanel() {
         <span className="mag-panel-label">Geofence Zones</span>
         <div className="ml-auto flex items-center gap-2">
           {canManage && (
-            <span className="text-[9px] font-mono text-mag-text-muted/60">
+            <span className="text-[11px] font-mono text-mag-text-muted/60">
               {zones && zones.length ? `${zones.length} zone${zones.length === 1 ? '' : 's'}` : 'No zones'}
             </span>
           )}
@@ -182,7 +182,7 @@ export function GeofencePanel() {
         {loading && !zones ? (
           <div className="text-center py-8">
             <Loader size={18} className="animate-spin mx-auto text-emerald-500/40" />
-            <div className="text-mag-text-muted text-[10px] font-mono mt-2">Loading zones...</div>
+            <div className="text-mag-text-muted text-[11px] font-mono mt-2">Loading zones...</div>
           </div>
         ) : !zones || zones.length === 0 ? (
           <div className="mag-empty">
@@ -216,7 +216,7 @@ export function GeofencePanel() {
                 </MagStatusPill>
               </div>
 
-              <div className="text-[9px] font-mono text-mag-text-muted leading-relaxed">
+              <div className="text-[11px] font-mono text-mag-text-muted leading-relaxed">
                 {formatCoordinate(zone.center_lat, 'lat')}, {formatCoordinate(zone.center_lng, 'lng')}
                 <span className="text-mag-text-muted/60"> · {Math.round(zone.radius_meters)}m</span>
               </div>
@@ -270,7 +270,7 @@ export function GeofencePanel() {
       </div>
 
       {!canManage ? (
-        <p className="text-center text-[9px] font-mono text-mag-text-muted py-2">
+        <p className="text-center text-[11px] font-mono text-mag-text-muted py-2">
           Read-only access — owner or admin can change zones.
         </p>
       ) : !formOpen ? (
@@ -336,7 +336,7 @@ export function GeofencePanel() {
               aria-label="Safe zone"
               className="accent-emerald-500 w-4 h-4"
             />
-            <span className="text-[9px] font-mono text-mag-text-dim font-bold">
+            <span className="text-[11px] font-mono text-mag-text-dim font-bold">
               Safe zone (alert when device LEAVES it)
             </span>
           </label>
@@ -363,8 +363,8 @@ export function GeofencePanel() {
                     className="accent-emerald-500 mt-0.5"
                   />
                   <div className="flex flex-col">
-                    <span className="block text-[9px] font-mono font-bold text-mag-text-dim">{opt.label}</span>
-                    <span className="block text-[8px] font-mono text-mag-text-muted/70 leading-relaxed">{opt.hint}</span>
+                    <span className="block text-[11px] font-mono font-bold text-mag-text-dim">{opt.label}</span>
+                    <span className="block text-[11px] font-mono text-mag-text-muted/70 leading-relaxed">{opt.hint}</span>
                   </div>
                 </label>
               ))}
@@ -372,7 +372,7 @@ export function GeofencePanel() {
           </div>
 
           {error && (
-            <div className="text-[10px] font-mono text-red-400">{error}</div>
+            <div className="text-[11px] font-mono text-red-400">{error}</div>
           )}
 
           <div className="mag-actions">

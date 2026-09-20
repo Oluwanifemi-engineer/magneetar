@@ -102,7 +102,7 @@ export function ErrorPanel() {
         >
           Unresolved only
         </MagButton>
-        <span className="text-[10px] font-mono text-mag-text-muted/60">
+        <span className="text-[11px] font-mono text-mag-text-muted/60">
           {totalCount} total
         </span>
       </div>
@@ -169,7 +169,7 @@ export function ErrorPanel() {
                   >
                     {error.level}
                   </MagStatusPill>
-                  <span className="text-[10px] font-mono text-mag-text-muted truncate flex-1">
+                  <span className="text-[11px] font-mono text-mag-text-muted truncate flex-1">
                     {error.request_path || error.source || 'unknown'}
                   </span>
                   {expandedId === error.id ? (
@@ -182,12 +182,12 @@ export function ErrorPanel() {
                   {error.message}
                 </div>
                 <div className="flex items-center gap-3 mt-1">
-                  <span className="flex items-center gap-1 text-[9px] font-mono text-mag-text-muted/60">
+                  <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted/60">
                     <Clock size={9} className="text-mag-text-muted" />
                     {formatTimestamp(error.timestamp)}
                   </span>
                   {error.request_ip && (
-                    <span className="flex items-center gap-1 text-[9px] font-mono text-mag-text-muted/60">
+                    <span className="flex items-center gap-1 text-[11px] font-mono text-mag-text-muted/60">
                       <Wifi size={9} className="text-mag-text-muted" />
                       {error.request_ip}
                     </span>
@@ -201,32 +201,32 @@ export function ErrorPanel() {
               <div className="px-3 pb-3 space-y-2 animate-fade-in border-t" style={{ borderColor: 'rgba(31,41,55,0.4)' }}>
                 {error.request_method && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-mono text-mag-text-muted/60 w-16">Method:</span>
-                    <span className="text-[10px] font-mono text-mag-text font-bold">{error.request_method}</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted/60 w-16">Method:</span>
+                    <span className="text-[11px] font-mono text-mag-text font-bold">{error.request_method}</span>
                   </div>
                 )}
                 {error.request_path && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-mono text-mag-text-muted/60 w-16">Path:</span>
-                    <span className="text-[10px] font-mono text-mag-text-muted/80 truncate">{error.request_path}</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted/60 w-16">Path:</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted/80 truncate">{error.request_path}</span>
                   </div>
                 )}
                 {error.request_ip && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-mono text-mag-text-muted/60 w-16">Client IP:</span>
-                    <span className="text-[10px] font-mono text-mag-text-muted">{error.request_ip}</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted/60 w-16">Client IP:</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted">{error.request_ip}</span>
                   </div>
                 )}
                 {error.device_id && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-mono text-mag-text-muted/60 w-16">Device:</span>
-                    <span className="text-[10px] font-mono text-mag-text font-bold">{error.device_id}</span>
+                    <span className="text-[11px] font-mono text-mag-text-muted/60 w-16">Device:</span>
+                    <span className="text-[11px] font-mono text-mag-text font-bold">{error.device_id}</span>
                   </div>
                 )}
                 {error.traceback && (
                   <div className="mt-2">
-                    <span className="text-[9px] font-mono text-mag-text-muted/60 block mb-1">Traceback:</span>
-                    <pre className="text-[9px] font-mono text-mag-text-muted/70 bg-mag-surface/40 border border-mag-border rounded p-2 overflow-x-auto max-h-32 leading-relaxed">
+                    <span className="text-[11px] font-mono text-mag-text-muted/60 block mb-1">Traceback:</span>
+                    <pre className="text-[11px] font-mono text-mag-text-muted/70 bg-mag-surface/40 border border-mag-border rounded p-2 overflow-x-auto max-h-32 leading-relaxed">
                       {error.traceback}
                     </pre>
                   </div>
@@ -234,7 +234,7 @@ export function ErrorPanel() {
                 {error.resolved && (
                   <div className="flex items-center gap-2 pt-1">
                     <CheckCircle size={10} className="text-mag-text" />
-                    <span className="text-[9px] font-mono text-mag-text">
+                    <span className="text-[11px] font-mono text-mag-text">
                       Resolved by {error.resolved_by || 'unknown'} {error.resolved_at ? formatTimestamp(error.resolved_at) : ''}
                     </span>
                   </div>

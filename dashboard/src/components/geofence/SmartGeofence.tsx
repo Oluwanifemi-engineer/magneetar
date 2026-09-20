@@ -280,7 +280,7 @@ export function SmartGeofence() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="My Home"
-                className="w-full px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary/50 text-mag-text"
+                className="w-full px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary-bright text-mag-text"
               />
             </div>
             <div>
@@ -315,7 +315,7 @@ export function SmartGeofence() {
                 step="0.0001"
                 value={form.lat}
                 onChange={(e) => setForm({ ...form, lat: parseFloat(e.target.value) })}
-                className="w-full px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary/50 text-mag-text"
+                className="w-full px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary-bright text-mag-text"
               />
             </div>
             <div>
@@ -325,7 +325,7 @@ export function SmartGeofence() {
                 step="0.0001"
                 value={form.lng}
                 onChange={(e) => setForm({ ...form, lng: parseFloat(e.target.value) })}
-                className="w-full px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary/50 text-mag-text"
+                className="w-full px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary-bright text-mag-text"
               />
             </div>
             <div>
@@ -334,7 +334,7 @@ export function SmartGeofence() {
                 type="number"
                 value={form.radius_meters}
                 onChange={(e) => setForm({ ...form, radius_meters: parseInt(e.target.value) })}
-                className="w-full px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary/50 text-mag-text"
+                className="w-full px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary-bright text-mag-text"
               />
             </div>
           </div>
@@ -349,7 +349,7 @@ export function SmartGeofence() {
                   max="23"
                   value={form.active_hours_start}
                   onChange={(e) => setForm({ ...form, active_hours_start: parseInt(e.target.value) })}
-                  className="w-20 px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary/50 text-mag-text"
+                  className="w-20 px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary-bright text-mag-text"
                 />
                 <span className="self-center text-mag-text-muted">to</span>
                 <input
@@ -358,7 +358,7 @@ export function SmartGeofence() {
                   max="23"
                   value={form.active_hours_end}
                   onChange={(e) => setForm({ ...form, active_hours_end: parseInt(e.target.value) })}
-                  className="w-20 px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary/50 text-mag-text"
+                  className="w-20 px-3 py-2 bg-mag-bg border border-mag-border rounded-lg focus:outline-none focus:border-mag-primary-bright text-mag-text"
                 />
               </div>
             </div>

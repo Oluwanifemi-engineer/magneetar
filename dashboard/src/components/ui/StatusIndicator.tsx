@@ -51,7 +51,7 @@ export function StatusIndicator({ isOnline, signal, lastSeen, className }: Statu
 
       {/* Status text */}
       <span className={cn(
-        'text-[10px] font-mono font-bold uppercase tracking-wider',
+        'text-[11px] font-mono font-bold uppercase tracking-wider',
         isOnline ? 'text-mag-primary/80' : 'text-mag-text-dim/50'
       )}>
         {isOnline ? 'ONLINE' : 'OFFLINE'}

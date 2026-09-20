@@ -300,9 +300,9 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
       <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1000]">
         <div className="bg-mag-surface-raised/95 backdrop-blur-xl border-mag-border px-4 py-2.5 flex items-center gap-2.5 animate-fade-in">
           <div className="w-2 h-2 rounded-full bg-amber-500" />
-          <span className="font-mono text-[10px] text-amber-400 font-bold uppercase tracking-wider">OFFLINE</span>
+          <span className="font-mono text-[11px] text-amber-400 font-bold uppercase tracking-wider">OFFLINE</span>
           <div className="h-4 w-px border-mag-border" />
-          <span className="font-mono text-[10px] text-mag-text-dim font-bold">
+          <span className="font-mono text-[11px] text-mag-text-dim font-bold">
             Last seen {relativeTime(lastSeen)}
           </span>
         </div>
@@ -315,10 +315,10 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
       <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1000]">
         <div className="bg-mag-surface-raised/95 backdrop-blur-xl border-mag-border px-4 py-2.5 flex items-center gap-2.5 animate-fade-in">
           <div className="w-2 h-2 rounded-full bg-amber-500" />
-          <span className="font-mono text-[10px] text-amber-400 font-bold uppercase tracking-wider">
+          <span className="font-mono text-[11px] text-amber-400 font-bold uppercase tracking-wider">
             SET POSITION
           </span>
-          <span className="font-mono text-[10px] text-mag-text-muted font-bold">
+          <span className="font-mono text-[11px] text-mag-text-muted font-bold">
             tap pin, then tap map
           </span>
         </div>
@@ -335,18 +335,18 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-cyan-500" />
-              <span className="font-mono text-[10px] text-mag-text-dim font-bold uppercase tracking-wider">YOU</span>
+              <span className="font-mono text-[11px] text-mag-text-dim font-bold uppercase tracking-wider">YOU</span>
             </div>
             <svg width="14" height="14" viewBox="0 0 16 16" className="text-mag-text-muted/50">
               <path d="M1 8h14M8 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="font-mono text-[10px] text-mag-text-dim font-bold uppercase tracking-wider">DEVICE</span>
+              <span className="font-mono text-[11px] text-mag-text-dim font-bold uppercase tracking-wider">DEVICE</span>
             </div>
             <div className="h-3 w-px border-mag-border" />
             <span className="font-mono text-sm font-bold text-mag-text tabular-nums">{formatDistance(distance)}</span>
-            <span className="font-mono text-[10px] text-mag-text-muted font-bold">away</span>
+            <span className="font-mono text-[11px] text-mag-text-muted font-bold">away</span>
           </div>
           <div className="flex items-center gap-1.5 mt-2">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-amber-500 shrink-0">
@@ -354,7 +354,7 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
               <line x1="12" y1="9" x2="12" y2="13"/>
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
-            <span className="font-mono text-[9px] text-amber-400/80 font-bold">
+            <span className="font-mono text-[11px] text-amber-400/80 font-bold">
               IP-derived (±{formatAccuracyMeters(userAccuracy!)}). Pin your spot for accuracy.
             </span>
           </div>
@@ -373,7 +373,7 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
           className="flex items-center gap-2 group/y disabled:opacity-50"
         >
           <div className="w-2 h-2 rounded-full bg-cyan-500 group-hover/y:scale-125 transition-transform" />
-          <span className="font-mono text-[10px] text-mag-text-dim font-bold group-hover/y:text-mag-text transition-colors">YOU</span>
+          <span className="font-mono text-[11px] text-mag-text-dim font-bold group-hover/y:text-mag-text transition-colors">YOU</span>
         </button>
         <svg width="14" height="14" viewBox="0 0 16 16" className="text-mag-text-muted/50">
           <path d="M1 8h14M8 1l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -384,15 +384,15 @@ function DistanceOverlay({ userPos, userAccuracy, userPinned, deviceLat, deviceL
           className="flex items-center gap-2 group/d"
         >
           <div className="w-2 h-2 rounded-full bg-emerald-500 group-hover/d:scale-125 transition-transform" />
-          <span className="font-mono text-[10px] text-mag-text-dim font-bold group-hover/d:text-mag-text transition-colors">DEVICE</span>
+          <span className="font-mono text-[11px] text-mag-text-dim font-bold group-hover/d:text-mag-text transition-colors">DEVICE</span>
         </button>
         <div className="h-3 w-px border-mag-border" />
         <span className="font-mono text-sm font-bold text-mag-text tabular-nums">
           {formatDistance(distance)}
         </span>
-        <span className="font-mono text-[10px] text-mag-text-muted font-bold">away</span>
+        <span className="font-mono text-[11px] text-mag-text-muted font-bold">away</span>
         {!userPinned && userAccuracy != null && userAccuracy > USER_ACCURACY_DISTANCE_MAX && (
-          <span className="font-mono text-[9px] text-amber-400/70 font-bold">
+          <span className="font-mono text-[11px] text-amber-400/70 font-bold">
             ±{formatAccuracyMeters(userAccuracy)}
           </span>
         )}
@@ -822,7 +822,7 @@ export function MapView() {
           {/* Pin position */}
           <button
             onClick={() => setPinning(!pinning)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
               pinning
                 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                 : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
@@ -836,7 +836,7 @@ export function MapView() {
           {/* Follow */}
           <button
             onClick={() => setFollowDevice(!followDevice)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
               followDevice
                 ? 'bg-emerald-500/15 text-emerald-400/80 border border-emerald-500/20'
                 : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
@@ -852,7 +852,7 @@ export function MapView() {
           {/* Trail */}
           <button
             onClick={() => setShowTrail(!showTrail)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
               showTrail
                 ? 'bg-mag-surface-raised/80 text-mag-text-dim border-mag-border/50'
                 : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
@@ -868,7 +868,7 @@ export function MapView() {
           {/* Satellite */}
           <button
             onClick={() => setShowSatellite(!showSatellite)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
               showSatellite
                 ? 'bg-mag-primary/15 text-mag-primary-bright border border-mag-primary/25'
                 : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
@@ -892,7 +892,7 @@ export function MapView() {
             <button
               onClick={handleNavigate}
               disabled={navigating}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-all bg-emerald-500/15 text-emerald-400/80 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-50"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all bg-emerald-500/15 text-emerald-400/80 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-50"
               title="Navigate to device"
             >
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -920,7 +920,7 @@ export function MapView() {
                   setPathIndex(0);
                 }
               }}
-              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[9px] font-mono font-bold uppercase tracking-wider transition-all ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
                 showPathTracker
                   ? 'bg-blue-500/15 text-blue-400/80 border border-blue-500/20'
                   : 'bg-mag-surface-raised backdrop-blur text-mag-text-muted border-mag-border hover:bg-mag-surface hover:text-mag-text-dim'
@@ -965,14 +965,14 @@ export function MapView() {
               className="w-32 sm:w-48 h-1.5 bg-mag-border rounded-full appearance-none cursor-pointer"
             />
 
-            <span className="font-mono text-[10px] text-white/50 font-bold tabular-nums min-w-[40px]">
+            <span className="font-mono text-[11px] text-mag-text-dim font-bold tabular-nums min-w-[40px]">
               {pathIndex + 1}/{trailLocations.length}
             </span>
 
             <select
               value={pathSpeed}
               onChange={(e) => setPathSpeed(Number(e.target.value))}
-              className="font-mono text-[10px] font-bold text-mag-text-dim bg-mag-surface-raised border-mag-border rounded-md px-2 py-1"
+              className="font-mono text-[11px] font-bold text-mag-text-dim bg-mag-surface-raised border-mag-border rounded-md px-2 py-1"
             >
               <option value={1}>1×</option>
               <option value={2}>2×</option>
@@ -981,7 +981,7 @@ export function MapView() {
             </select>
 
             {pathIndex > 0 && trailLocations[pathIndex] && (
-              <span className="font-mono text-[10px] text-mag-text-muted font-bold hidden sm:inline">
+              <span className="font-mono text-[11px] text-mag-text-muted font-bold hidden sm:inline">
                 {formatTimestamp(locationTimestamp(trailLocations[pathIndex]))}
               </span>
             )}

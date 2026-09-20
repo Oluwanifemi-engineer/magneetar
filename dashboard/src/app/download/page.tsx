@@ -286,7 +286,7 @@ export default function DownloadPage() {
       <LandingNav authed={authed} />
 
       <main className="relative max-w-5xl mx-auto px-6 sm:px-8 pt-20 pb-32">
-        <Link href="/" className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-white/30 hover:text-white/60 transition-all duration-300">
+        <Link href="/" className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-wider text-mag-text-muted hover:text-mag-text-dim transition-all duration-300">
           <ArrowLeft size={13} />
           BACK TO HOME
         </Link>
@@ -295,16 +295,16 @@ export default function DownloadPage() {
         <header className="mt-12 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-mag-border bg-mag-surface mb-6">
             <Smartphone size={12} className="text-mag-text-muted" />
-            <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">GET THE APP</span>
+            <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">GET THE APP</span>
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.05] text-white">
             Protect your phone
             <br />
-            <span className="text-white/30">with Magneetar.</span>
+            <span className="text-mag-text-muted">with Magneetar.</span>
           </h1>
 
-          <p className="mt-6 text-white/40 leading-relaxed max-w-2xl mx-auto text-[16px]">
+          <p className="mt-6 text-mag-text-dim leading-relaxed max-w-2xl mx-auto text-[16px]">
             One download. Complete protection. Real-time tracking, remote lock, evidence capture, and theft detection — all in one app.
           </p>
 
@@ -320,7 +320,7 @@ export default function DownloadPage() {
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="text-xl font-bold text-mag-text">{stat.value}</div>
-                <div className="text-[10px] font-mono text-mag-text-muted uppercase tracking-wider">{stat.label}</div>
+                <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -405,7 +405,7 @@ export default function DownloadPage() {
             )}
 
             {/* Trust signals — every one verifiable on this page */}
-            <div className="mt-6 flex flex-wrap items-center gap-6 text-[11px] text-white/30">
+            <div className="mt-6 flex flex-wrap items-center gap-6 text-[11px] text-mag-text-muted">
               {[
                 { icon: ShieldCheck, text: 'SHA-256 verified' },
                 { icon: Check, text: 'No ads, no tracking' },
@@ -416,21 +416,21 @@ export default function DownloadPage() {
                   <span className="text-mag-text-muted">{item.text}</span>
                 </div>
               ))}
-            </div>            <p className="mt-4 text-[11px] text-white/25">
+            </div>            <p className="mt-4 text-[11px] text-mag-text-muted">
               The source of this exact release is downloadable below —{' '}
               <a href={SOURCE_TARBALL_URL} target="_blank" rel="noopener noreferrer"
-                className="underline hover:text-white/60">
+                className="underline hover:text-mag-text-dim">
                 magneetar-v{checksum?.version || ''}-source.tar.gz
               </a>{' '}
               (SHA-256 verified in the Verify section).
             </p>
 
-            <p className="mt-4 text-[11px] text-white/25">
+            <p className="mt-4 text-[11px] text-mag-text-muted">
               Community recovery, offline device network, and advanced battery features are
               under development — we ship what we can prove today and improve the rest quietly.
             </p>
 
-            <p className="mt-4 text-[11px] text-white/25">
+            <p className="mt-4 text-[11px] text-mag-text-muted">
               Battery-conscious background protection is a priority, but battery behaviour
               depends on the device and is validated on real hardware — we don't quote numbers
               we haven't measured.
@@ -446,9 +446,9 @@ export default function DownloadPage() {
         <Reveal>
           <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight">
-              How to <span className="text-white/40">install</span>
+              How to <span className="text-mag-text-dim">install</span>
             </h2>
-            <p className="mt-3 text-white/40 text-[15px]">Get protected in under 5 minutes</p>
+            <p className="mt-3 text-mag-text-dim text-[15px]">Get protected in under 5 minutes</p>
           </div>
 
           <div className="mb-8 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-5">
@@ -490,12 +490,12 @@ export default function DownloadPage() {
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-mag-border bg-mag-surface mb-4">
               <BatteryCharging size={14} className="text-mag-text-muted" />
-              <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">OPTIMIZE</span>
+              <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-mag-text-muted">OPTIMIZE</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-white">
-              Keep protection <span className="text-white/30">alive</span>
+              Keep protection <span className="text-mag-text-muted">alive</span>
             </h2>
-            <p className="mt-3 text-white/40 text-[15px] max-w-xl mx-auto">
+            <p className="mt-3 text-mag-text-dim text-[15px] max-w-xl mx-auto">
               Some phone brands need extra settings to keep background apps running
             </p>
           </div>
@@ -521,9 +521,9 @@ export default function DownloadPage() {
         <Reveal delay={350} className="mt-20">
           <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-white">
-              Having trouble <span className="text-white/30">installing?</span>
+              Having trouble <span className="text-mag-text-muted">installing?</span>
             </h2>
-            <p className="mt-3 text-white/40 text-[15px]">Quick answers for the common hiccups</p>
+            <p className="mt-3 text-mag-text-dim text-[15px]">Quick answers for the common hiccups</p>
           </div>
 
           <div className="max-w-3xl mx-auto space-y-3">
@@ -553,7 +553,7 @@ export default function DownloadPage() {
         <Reveal delay={200} className="mt-20">
           <div className="text-center mb-10">
             <h2 className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-white">
-              What Magneetar <span className="text-white/30">gives you</span>
+              What Magneetar <span className="text-mag-text-muted">gives you</span>
             </h2>
           </div>
 
@@ -579,7 +579,7 @@ export default function DownloadPage() {
           <div className="rounded-2xl border-mag-border bg-mag-surface p-6">
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div>
-                <div className="text-[10px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">SHA-256 CHECKSUM — APK</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">SHA-256 CHECKSUM — APK</div>
                 {checksum ? (
                   <code className="text-[13px] font-mono text-emerald-400/70 break-all">{checksum.sha256}</code>
                 ) : (
@@ -599,7 +599,7 @@ export default function DownloadPage() {
           <div className="rounded-2xl border-mag-border bg-mag-surface p-6">
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div className="min-w-0">
-                <div className="text-[10px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">SOURCE TARBALL — SHA-256 (open source, per release)</div>
+                <div className="text-[11px] font-mono text-mag-text-muted tracking-widest font-bold mb-2">SOURCE TARBALL — SHA-256 (open source, per release)</div>
                 {sourceChecksum ? (
                   <code className="text-[13px] font-mono text-emerald-400/70 break-all">{sourceChecksum.sha256}</code>
                 ) : (
