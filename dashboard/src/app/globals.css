@@ -187,6 +187,13 @@
     @apply text-[10px] font-mono text-mag-text-muted leading-relaxed max-w-[220px];
   }
 
+  /* Basemap inversion — the no-key OpenStreetMap fallback is light and the
+     dashboard is dark-first, so the tile pane is flipped. Scoped to the tiles
+     only, so markers, popups and overlays keep their true colours. */
+  .mag-dark-tiles {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.65);
+  }
+
   /* Chip / inline tag */
   .mag-chip {
     @apply inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[8px] font-mono font-bold uppercase tracking-wider;

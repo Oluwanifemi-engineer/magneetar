@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { useStore } from '@/store/useStore';
 
 import { cn, openGoogleMapsDirections, formatDistance, formatDuration, isOnline, relativeTime, formatTimestamp, locationTimestamp } from '@/lib/utils';
+import { BASEMAP, DARK_TILE_CLASS } from '@/lib/mapTiles';
 import { getOSRMRoute, snapToRoad, NavigationRoute } from '@/services/navigation';
 import type { Location } from '@/types';
 
@@ -45,18 +46,9 @@ async function reverseGeocode(lat: number, lng: number): Promise<string> {
 }
 
 // ─── Map tiles ──────────────────────────────────────────────────────────────
+// The street basemap comes from the shared resolver (lib/mapTiles.ts) so every
+// map in the app agrees on the provider. Satellite lives here, below.
 const MAPTILER_KEY = process.env.NEXT_PUBLIC_MAPTILER_KEY || '';
-const MAP_TILE_URL = process.env.NEXT_PUBLIC_MAP_TILE_URL || '';
-const MAP_TILE_URL_RESOLVED =
-  MAP_TILE_URL ||
-  (MAPTILER_KEY
-    ? `https://api.maptiler.com/maps/dark-matter/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`
-    : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png');
-const MAP_TILE_ATTRIBUTION = MAP_TILE_URL
-  ? ''
-  : MAPTILER_KEY
-    ? '&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 // Satellite: MapTiler composite when a key exists (vendor-fallback imagery,
 // no placeholders at any zoom), otherwise Esri World Imagery raw XYZ — which
@@ -673,10 +665,11 @@ export function MapView() {
 
           <TileLayer
             key={showSatellite ? 'satellite' : 'street'}
-            url={showSatellite ? SATELLITE_TILE_URL : MAP_TILE_URL_RESOLVED}
-            attribution={showSatellite ? SATELLITE_ATTRIBUTION : MAP_TILE_ATTRIBUTION}
-            maxNativeZoom={showSatellite ? SATELLITE_MAX_NATIVE_ZOOM : 19}
+            url={showSatellite ? SATELLITE_TILE_URL : BASEMAP.url}
+            attribution={showSatellite ? SATELLITE_ATTRIBUTION : BASEMAP.attribution}
+            maxNativeZoom={showSatellite ? SATELLITE_MAX_NATIVE_ZOOM : BASEMAP.maxNativeZoom}
             maxZoom={21}
+            className={!showSatellite && BASEMAP.darken ? DARK_TILE_CLASS : undefined}
           />
 
           {/* Street paths over satellite imagery (roads only; no labels) */}

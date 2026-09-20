@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { cn } from '@/lib/utils';
 import { MapPin, Clock, Download, Filter, Layers } from 'lucide-react';
+import { BASEMAP, DARK_TILE_CLASS } from '@/lib/mapTiles';
 
 // Dynamic imports for SSR safety
 const MapContainer = dynamic(() => import('react-leaflet').then(m => m.MapContainer), { ssr: false });
@@ -244,8 +245,11 @@ export function LocationHeatmap({ deviceId, className }: LocationHeatmapProps) {
         style={{ background: '#1a1a2e' }}
       >
         <TileLayer
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url={BASEMAP.url}
+          attribution={BASEMAP.attribution}
+          maxNativeZoom={BASEMAP.maxNativeZoom}
+          maxZoom={21}
+          className={BASEMAP.darken ? DARK_TILE_CLASS : undefined}
         />
 
         {/* Trail */}

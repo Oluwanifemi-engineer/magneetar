@@ -84,7 +84,8 @@ const PERSIST_KEYS: (keyof MagneetarState)[] = [
   'isConnected',
   'sidebarOpen',
   'mapCenter',
-  'mapZoom',
+  // mapZoom is deliberately NOT persisted: nothing in the app writes it, so a
+  // stored value only pinned every later session to a stale zoom level.
   'followDevice',
   'showTrail',
 ];
@@ -176,9 +177,10 @@ export const useStore = create<MagneetarState>()(
       media: [],
       setMedia: (media) => set({ media }),
 
-      // Map
-      mapCenter: [9.0820, 8.6753],
-      mapZoom: 6,
+      // Map — Lagos at city scale. A country-wide default made an empty fleet
+      // look like a broken map; selecting a device flies the view to z16.
+      mapCenter: [6.5244, 3.3792],
+      mapZoom: 11,
       followDevice: true,
       showTrail: true,
 

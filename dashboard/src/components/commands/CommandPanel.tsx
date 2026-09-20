@@ -163,6 +163,21 @@ export function CommandPanel() {
 
   return (
     <div className="p-3 space-y-3">
+      {/* No device selected. Deliberately a notice rather than an early return:
+          this panel still has real content without a device — the command
+          history — so blanking the whole column would hide it. */}
+      {!selectedDevice && (
+        <div className="flex items-start gap-2.5 px-3 py-3 rounded-xl bg-mag-surface/40 border border-mag-border/50">
+          <Radio size={13} className="text-mag-text-muted mt-0.5 shrink-0" />
+          <div>
+            <div className="text-[11px] font-bold text-mag-text-dim">No device selected</div>
+            <div className="text-[10px] font-mono text-mag-text-muted leading-relaxed">
+              Select a device to send remote commands — locate, lock, alarm or wipe.
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Offline SMS relay notice */}
       {smsRelayActive && (
         <div className="flex items-start gap-2.5 px-3 py-3 rounded-xl bg-blue-500/[0.08] border border-blue-500/15 text-blue-400/80 animate-fade-in">

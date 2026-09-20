@@ -164,7 +164,7 @@ function MobilePeekContent() {
 }
 
 export default function DashboardPage() {
-  const { activeTab, setActiveTab, devices, selectedDeviceId, _hasHydrated, setSidebarOpen, sidebarOpen } = useStore();
+  const { activeTab, setActiveTab, devices, selectedDeviceId, _hasHydrated, setSidebarOpen, sidebarOpen, isConnected } = useStore();
   const [rightPanelOpen, setRightPanelOpen] = useState(false);
   const [mobileSheetState, setMobileSheetState] = useState<'peek' | 'half' | 'full' | 'hidden'>('hidden');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -346,8 +346,20 @@ export default function DashboardPage() {
             {/* Panel header */}
             <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor: 'rgba(31,41,55,0.5)' }}>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse" />
-                <span className="text-[10px] font-mono text-emerald-400/70 font-bold uppercase tracking-wider">Live</span>
+                {/* Bound to the real connection state — this badge used to pulse
+                    "Live" unconditionally, contradicting the sidebar's OFFLINE. */}
+                <span className={cn(
+                  'w-1.5 h-1.5 rounded-full transition-all duration-300',
+                  isConnected
+                    ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse'
+                    : 'bg-mag-surface-raised'
+                )} />
+                <span className={cn(
+                  'text-[10px] font-mono font-bold uppercase tracking-wider transition-colors',
+                  isConnected ? 'text-emerald-400/70' : 'text-mag-text-muted'
+                )}>
+                  {isConnected ? 'Live' : 'Offline'}
+                </span>
               </div>
               <button
                 onClick={() => setRightPanelOpen(false)}                 className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-surface-hover transition-colors"
