@@ -197,7 +197,87 @@ existing device-lock vendors; victims say they never filed and never would; no o
 budget line. If that is what we hear, the honest answer is that Magneetar should not proceed —
 and that is a real possible outcome worth finding out in two weeks rather than two years.
 
-## 6. Sources
+## 6. The genuinely unsolved problem — the one asymmetry in the data
+
+Everything in §3 is *underserved*. This is different: a capability that provably works, that
+is implemented on one platform, is missing on the platform that holds ~80 % of this market,
+and is **not sold to individuals at all**.
+
+### 6.1 The proof that it works: Apple's Activation Lock
+
+Binding a phone to its owner so that a thief cannot reuse or resell it is the only
+intervention in this research with a **measured effect on theft itself** — as opposed to on
+recovery, which is 2–12 % everywhere and largely outside anyone's control.
+
+| Measure | Result |
+|---|---|
+| iPhone thefts, first 6 months after iOS 7 Activation Lock | **−38 %** (−24 % London) |
+| iPhone thefts, 12 months (NYC / San Francisco / London) | **−25 % / −40 % / −50 %** |
+| Verdict | US FCC reported it as *significantly* reducing theft |
+
+Note what this is: not detection, not tracking, not a better app. **Removing the incentive.**
+A phone that is worthless to a thief is a phone nobody steals.
+
+### 6.2 Android has no consumer equivalent — and its protection is porous
+
+Google's Factory Reset Protection is not Activation Lock, and the difference is documented on
+Google's own developer site: **"Factory reset protection is disabled if OEM unlocking is enabled
+in Developer Options."** Bypass guides, tools and paid unlockers for FRP are abundant and
+long-standing. The practical consequence: **a stolen Android keeps its resale value**, which is
+why thieves take Android phones.
+
+### 6.3 The mechanism that *would* match it exists — and is enterprise-only
+
+The capability that closes this gap is **Android Device Owner / fully managed provisioning**,
+which MDM vendors document as able to **prevent factory reset entirely** on a managed device —
+the thief cannot wipe it back to a sellable state.
+
+The market for it is exclusively **IT departments**: Miradore, ManageEngine, LogMeIn, 42Gears,
+NinjaOne and every other MDM. **No consumer can buy "my phone cannot be stolen from me" as a
+product.** The only non-enterprise commercial users are device *financiers*, and they deploy it
+for **default enforcement** — protecting the seller's balance sheet, not the owner's phone.
+
+That gap is real, and it is not congestion:
+
+- The technology is proven, available, and already in this codebase's competence
+  (persistence, Device Admin, OEM survival)
+- The beneficiary is different from every incumbent: the *owner*, not the lender
+- Google does not offer it to consumers; Apple offers it only inside its own walled garden
+- It attacks the *incentive* to steal rather than the *recovery* of a phone already gone — the
+  only lever with measured effect
+
+### 6.4 The hard part — and it is a real one
+
+**Device Owner can only be set during initial device setup**, before any accounts are added.
+There is no retrofit. So this product cannot be an app someone installs on a phone they have
+been using for a year — it must win **the provisioning moment**, or be applied to a phone that
+has just been factory reset on purpose.
+
+That is not a small problem; it is *the* problem. It also, usefully, points at where such a
+moment genuinely occurs at scale: a phone being set up for the first time, whether at purchase,
+at a shop, or by a financier before hand-over.
+
+### 6.5 What would falsify this wedge
+
+1. **Play policy** — can a Device Owner / DPC app ship on Play for consumers at all, or does it
+   require enterprise distribution? Unverified and decisive.
+2. **Parts value** — in the Nigerian resale market, does a phone that cannot be reset still hold
+   value as parts? If yes, deterrence is partial.
+3. **Owner tolerance** — will people accept a phone they cannot factory reset themselves, with
+   release held by the owner's own key? This is the adoption question.
+4. **Abuse perception** — the same capability resembles stalkerware. It must be owner-consented,
+   owner-controlled and non-transferable, or it becomes a liability rather than a product.
+
+### 6.6 Second candidate, worth noting
+
+A LinkedIn claim of **~80 % recovery using private (non-police) actors**, against 11.7 % through
+the police, plus an Ibadan study finding **68 % of victims would put themselves in danger to
+retrieve a device**, suggests a genuine unmet need for **professional recovery assistance** — a
+service, not an app. Less defensible as software; worth testing in the same conversations.
+
+---
+
+## 7. Sources
 
 - NBS, *Crime Experience and Security Perception Survey* (May 2023–Apr 2024), via BusinessDay,
   "Nigeria records nearly 3,000 phone thefts per hour in one year" (24 Dec 2024)
