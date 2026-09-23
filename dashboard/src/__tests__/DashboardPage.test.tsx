@@ -49,7 +49,7 @@ Object.defineProperty(window, 'matchMedia', {
 // re-render and assert the page reacted.
 let mockSidebarOpen = false;
 let mockHasHydrated = true;
-let mockActiveTab = 'sentinel';
+let mockActiveTab = 'waari';
 let mockIsConnected = true;
 const mockSetSidebarOpen = jest.fn();
 const mockSetActiveTab = jest.fn();
@@ -90,7 +90,7 @@ jest.mock('@/components/ui/Tabs', () => ({ Tabs: () => <div data-testid="tabs" /
 jest.mock('@/components/ErrorBoundary', () => ({
   ErrorBoundary: ({ children }: any) => <div>{children}</div>,
 }));
-jest.mock('@/components/panels/SentinelPanel', () => ({ SentinelPanel: () => null }));
+jest.mock('@/components/panels/WaariPanel', () => ({ WaariPanel: () => null }));
 jest.mock('@/components/panels/EvidencePanel', () => ({ EvidencePanel: () => null }));
 jest.mock('@/components/panels/GeofencePanel', () => ({ GeofencePanel: () => null }));
 jest.mock('@/components/panels/ErrorPanel', () => ({ ErrorPanel: () => null }));
@@ -105,7 +105,7 @@ describe('DashboardPage', () => {
     jest.clearAllMocks();
     mockSidebarOpen = false;
     mockHasHydrated = true;
-    mockActiveTab = 'sentinel';
+    mockActiveTab = 'waari';
     mockIsConnected = true;
   });
 

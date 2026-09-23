@@ -88,7 +88,7 @@ curl -s https://api.magneetar.me/health
 | 3.2 | Rename the device from the dashboard | New name persists on the map + panel | ☐ |
 | 3.3 | Walk 20–50 m with the phone | Map pin moves and settles (Kalman-filtered, no teleporting); accuracy + battery shown | ☐ |
 | 3.4 | Trigger **LOCATION BURST** from the dashboard | 5 fresh fixes reported; map converges on the current position | ☐ |
-| 3.5 | Check **Sentinel** panel | Sentinel score ~0 at rest (no anomalies) | ☐ |
+| 3.5 | Check **Waari** panel | Waari score ~0 at rest (no anomalies) | ☐ |
 
 ---
 
@@ -122,7 +122,7 @@ notification, then retry. The dashboard honestly shows "Unarmed" when capture is
 
 ---
 
-## 6. Theft Mode & Sentinel
+## 6. Theft Mode & Waari
 
 > ⚠️ **Do this on a disposable phone or a phone you can recover** — SIM-swap arming is
 > a live theft response.
@@ -130,7 +130,7 @@ notification, then retry. The dashboard honestly shows "Unarmed" when capture is
 | # | Action | Expected Result | Pass/Fail |
 |---|--------|-----------------|-----------|
 | 6.1 | **SIM-swap test:** power off, swap the SIM for a different one, power on | SIM-change alert fires (push/email/WhatsApp per your alert settings); **theft mode arms** | ☐ |
-| 6.2 | Dashboard **Sentinel** panel | Sentinel score rises; theft detected state shown; evidence case auto-created | ☐ |
+| 6.2 | Dashboard **Waari** panel | Waari score rises; theft detected state shown; evidence case auto-created | ☐ |
 | 6.3 | While armed, issue **PHOTO / FRONT / AUDIO** | Capture runs even with screen locked (armed MediaCaptureService) | ☐ |
 | 6.4 | Evidence panel | Photos/audio + location trail present with **SHA-256 chain-of-custody** hashes | ☐ |
 | 6.5 | Guardian network panel | Device marked lost; nearby guardians (if any) can submit sightings | ☐ |
@@ -159,7 +159,7 @@ permissions. After you test the sideload build, confirm you understand:
 - **No offline SMS relay** in the Play build (offline queue + FCM commands still work).
 - **No SMS/phone-state permissions** → Play Protect and Play review see a clean
   permission profile (this is the point of the split).
-- Everything else (tracking, commands, Sentinel, guardian, wipe, lock, capture) is
+- Everything else (tracking, commands, Waari, guardian, wipe, lock, capture) is
   identical — same codebase, same signing key, same `targetSdk 36`.
 
 ---
@@ -173,7 +173,7 @@ permissions. After you test the sideload build, confirm you understand:
 | §3 | Live tracking | ☐ | |
 | §4 | Remote commands | ☐ | |
 | §5 | Background persistence | ☐ | |
-| §6 | Theft mode & Sentinel | ☐ | |
+| §6 | Theft mode & Waari | ☐ | |
 | §7 | Offline & alerts | ☐ | |
 | §8 | Play-flavor understanding | ☐ | |
 

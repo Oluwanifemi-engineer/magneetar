@@ -14,7 +14,7 @@ const TOUR_STEPS = [
     stat: '3s updates',
   },
   {
-    id: 'sentinel',
+    id: 'waari',
     icon: Shield,
     title: 'Theft Detection',
     description:

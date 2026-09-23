@@ -416,7 +416,7 @@ export default function DownloadPage() {
                 { icon: Lock, text: 'Remote lock & alarm', color: 'text-white' },
                 { icon: Trash2, text: 'Remote wipe (factory reset)', color: 'text-white' },
                 { icon: Camera, text: 'Photo & audio evidence capture', color: 'text-white' },
-                { icon: Shield, text: 'Sentinel theft detection', color: 'text-white' },
+                { icon: Shield, text: 'Waari theft detection', color: 'text-white' },
                 { icon: MapPin, text: 'Geofence safe zones', color: 'text-white' },
                 {
                   icon: Zap,

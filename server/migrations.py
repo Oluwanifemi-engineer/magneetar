@@ -18,7 +18,7 @@ from typing import Callable, List, Optional
 logger = logging.getLogger(__name__)
 
 # Current schema version
-CURRENT_VERSION = 17  # Increment when adding migrations
+CURRENT_VERSION = 18  # Increment when adding migrations
 
 
 class Migration:
@@ -455,6 +455,20 @@ def migration_017_p2p_pairings(conn: sqlite3.Connection):
     )
     conn.execute("CREATE INDEX IF NOT EXISTS idx_p2p_pairings_owner ON p2p_pairings(owner_user_id)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_p2p_pairings_code ON p2p_pairings(pair_code_hash)")
+
+
+@register_migration(18, "Rename sentinel_score to waari_score")
+def migration_018_waari_rename(conn: sqlite3.Connection):
+    """Rename sentinel_score → waari_score on devices + locations (2026-09).
+
+    Idempotent: OperationalError (duplicate column name / no such column)
+    means the DB is fresh (created with the new name) or already migrated.
+    Mirrors the guarded ALTERs in database.init_db() — both paths converge."""
+    for table in ("devices", "locations"):
+        try:
+            conn.execute(f"ALTER TABLE {table} RENAME COLUMN sentinel_score TO waari_score")
+        except sqlite3.OperationalError:
+            pass  # Already renamed, or fresh DB with the new column
 
 
 def init_migrations():

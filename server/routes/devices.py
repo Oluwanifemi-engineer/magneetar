@@ -50,7 +50,7 @@ from models import (
     TelemetryPing,
 )
 from pydantic import BaseModel
-from sentinel import sentinel
+from waari import waari
 from websocket_manager import broadcast_to_dashboards, update_device_owner
 from write_queue import enqueue_write, write_queue_enabled
 
@@ -443,7 +443,7 @@ def _persist_location(
         return
     # At-rest encryption (v1.5): when MT_ENCRYPTION_KEY is configured, the
     # coordinates are AES-256-GCM encrypted with the per-device HKDF key — the
-    # row stores 0.0 placeholders + ciphertext in location_data. Sentinel and
+    # row stores 0.0 placeholders + ciphertext in location_data. Waari and
     # the WebSocket feed already run on the in-memory `report` payload, so
     # encrypting at the DB boundary never affects theft detection.
     lat, lng, loc_enc, loc_data = encrypt_location_for_store(report.lat, report.lng, device_id)
@@ -453,7 +453,7 @@ def _persist_location(
            step_count, provider, gps_satellite_count, wifi_bssids, cell_tower_ids,
            ble_devices_nearby, battery_percent, is_charging, network_type,
            signal_strength_dbm, is_location_enabled, is_airplane_mode,
-           sim_changed, sim_serial_hash, sentinel_score, threat_level, anomalies,
+           sim_changed, sim_serial_hash, waari_score, threat_level, anomalies,
            device_timestamp, server_timestamp, was_queued, queued_at,
            queue_position, ping_sequence, location_encrypted, location_data)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
@@ -499,7 +499,7 @@ def _persist_location(
     # COALESCE: an old app build that doesn't send capture_armed (None) must
     # not wipe the stored state — the column keeps its last known value.
     conn.execute(
-        "UPDATE devices SET last_seen=?, sentinel_score=?, capture_armed=COALESCE(?, capture_armed) WHERE id=?",
+        "UPDATE devices SET last_seen=?, waari_score=?, capture_armed=COALESCE(?, capture_armed) WHERE id=?",
         (now, score, report.capture_armed, device_id),
     )
 
@@ -646,7 +646,7 @@ async def post_location(
         ).fetchall()
         return {"status": "ok", "commands_pending": len(commands), "server_time": now}
 
-    is_valid, reason = sentinel.validate_report(report, None)
+    is_valid, reason = waari.validate_report(report, None)
     if not is_valid:
         log_audit("invalid_location_report", actor=device_id, details=reason)
     ts = report.device_timestamp or now
@@ -656,7 +656,7 @@ async def post_location(
         (device_id,),
     ).fetchall()
 
-    # Sentinel's haversine/geofence math runs on REAL coordinates — decrypt
+    # Waari's haversine/geofence math runs on REAL coordinates — decrypt
     # any encrypted history rows before compute_score (encrypted rows carry
     # 0.0 placeholders in lat/lng; passing those through would poison the
     # movement/velocity signals).
@@ -665,7 +665,7 @@ async def post_location(
         hd = dict(h)
         hd["lat"], hd["lng"] = decrypt_location_row(hd)
         history_dicts.append(hd)
-    score, threat_level, anomalies = sentinel.compute_score(report, history_dicts)
+    score, threat_level, anomalies = waari.compute_score(report, history_dicts)
 
     # Batched path (opt-in, MT_WRITE_BATCH_MS>0): defer the INSERT + device
     # UPDATE to this worker's write queue so the request NEVER contends for
@@ -709,7 +709,7 @@ async def post_location(
         db.commit()
 
     if score >= settings.THEFT_SCORE_THRESHOLD:
-        sentinel.auto_activate_theft_mode(device_id, score)
+        waari.auto_activate_theft_mode(device_id, score)
         track("theft_detected", device_id=device_id, score=score, threat_level=threat_level)
         await alert_engine.send_all(
             device_id,
@@ -735,7 +735,7 @@ async def post_location(
     # Failed-unlock "theftie" reaction (COMPETITOR_AUDIT P1 #4): repeated
     # failed unlock attempts strongly suggest a stranger in possession, and
     # the owner must know NOW while the device is still with the thief.
-    # Sentinel already scored the signal above (+20, if it crossed the
+    # Waari already scored the signal above (+20, if it crossed the
     # threshold); here we queue the evidence pair (front photo + ambient
     # audio — the same commands geofence exits use) and fire an
     # always-deliver alert. Deduped: _queue_failed_unlock_reaction skips
@@ -761,7 +761,7 @@ async def post_location(
     geofences = db.execute("SELECT * FROM geofences WHERE device_id=? AND active=1", (device_id,)).fetchall()
 
     if geofences:
-        triggered = sentinel.check_geofences(report, [dict(g) for g in geofences])
+        triggered = waari.check_geofences(report, [dict(g) for g in geofences])
         # Collect the exits that need an alert so the alert fires AFTER the
         # transaction below is committed — send_all() opens its OWN connection
         # and writes alert rows; calling it while this request connection still
@@ -829,6 +829,8 @@ async def post_location(
                 "lng": report.lng,
                 "speed": report.speed,
                 "battery": report.battery_percent,
+                "waari_score": score,
+                # Legacy key for pre-rename dashboards still consuming the live feed.
                 "sentinel_score": score,
                 "threat_level": threat_level,
                 "timestamp": now,
@@ -914,17 +916,26 @@ async def post_media(
     now = datetime.now(timezone.utc).isoformat()
     ts = report.timestamp or now
 
-    # Media storage refactor (v1.4): evidence bytes go to DISK via
-    # media_store.py — validated (per-type size caps + magic bytes) BEFORE
-    # any decode, so an oversized or bogus payload is rejected with 413/415
-    # instead of spiking memory or bloating the SQLite file. The row keeps
-    # metadata + the file's SHA-256; legacy base64 stays empty for new rows.
-    from media_store import MediaValidationError, save_media
+    # Media storage refactor (v1.4): evidence bytes are validated
+    # (per-type size caps + magic bytes) BEFORE any decode or backend
+    # write, so an oversized or bogus payload is rejected with 413/415
+    # instead of spiking memory or bloating the DB. Since stage S0 the
+    # bytes then go to object storage (R2) when MT_R2_* is configured,
+    # disk otherwise — media_store.py owns the switch.
+    #
+    # Storage failures are 503, never a silent fallback: evidence lost to
+    # a swallowed backend error is evidence that never existed, and the
+    # owner must see the upload fail while the phone can still retry.
+    # 503 (not 500) marks it as an OPERATOR/infrastructure condition that
+    # resolves itself when storage is healthy again.
+    from media_store import MediaValidationError, StorageBackendError, save_media
 
     try:
         stored = save_media(device_id, report.type, report.data_b64)
     except MediaValidationError as e:
         raise HTTPException(status_code=e.status_code, detail=str(e))
+    except StorageBackendError as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
     data = base64.b64decode(report.data_b64)
     sha256_hash = hashlib.sha256(data).hexdigest()
@@ -1110,21 +1121,21 @@ async def post_heartbeat(
     db.commit()
 
     # Device admin being disabled is a strong theft signal (weight 40 in
-    # sentinel.THEFT_SIGNALS), but it must NOT auto-activate stolen mode from a
+    # waari.THEFT_SIGNALS), but it must NOT auto-activate stolen mode from a
     # bare heartbeat: escalation is reserved for the location path's
     # confirmation-gated score (>= THEFT_SCORE_THRESHOLD). Persist the elevated
     # score so the dashboard reflects the signal; the location path still owns
     # escalation to stolen.
     if hb.device_admin_active is False:
         db.execute(
-            "UPDATE devices SET sentinel_score = MAX(sentinel_score, 40) WHERE id=?",
+            "UPDATE devices SET waari_score = MAX(waari_score, 40) WHERE id=?",
             (device_id,),
         )
         db.commit()
 
     # Location/airplane state over the heartbeat too (G1-10): a device with
     # location services OFF pings 0,0 — the location path rejects the
-    # coordinates BEFORE Sentinel can score them — so location_disabled (+20)
+    # coordinates BEFORE Waari can score them — so location_disabled (+20)
     # and airplane_mode (+15) never registered (and the app didn't report
     # them at all). Same belt-and-braces pattern as admin_disabled above:
     # carry the state on the heartbeat and raise the persisted score so the
@@ -1133,12 +1144,12 @@ async def post_heartbeat(
     # fresher score authoritative.
     hb_signal_score = 0
     if hb.is_location_enabled is False:
-        hb_signal_score += sentinel.THEFT_SIGNALS["location_disabled"]["weight"]
+        hb_signal_score += waari.THEFT_SIGNALS["location_disabled"]["weight"]
     if hb.is_airplane_mode:
-        hb_signal_score += sentinel.THEFT_SIGNALS["airplane_mode_on"]["weight"]
+        hb_signal_score += waari.THEFT_SIGNALS["airplane_mode_on"]["weight"]
     if hb_signal_score:
         db.execute(
-            "UPDATE devices SET sentinel_score = MAX(sentinel_score, ?) WHERE id=?",
+            "UPDATE devices SET waari_score = MAX(waari_score, ?) WHERE id=?",
             (hb_signal_score, device_id),
         )
         db.commit()
@@ -1220,20 +1231,20 @@ async def upload_offline_queue(
             "SELECT * FROM locations WHERE device_id=? ORDER BY server_timestamp DESC LIMIT 10",
             (device_id,),
         ).fetchall()
-        # Same decryption-before-Sentinel contract as the live path (above):
+        # Same decryption-before-Waari contract as the live path (above):
         # encrypted history rows must expose real coordinates to the scorer.
         history_dicts = []
         for h in history:
             hd = dict(h)
             hd["lat"], hd["lng"] = decrypt_location_row(hd)
             history_dicts.append(hd)
-        score, threat_level, anomalies = sentinel.compute_score(ping, history_dicts)
+        score, threat_level, anomalies = waari.compute_score(ping, history_dicts)
 
         lat, lng, loc_enc, loc_data = encrypt_location_for_store(ping.lat, ping.lng, device_id)
         db.execute(
             """INSERT INTO locations (device_id, lat, lng, altitude, accuracy_horizontal,
                confidence_level, speed, bearing, activity_type, provider,
-               battery_percent, is_charging, network_type, sentinel_score,
+               battery_percent, is_charging, network_type, waari_score,
                threat_level, anomalies, device_timestamp, server_timestamp, was_queued,
                queued_at, queue_position, ping_sequence, location_encrypted, location_data)
                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",

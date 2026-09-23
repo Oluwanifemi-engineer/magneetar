@@ -215,7 +215,7 @@ Complete with these answers:
 
 ### H. Store listing assets
 - Icon, feature graphic (1024×500), phone screenshots (min 2, recommend 6–8), short description (≤80 chars), full description.
-- Suggested short: *"Military-grade anti-theft tracking for Android — Sentinel AI theft detection & recovery."*
+- Suggested short: *"Military-grade anti-theft tracking for Android — Waari theft detection & recovery."*
 - Privacy policy URL must point to the **publicly hosted** `/privacy` page (e.g. `https://magneetar.me/privacy`), not localhost.
 
 ### I. Account deletion (User Data policy) ✅ IMPLEMENTED
@@ -275,7 +275,7 @@ Console flow (one-time, ~45 min):
      (`DELETE /api/auth/user/account` + per-device `DELETE
      /api/dashboard/devices/{id}`).
 3. **Store listing:** short description ≤80 chars (suggested: "Military-grade
-   anti-theft tracking — Sentinel AI theft detection & recovery"), full
+   anti-theft tracking — Waari theft detection & recovery"), full
    description, icon, **feature graphic 1024×500**, **6–8 phone screenshots**
    (incl. the background-location prominent-disclosure dialog — still to
    capture), app category (Tools/Security).

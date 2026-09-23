@@ -1,10 +1,10 @@
 """
-Security & Sentinel Domain
+Security & Waari Domain
 
-Owns: Theft detection engine (Sentinel), motion analysis, unauthorized
+Owns: Theft detection engine (Waari), motion analysis, unauthorized
       movement detection, security alert escalation, threat scoring.
 
-Extracted from: sentinel.py, routes/devices.py (theft detection portions)
+Extracted from: waari.py, routes/devices.py (theft detection portions)
 
 Domain Events Published:
   - theft_detected         {device_id, confidence, location, trigger}
@@ -25,19 +25,19 @@ from database import log_audit
 from logging_config import get_logger
 from models import TelemetryPing
 
-# The actual SentinelEngine lives in sentinel.py — import and re-export it
+# The actual WaariEngine lives in waari.py — import and re-export it
 # so domains/security is the canonical import path for theft detection.
-from sentinel import (
-    SentinelEngine,
-    sentinel,
+from waari import (
+    WaariEngine,
+    waari,
 )
 
 logger = get_logger("magneetar.security")
 
 # Re-export for consumers that want the singleton directly.
 __all__ = [
-    "sentinel",
-    "SentinelEngine",
+    "waari",
+    "WaariEngine",
     "auto_activate_theft_mode",
     "compute_and_persist_score",
     "check_geofence_transitions",
@@ -54,14 +54,14 @@ def compute_and_persist_score(
 ) -> tuple[int, str, list[str]]:
     """Compute the threat score for a telemetry ping and persist the result.
 
-    Reads the last 10 location rows to build the history context Sentinel needs.
+    Reads the last 10 location rows to build the history context Waari needs.
     Decrypts any encrypted history rows before computing the score (encrypted
     rows carry 0.0 placeholders in lat/lng — passing those through would poison
     the movement/velocity signals).
 
     Returns (score, threat_level, anomalies).
     """
-    # History for Sentinel: last 10 location rows, newest first.
+    # History for Waari: last 10 location rows, newest first.
     history = conn.execute(
         """SELECT * FROM locations
            WHERE device_id=?
@@ -75,16 +75,16 @@ def compute_and_persist_score(
         hd["lat"], hd["lng"] = __import__("encryption").decrypt_location_row(hd)
         history_dicts.append(hd)
 
-    score, threat_level, anomalies = sentinel.compute_score(report, history_dicts)
+    score, threat_level, anomalies = waari.compute_score(report, history_dicts)
 
     # Persist the score + threat level on the location row is already done
     # by the telemetry domain's persist_location() — this function is called
     # BEFORE persist_location, so the score is returned for the caller to
-    # store. But we also update the device-level sentinel_score here so the
+    # store. But we also update the device-level waari_score here so the
     # dashboard's device list shows the current score even before the first
     # location row is read back.
     conn.execute(
-        "UPDATE devices SET sentinel_score=? WHERE id=?",
+        "UPDATE devices SET waari_score=? WHERE id=?",
         (score, device_id),
     )
     conn.commit()
@@ -131,15 +131,15 @@ def auto_activate_theft_mode(
     conn.execute(
         """UPDATE devices
            SET is_stolen=1, theft_confirmed_at=?,
-               operating_mode='stolen', sentinel_score=?
+               operating_mode='stolen', waari_score=?
            WHERE id=?""",
         (now, score, device_id),
     )
 
     # Create evidence case.
-    from sentinel import SentinelEngine
+    from waari import WaariEngine
 
-    case_id = SentinelEngine()._generate_case_id()
+    case_id = WaariEngine()._generate_case_id()
     conn.execute(
         """INSERT INTO evidence_cases (id, device_id, theft_time, status)
            VALUES (?, ?, ?, 'active')""",
@@ -200,9 +200,9 @@ def check_geofence_transitions(
     on the geofence row (last_inside) so the same transition is never
     re-reported on later pings.
 
-    Delegates to sentinel.check_geofences() for the actual distance math.
+    Delegates to waari.check_geofences() for the actual distance math.
     """
-    from sentinel import sentinel as _sentinel
+    from waari import waari as _waari
 
     geofences = conn.execute(
         "SELECT * FROM geofences WHERE device_id=? AND active=1",
@@ -212,7 +212,7 @@ def check_geofence_transitions(
     if not geofences:
         return []
 
-    triggered = _sentinel.check_geofences(report, [dict(g) for g in geofences])
+    triggered = _waari.check_geofences(report, [dict(g) for g in geofences])
 
     from domains.command import _queue_auto_action
 

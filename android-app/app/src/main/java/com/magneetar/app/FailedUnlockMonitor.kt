@@ -8,7 +8,7 @@ import android.content.Context
  * Failed-unlock ("theftie") detection glue (COMPETITOR_AUDIT P1 #4).
  *
  * Reports the number of failed unlock attempts since the last successful
- * unlock on every telemetry ping and heartbeat. The server reacts: Sentinel
+ * unlock on every telemetry ping and heartbeat. The server reacts: Waari
  * scores it (+20) and, once it crosses MT_FAILED_UNLOCK_THRESHOLD (default
  * 5), queues an automatic front-photo + audio evidence capture and fires an
  * always-deliver alert — no manual action needed.

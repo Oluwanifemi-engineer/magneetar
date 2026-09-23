@@ -19,10 +19,10 @@ incorrect behavior in production:
 import math
 
 import pytest
-from sentinel import TelemetryPing
+from waari import TelemetryPing
 
 # NOTE: no env mutation, no module eviction, no DB setup here. These tests are
-# pure: they exercise SentinelEngine.check_geofences arithmetic directly and
+# pure: they exercise WaariEngine.check_geofences arithmetic directly and
 # never touch the database or settings. Mutating os.environ / evicting
 # config/database/main from sys.modules at import time poisons every test file
 # that runs after this one ("Invalid API key" 401s from a stale module
@@ -33,10 +33,10 @@ from sentinel import TelemetryPing
 
 @pytest.fixture
 def engine():
-    """Fresh SentinelEngine for each test."""
-    from sentinel import SentinelEngine
+    """Fresh WaariEngine for each test."""
+    from waari import WaariEngine
 
-    return SentinelEngine()
+    return WaariEngine()
 
 
 @pytest.fixture

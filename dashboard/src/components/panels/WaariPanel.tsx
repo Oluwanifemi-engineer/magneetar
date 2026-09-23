@@ -15,23 +15,23 @@ import {
 } from 'lucide-react';
 
 /**
- * SentinelPanel — Threat assessment with KPI hero.
+ * WaariPanel — Threat assessment with KPI hero.
  *
  * Design follows Linear/Stripe/Mercury patterns:
- * - KPI hero: one big number (sentinel score) at top
+ * - KPI hero: one big number (waari score) at top
  * - Color = state only (emerald/amber/red)
  * - Quiet chrome: no borders, background shifts for grouping
  * - Tabular numerals: monospace for all data
  * - Trust through visual calm
  */
 
-function sentinelLabel(score: number): string {
+function waariLabel(score: number): string {
   if (score >= 70) return 'HIGH RISK';
   if (score >= 40) return 'ELEVATED';
   return 'SECURE';
 }
 
-export function SentinelPanel() {
+export function WaariPanel() {
   const { devices, selectedDeviceId, latestLocation } = useStore();
   const device = devices.find((d) => d.id === selectedDeviceId);
 
@@ -50,7 +50,7 @@ export function SentinelPanel() {
     );
   }
 
-  const score = device.sentinel_score;
+  const score = device.waari_score;
   const isStolen = device.is_stolen;
   const isHighRisk = score >= 70 || isStolen;
   const isElevated = score >= 40 && !isHighRisk;
@@ -91,7 +91,7 @@ export function SentinelPanel() {
                     : 'text-emerald-400',
             )}
           >
-            {isStolen ? 'STOLEN' : sentinelLabel(score)}
+            {isStolen ? 'STOLEN' : waariLabel(score)}
           </span>
         </div>
 
@@ -133,7 +133,7 @@ export function SentinelPanel() {
 
         {/* Sub-label */}
         <div className="text-[11px] font-mono text-mag-text-muted uppercase tracking-wider mt-2">
-          Sentinel Score
+          Waari Score
         </div>
       </div>
 

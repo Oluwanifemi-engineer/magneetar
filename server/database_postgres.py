@@ -19,9 +19,12 @@ before production cutover: the Phase 2b SQL portability pass
 (docs/postgres-migration.md §6.4 — datetime() calls, INSERT OR REPLACE).
 """
 
+import logging
 from typing import Optional
 
 from config import settings
+
+logger = logging.getLogger(__name__)
 
 # ─── PostgreSQL Adapter ──────────────────────────────────────────────────────
 
@@ -92,7 +95,7 @@ class PostgresDatabase:
                         is_stolen BOOLEAN DEFAULT FALSE,
                         theft_confirmed_at TIMESTAMPTZ,
                         operating_mode TEXT DEFAULT 'normal',
-                        sentinel_score INTEGER DEFAULT 0,
+                        waari_score INTEGER DEFAULT 0,
                         capture_armed BOOLEAN,
                         location_mode TEXT,
                         archived_at TIMESTAMP,
@@ -136,7 +139,7 @@ class PostgresDatabase:
                         is_airplane_mode BOOLEAN,
                         sim_changed BOOLEAN DEFAULT FALSE,
                         sim_serial_hash TEXT,
-                        sentinel_score INTEGER DEFAULT 0,
+                        waari_score INTEGER DEFAULT 0,
                         threat_level TEXT DEFAULT 'SAFE',
                         anomalies TEXT,
                         device_timestamp TIMESTAMPTZ,
@@ -595,6 +598,35 @@ class PostgresDatabase:
                     pass
                 else:
                     raise
+
+            # ── Column rename migration (2026-09): Sentinel → Waari ──────
+            # CREATE TABLE IF NOT EXISTS never touches an existing devices
+            # table, so a pre-rename production DB still has sentinel_score.
+            # Rename it here (idempotent: skips when the column is already
+            # waari_score) so both backends converge on one column name.
+            # Note: the rename briefly takes an ACCESS EXCLUSIVE lock on the
+            # table; on the current fleet size this is instant.
+            try:
+                await conn.execute(
+                    """
+                    DO $$
+                    BEGIN
+                        IF EXISTS (
+                            SELECT 1 FROM information_schema.columns
+                            WHERE table_name = 'devices' AND column_name = 'sentinel_score'
+                        ) AND NOT EXISTS (
+                            SELECT 1 FROM information_schema.columns
+                            WHERE table_name = 'devices' AND column_name = 'waari_score'
+                        ) THEN
+                            ALTER TABLE devices RENAME COLUMN sentinel_score TO waari_score;
+                        END IF;
+                    END $$;
+                    """
+                )
+            except Exception as e:
+                # Never block startup on the cosmetic rename — the application
+                # layer reads both names during the transition window.
+                logger.warning(f"waari_score rename migration skipped: {e}")
 
     async def purge_old_data(self, retention_days: int = 90):
         """Purge data older than retention_days (in days)."""

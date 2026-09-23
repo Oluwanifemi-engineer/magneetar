@@ -73,6 +73,41 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
   const [securityError, setSecurityError] = useState('');
   const [securityBusy, setSecurityBusy] = useState(false);
 
+  // ── Change password state (P1.3) ─────────────────────────────────────────
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [pwBusy, setPwBusy] = useState(false);
+  const [pwMsg, setPwMsg] = useState('');
+  const [pwError, setPwError] = useState('');
+
+  const changePassword = async () => {
+    setPwBusy(true);
+    setPwError('');
+    setPwMsg('');
+    try {
+      if (!currentPassword) throw new Error('Enter your current password');
+      if (newPassword.length < 8) throw new Error('New password must be at least 8 characters');
+      if (newPassword !== confirmPassword) throw new Error('New passwords do not match');
+      if (newPassword === currentPassword) {
+        throw new Error('New password must be different from the current password');
+      }
+      const res = await getAPI().changePassword(currentPassword, newPassword);
+      // Rotation returns FRESH tokens — store them, or the session dies on
+      // the next request once the client is expected to hold new material.
+      sessionStorage.setItem('mt_api_key', res.token);
+      sessionStorage.setItem('mt_refresh_token', res.refresh_token || '');
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setPwMsg('Password changed. Other devices keep working until their session expires.');
+    } catch (e: any) {
+      setPwError(e.message || 'Could not change the password');
+    } finally {
+      setPwBusy(false);
+    }
+  };
+
   const authMode = typeof window !== 'undefined' ? sessionStorage.getItem('mt_auth_mode') : null;
 
   // Plan status is only meaningful for user accounts (API-key admins have no
@@ -448,6 +483,60 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
                   {securityError}
                 </div>
               )}
+
+              {/* Change password (P1.3) */}
+              <div className="rounded-lg border border-gray-200 p-3 space-y-2">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-gray-900 font-bold">
+                  <KeyRound size={12} className="text-gray-700" />
+                  Password
+                </div>
+                {pwMsg && (
+                  <div className="text-[11px] font-mono text-gray-700 bg-gray-100 border border-gray-200 rounded-lg px-3 py-2 leading-relaxed">
+                    {pwMsg}
+                  </div>
+                )}
+                {pwError && (
+                  <div
+                    className="text-[11px] font-mono text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 leading-relaxed"
+                    role="alert"
+                  >
+                    {pwError}
+                  </div>
+                )}
+                <div className="space-y-1.5">
+                  <input
+                    type="password"
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    placeholder="Current password"
+                    autoComplete="current-password"
+                    className={stepupInputClass}
+                  />
+                  <input
+                    type="password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="New password (8+ chars, upper + lower + digit)"
+                    autoComplete="new-password"
+                    className={stepupInputClass}
+                  />
+                  <input
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Confirm new password"
+                    autoComplete="new-password"
+                    className={stepupInputClass}
+                  />
+                </div>
+                <button
+                  onClick={changePassword}
+                  disabled={pwBusy}
+                  className="w-full py-2 rounded-lg bg-gray-900 hover:bg-gray-800 disabled:opacity-50 text-white text-[11px] font-mono font-bold uppercase tracking-wider transition-all"
+                >
+                  {pwBusy ? 'CHANGING...' : 'Change Password'}
+                </button>
+              </div>
 
               {/* Email verification */}
               <div className="rounded-lg border border-gray-200 p-3 space-y-2">

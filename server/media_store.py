@@ -24,10 +24,24 @@ Security & validation:
   directory; readers resolve paths strictly beneath the media root and
   reject absolute paths / `..` traversal outright (defense in depth).
 
+Ingestion policy (stage S0, ADR A2): capture-and-validate FIRST, then
+persist. Per-type SIZE CAPS and MAGIC-BYTE checks run on the decoded
+bytes BEFORE any backend call, so neither disk nor R2 is ever asked to
+hold a payload the evidence chain must reject.
+
+STORAGE BACKEND (2026-09-22): bytes live in Cloudflare R2 when the four
+MT_R2_* variables are configured (r2_storage.py); otherwise they live on
+disk under MT_MEDIA_DIR as before. The DB's file_path column stays
+backend-agnostic — the same relative path resolves against whichever
+backend is active, so switching backends never rewrites a single row.
+Recovery: if R2 is configured but an object is missing (e.g. a bucket
+restored before the DB), load falls back to disk before declaring the
+file gone — matching the tolerances callers already had.
+
 Config: `MT_MEDIA_DIR` (default `media/`, resolved live from the
 environment so tests can point it at a temp dir without import-order
 games). In Docker the path is `/app/media` on the `magneetar-media`
-persisted volume.
+persisted volume (dev/local fallback backend).
 """
 
 import base64
@@ -93,19 +107,17 @@ def get_media_dir() -> str:
     return os.environ.get("MT_MEDIA_DIR") or settings.MEDIA_DIR
 
 
-def _ensure_root(root: str) -> str:
-    """Create the media root (and its per-device subdir) if missing."""
-    os.makedirs(root, exist_ok=True)
-    return root
+def _use_r2() -> bool:
+    """True when the R2 evidence backend is fully configured.
 
+    Read live (not cached at import) so tests and deploys can flip the
+    backend per-process without restart games."""
+    try:
+        import r2_storage
 
-def _safe_device_dir(root: str, device_id: str) -> str:
-    """Per-device directory under the root; device ids are validated by the
-    DEVICE_ID_RE charset in routes/devices.py, so they are path-safe here too.
-    Defense in depth: only [A-Za-z0-9_-] may ever appear in the path."""
-    if not re.match(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$", device_id):
-        raise ValueError(f"Unsafe device id for media path: {device_id!r}")
-    return os.path.join(root, device_id)
+        return r2_storage.is_configured()
+    except ImportError:
+        return False
 
 
 def _resolve(root: str, rel_path: str) -> str:
@@ -146,6 +158,24 @@ def _detect_extension(media_type: str, data: bytes) -> str:
 # ─── Validate + save ────────────────────────────────────────────────────────
 
 
+_CONTENT_TYPES = {
+    "photo": {"jpg": "image/jpeg", "png": "image/png", "webp": "image/webp"},
+    "audio": {
+        "mp3": "audio/mpeg",
+        "ogg": "audio/ogg",
+        "amr": "audio/amr",
+        "wav": "audio/wav",
+        "m4a": "audio/mp4",
+    },
+    "video": {"mp4": "video/mp4", "webm": "video/webm"},
+}
+
+
+def _content_type_for(media_type: str, ext: str) -> str:
+    """MIME type for an evidence object, from the detected signature."""
+    return _CONTENT_TYPES.get(media_type, {}).get(ext, "application/octet-stream")
+
+
 class MediaValidationError(Exception):
     """Invalid media payload. `status_code` drives the HTTP error (413/415).
 
@@ -157,6 +187,15 @@ class MediaValidationError(Exception):
     def __init__(self, message: str, status_code: int = 415):  # noqa: B042
         super().__init__(message)
         self.status_code = status_code
+
+
+class StorageBackendError(Exception):
+    """The active storage backend could not complete an operation (not
+    configured, unreachable, or refused auth). Callers map this to 503 —
+    an operator/infrastructure condition — NEVER to a silent fallback or a
+    2xx: evidence lost to a swallowed backend error is evidence that never
+    existed. Raised for both configured-but-failing and half-configured
+    R2 states; the disk backend raises ordinary OSError/ValueError instead."""
 
 
 def validate_media_data(media_type: str, data_b64: str) -> bytes:
@@ -200,29 +239,61 @@ def validate_media_data(media_type: str, data_b64: str) -> bytes:
 
 
 def save_media(device_id: str, media_type: str, data_b64: str) -> dict:
-    """Validate and persist a media payload to disk.
+    """Validate and persist a media payload to the active backend.
 
-    Returns {"file_path": rel, "file_size": int} for the DB row. Raises
-    MediaValidationError on invalid payloads.
-    """
+    Returns {"file_path": rel, "file_size": int, "backend": "r2"|"disk"}
+    for the DB row. Raises MediaValidationError on invalid payloads. The
+    returned rel path is backend-agnostic: whichever backend is live at
+    read time resolves it, so no DB row ever needs migrating on a switch."""
     data = validate_media_data(media_type, data_b64)
-    root = _ensure_root(get_media_dir())
-    device_dir = _safe_device_dir(root, device_id)
-    os.makedirs(device_dir, exist_ok=True)
 
+    # Path safety is shared by both backends: device ids and generated file
+    # names must stay within the same charset/structure on R2 as on disk.
+    if not re.match(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$", device_id):
+        raise ValueError(f"Unsafe device id for media path: {device_id!r}")
     ext = _detect_extension(media_type, data)
     filename = f"{uuid.uuid4().hex}.{ext}"
-    rel_path = os.path.join(device_id, filename)
+    rel_path = f"{device_id}/{filename}"
+
+    if _use_r2():
+        import r2_storage
+
+        try:
+            r2_storage.put_object(rel_path, data, _content_type_for(media_type, ext))
+        except (r2_storage.R2NotConfigured, r2_storage.StorageUnavailableError) as exc:
+            raise StorageBackendError(str(exc)) from exc
+        return {"file_path": rel_path, "file_size": len(data), "backend": "r2"}
+
+    # Disk backend (local dev / CI / fallback): per-device directory under
+    # the media root, exactly the pre-S0 layout.
+    root = os.path.realpath(get_media_dir())
+    os.makedirs(root, exist_ok=True)
+    device_dir = os.path.join(root, device_id)
+    os.makedirs(device_dir, exist_ok=True)
     full = _resolve(root, rel_path)
 
     with open(full, "wb") as f:
         f.write(data)
 
-    return {"file_path": rel_path, "file_size": len(data)}
+    return {"file_path": rel_path, "file_size": len(data), "backend": "disk"}
 
 
 def load_media(rel_path: str) -> bytes:
-    """Read a stored media file's bytes (for API/PDF read-back)."""
+    """Read a stored media file's bytes (for API/PDF read-back).
+
+    R2 first when configured; on a missing object (bucket restored before
+    the DB, or a row written by the disk backend before R2 was enabled)
+    falls back to disk before declaring the file gone."""
+    if _use_r2():
+        import r2_storage
+
+        try:
+            return r2_storage.get_object(rel_path)
+        except FileNotFoundError:
+            # Fall through to the disk fallback below.
+            pass
+        except r2_storage.StorageUnavailableError as exc:
+            raise StorageBackendError(str(exc)) from exc
     root = get_media_dir()
     full = _resolve(root, rel_path)
     with open(full, "rb") as f:
@@ -236,16 +307,26 @@ def load_media_b64(rel_path: str) -> str:
 
 
 def delete_media_file(rel_path) -> None:
-    """Best-effort deletion of a stored media file. Missing files are fine
-    (the DB row is the source of truth for list endpoints)."""
+    """Best-effort deletion of a stored media file from the active backend
+    (and the disk fallback for rows written before R2 was enabled). Missing
+    files are fine (the DB row is the source of truth for list endpoints)."""
     if not rel_path:
         return
     try:
-        full = _resolve(get_media_dir(), rel_path)
+        if _use_r2():
+            import r2_storage
+
+            r2_storage.delete_object(rel_path)
+        root = get_media_dir()
+        full = _resolve(root, rel_path)
         if os.path.isfile(full):
             os.remove(full)
-    except (OSError, ValueError):
-        pass  # never crash a delete/cascade over a file glitch
+    except Exception:
+        # Never crash a delete/cascade over a storage glitch: privacy-policy
+        # deletion must complete at the DB level even when the backend is
+        # unreachable. Disk removal is best-effort; a leftover orphan is
+        # preferable to blocking an erasure request.
+        pass
 
 
 def media_bytes_for_row(row) -> bytes:

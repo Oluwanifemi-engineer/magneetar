@@ -41,9 +41,9 @@ jest.mock('@/lib/utils', () => ({
   },
 }));
 
-import { SentinelPanel } from '@/components/panels/SentinelPanel';
+import { WaariPanel } from '@/components/panels/WaariPanel';
 
-describe('SentinelPanel Component', () => {
+describe('WaariPanel Component', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockDevices = [];
@@ -52,7 +52,7 @@ describe('SentinelPanel Component', () => {
   });
 
   it('shows empty state when no device is selected', () => {
-    render(<SentinelPanel />);
+    render(<WaariPanel />);
     expect(screen.getByText('No device selected')).toBeInTheDocument();
   });
 
@@ -64,7 +64,7 @@ describe('SentinelPanel Component', () => {
         model: 'Pixel 8',
         last_seen: '2024-01-01T12:00:00Z',
         is_stolen: false,
-        sentinel_score: 12,
+        waari_score: 12,
       },
     ];
     mockSelectedDeviceId = 'device-001';
@@ -74,23 +74,23 @@ describe('SentinelPanel Component', () => {
       speed: 0,
     };
 
-    render(<SentinelPanel />);
-    expect(screen.getByText('Sentinel Score')).toBeInTheDocument();
+    render(<WaariPanel />);
+    expect(screen.getByText('Waari Score')).toBeInTheDocument();
     expect(screen.getByText('SECURE')).toBeInTheDocument();
   });
 
-  it('displays sentinel score with correct value', () => {
+  it('displays waari score with correct value', () => {
     mockDevices = [
       {
         id: 'device-001',
-        sentinel_score: 75,
+        waari_score: 75,
         is_stolen: true,
         last_seen: '2024-01-01T12:00:00Z',
       },
     ];
     mockSelectedDeviceId = 'device-001';
 
-    render(<SentinelPanel />);
+    render(<WaariPanel />);
     expect(screen.getByText('75')).toBeInTheDocument();
     expect(screen.getByText('STOLEN')).toBeInTheDocument();
   });
@@ -99,14 +99,14 @@ describe('SentinelPanel Component', () => {
     mockDevices = [
       {
         id: 'device-001',
-        sentinel_score: 85,
+        waari_score: 85,
         is_stolen: true,
         last_seen: '2024-01-01T12:00:00Z',
       },
     ];
     mockSelectedDeviceId = 'device-001';
 
-    render(<SentinelPanel />);
+    render(<WaariPanel />);
     expect(screen.getByText(/Device Stolen/i)).toBeInTheDocument();
     expect(
       screen.getByText(/All tracking data is being logged for evidence\./i),
@@ -117,7 +117,7 @@ describe('SentinelPanel Component', () => {
     mockDevices = [
       {
         id: 'device-001',
-        sentinel_score: 10,
+        waari_score: 10,
         is_stolen: false,
         last_seen: '2024-01-01T12:00:00Z',
       },
@@ -129,7 +129,7 @@ describe('SentinelPanel Component', () => {
       speed: 5.5, // non-zero so component renders km/h
     };
 
-    render(<SentinelPanel />);
+    render(<WaariPanel />);
     // Battery "85%
     expect(screen.getByText('85%', { exact: false })).toBeInTheDocument();
     // Accuracy "±10m"
@@ -142,7 +142,7 @@ describe('SentinelPanel Component', () => {
     mockDevices = [
       {
         id: 'device-001',
-        sentinel_score: 10,
+        waari_score: 10,
         is_stolen: false,
         last_seen: null, // null so relativeTime returns 'Never'
       },
@@ -150,7 +150,7 @@ describe('SentinelPanel Component', () => {
     mockSelectedDeviceId = 'device-001';
     mockLatestLocation = null;
 
-    render(<SentinelPanel />);
+    render(<WaariPanel />);
     // '—' appears for missing battery, speed, accuracy
     const dashes = screen.getAllByText('—');
     expect(dashes.length).toBeGreaterThanOrEqual(1);
@@ -158,18 +158,18 @@ describe('SentinelPanel Component', () => {
     expect(screen.getByText('Never')).toBeInTheDocument();
   });
 
-  it('shows SECURE status for low sentinel scores', () => {
+  it('shows SECURE status for low waari scores', () => {
     mockDevices = [
       {
         id: 'device-001',
-        sentinel_score: 10,
+        waari_score: 10,
         is_stolen: false,
         last_seen: '2024-01-01T12:00:00Z',
       },
     ];
     mockSelectedDeviceId = 'device-001';
 
-    render(<SentinelPanel />);
+    render(<WaariPanel />);
     expect(screen.getByText('SECURE')).toBeInTheDocument();
   });
 
@@ -177,14 +177,14 @@ describe('SentinelPanel Component', () => {
     mockDevices = [
       {
         id: 'device-001',
-        sentinel_score: 90,
+        waari_score: 90,
         is_stolen: true,
         last_seen: '2024-01-01T12:00:00Z',
       },
     ];
     mockSelectedDeviceId = 'device-001';
 
-    render(<SentinelPanel />);
+    render(<WaariPanel />);
     expect(screen.getByText('STOLEN')).toBeInTheDocument();
   });
 });

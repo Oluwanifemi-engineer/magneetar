@@ -18,6 +18,7 @@ const mockGetApiKeys = jest.fn<(...args: any[]) => any>();
 const mockCreateApiKey = jest.fn<(...args: any[]) => any>();
 const mockRevokeApiKey = jest.fn<(...args: any[]) => any>();
 const mockRotateApiKey = jest.fn<(...args: any[]) => any>();
+const mockChangePassword = jest.fn<(...args: any[]) => any>();
 
 jest.mock('@/store/useStore', () => ({
   useStore: jest.fn((selector: any) => {
@@ -41,6 +42,7 @@ jest.mock('@/lib/api', () => ({
     createApiKey: mockCreateApiKey,
     revokeApiKey: mockRevokeApiKey,
     rotateApiKey: mockRotateApiKey,
+    changePassword: mockChangePassword,
   }),
 }));
 
@@ -238,5 +240,120 @@ describe('SettingsModal — portal + danger zone', () => {
     });
     fireEvent.click(screen.getByText('Disable'));
     await waitFor(() => expect(mockDisableTwoFactor).toHaveBeenCalledWith('StrongPass1'));
+  });
+});
+
+describe('SettingsModal — change password (P1.3)', () => {
+  const onClose = jest.fn();
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockServerUrl = 'https://api.magneetar.me';
+    mockFetchMe.mockResolvedValue({
+      id: 'usr-test',
+      email: 'test@example.com',
+      display_name: 'Test User',
+      tier: 'free',
+      is_active: true,
+      created_at: null,
+      device_count: 1,
+      max_devices: 1,
+      email_verified: true,
+      totp_enabled: false,
+    });
+    mockChangePassword.mockResolvedValue({
+      token: 'rotated-jwt',
+      refresh_token: 'rotated-refresh',
+    });
+    sessionStorage.clear();
+  });
+
+  const openUserSettings = async () => {
+    sessionStorage.setItem('mt_auth_mode', 'user');
+    render(<SettingsModal onClose={onClose} />);
+    // Wait for the profile fetch so the Security section is fully rendered.
+    await screen.findByText('FREE');
+  };
+
+  const fillPasswordForm = (current: string, next: string, confirm: string) => {
+    fireEvent.change(screen.getByPlaceholderText('Current password'), {
+      target: { value: current },
+    });
+    fireEvent.change(screen.getByPlaceholderText(/New password \(8\+ chars/), {
+      target: { value: next },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Confirm new password'), {
+      target: { value: confirm },
+    });
+  };
+
+  it('rotates the password and stores the fresh session tokens', async () => {
+    await openUserSettings();
+    fillPasswordForm('OldPass1!', 'NewPass9?', 'NewPass9?');
+    fireEvent.click(screen.getByText('Change Password'));
+
+    await waitFor(() => expect(mockChangePassword).toHaveBeenCalledWith('OldPass1!', 'NewPass9?'));
+    // The rotation's fresh tokens MUST replace the session material — a
+    // change that leaves the old token in place leaves the owner's next
+    // request on stale credentials.
+    expect(sessionStorage.getItem('mt_api_key')).toBe('rotated-jwt');
+    expect(sessionStorage.getItem('mt_refresh_token')).toBe('rotated-refresh');
+    expect(await screen.findByText(/Password changed/i)).toBeInTheDocument();
+  });
+
+  it('refuses mismatched confirmation client-side without calling the API', async () => {
+    await openUserSettings();
+    fillPasswordForm('OldPass1!', 'NewPass9?', 'Different3!');
+    fireEvent.click(screen.getByText('Change Password'));
+
+    expect(await screen.findByText('New passwords do not match')).toBeInTheDocument();
+    expect(mockChangePassword).not.toHaveBeenCalled();
+  });
+
+  it('refuses same-as-current client-side without calling the API', async () => {
+    await openUserSettings();
+    fillPasswordForm('OldPass1!', 'OldPass1!', 'OldPass1!');
+    fireEvent.click(screen.getByText('Change Password'));
+
+    expect(
+      await screen.findByText(/must be different from the current password/i),
+    ).toBeInTheDocument();
+    expect(mockChangePassword).not.toHaveBeenCalled();
+  });
+
+  it('refuses a short password client-side without calling the API', async () => {
+    await openUserSettings();
+    fillPasswordForm('OldPass1!', 'Sh0rt', 'Sh0rt');
+    fireEvent.click(screen.getByText('Change Password'));
+
+    expect(await screen.findByText(/at least 8 characters/i)).toBeInTheDocument();
+    expect(mockChangePassword).not.toHaveBeenCalled();
+  });
+
+  it('surfaces the server error when the current password is wrong', async () => {
+    await openUserSettings();
+    mockChangePassword.mockRejectedValueOnce(new Error('Invalid password'));
+    fillPasswordForm('WrongPass1!', 'NewPass9?', 'NewPass9?');
+    fireEvent.click(screen.getByText('Change Password'));
+
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Invalid password');
+    // Session material must be untouched after a failed rotation.
+    expect(sessionStorage.getItem('mt_api_key')).toBeNull();
+  });
+
+  it('clears the form fields after a successful rotation', async () => {
+    await openUserSettings();
+    fillPasswordForm('OldPass1!', 'NewPass9?', 'NewPass9?');
+    fireEvent.click(screen.getByText('Change Password'));
+
+    await screen.findByText(/Password changed/i);
+    expect((screen.getByPlaceholderText('Current password') as HTMLInputElement).value).toBe('');
+    expect(
+      (screen.getByPlaceholderText(/New password \(8\+ chars/) as HTMLInputElement).value,
+    ).toBe('');
+    expect((screen.getByPlaceholderText('Confirm new password') as HTMLInputElement).value).toBe(
+      '',
+    );
   });
 });

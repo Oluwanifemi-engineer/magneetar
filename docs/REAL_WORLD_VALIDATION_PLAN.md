@@ -80,7 +80,7 @@ driver** (charges overnight, real commutes, real app usage).
 - **Device-admin uninstall protection** — admin deactivation fires the
   server theft-signal; the v1.4.2 whitelist does not block the app's own
   setup dialogs (battery-optimization grant, precise-location change).
-- **Recovery drill** — the 12/12 drill (theft → Sentinel → recovery request →
+- **Recovery drill** — the 12/12 drill (theft → Waari → recovery request →
   BLE beacon → guardian sighting → close) on **every** device in the matrix.
 - **Geofence auto-actions** — safe-zone exit fires the configured capture /
   siren policy exactly once.

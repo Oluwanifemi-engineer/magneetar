@@ -8,11 +8,11 @@
 SHELL := /bin/bash
 
 .PHONY: help server server-install server-lint server-format server-check \
-        test test-all test-cov test-api test-auth test-sentinel test-backend test-dashboard \
+        test test-all test-cov test-api test-auth test-waari test-backend test-dashboard \
         dashboard dashboard-install dashboard-build dashboard-lint dashboard-format \
         android-build android-release android-install \
         docker-build docker-up docker-down docker-logs docker-clean \
-        deploy generate-env \
+        generate-env \
         lint lint-python lint-dashboard format check validate typecheck \
         pre-commit pre-commit-install \
         clean version setup install
@@ -230,8 +230,8 @@ test-api:       ## Run only API tests
 test-auth:      ## Run only auth tests
 	cd server && source venv/bin/activate && python -m pytest tests/test_auth.py -v --tb=short
 
-test-sentinel:  ## Run only sentinel tests
-	cd server && source venv/bin/activate && python -m pytest tests/test_sentinel.py -v --tb=short
+test-waari:  ## Run only Waari tests
+	cd server && source venv/bin/activate && python -m pytest tests/test_waari.py -v --tb=short
 
 # ─── Dashboard ────────────────────────────────────────────────────────────────
 
@@ -246,9 +246,6 @@ dashboard-build: ## Build the dashboard for production
 
 dashboard-lint: ## Lint dashboard code
 	cd dashboard && npm run lint
-
-dashboard-format: ## Format dashboard code with ESLint --fix (matches pre-commit eslint hook)
-	cd dashboard && npm run lint -- --fix
 
 # ─── Android ──────────────────────────────────────────────────────────────────
 
@@ -278,13 +275,11 @@ docker-logs:    ## Follow Docker logs
 docker-clean:   ## Remove Docker volumes and images
 	docker compose down -v
 
-# ─── Deployment ───────────────────────────────────────────────────────────────
-
-deploy:         ## Deploy with Docker Compose (production)
-	git pull && docker compose build && docker compose up -d
-
-deploy-rolling: ## Deploy with rolling updates (zero-downtime)
-	bash scripts/deploy-rolling.sh
+# ─── Deployment ──────────────────────────────────────────────────────────────
+# There is exactly ONE deploy path (ADR A1 / stage S1): a push to main runs
+# CI, then .github/workflows/deploy.yml ships the dashboard to Cloudflare
+# Pages and the API to Railway. No manual deploy scripts exist anymore —
+# do not add new ones while one path is the rule.
 
 generate-env:   ## Generate secure environment secrets
 	bash scripts/generate-env.sh

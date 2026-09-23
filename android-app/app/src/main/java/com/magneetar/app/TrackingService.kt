@@ -1486,7 +1486,7 @@ class TrackingService : Service() {
         // this 3s hot path (telephony binder reads ~20x/min would be wasted):
         // the ACTION_SIM_STATE_CHANGED receiver detects swaps instantly, and
         // the 60s heartbeat re-checks as belt-and-braces. The server fires the
-        // always-deliver sim_changed alert and Sentinel scores it (+35).
+        // always-deliver sim_changed alert and Waari scores it (+35).
         val simChanged = SimChangeMonitor.consume(this)
 
         // Use TelemetryPing format matching the server's schema. Position and
@@ -1527,14 +1527,14 @@ class TrackingService : Service() {
         // capture_audio when armed (mic exclusivity: only one mic user).
         put("audio_watch_armed", ArmedAudioService.isArmed)
         put("sim_changed", simChanged)
-        // Location-services state — the Sentinel `location_disabled` theft
+        // Location-services state — the Waari `location_disabled` theft
         // signal (+20) was DEAD because the app never reported it (found in
         // the GPS-off resilience test: location turned off, score stayed 0).
         // A thief disabling location must register.
         put("is_location_enabled", isLocationEnabled())
         // Failed-unlock "theftie" count (COMPETITOR_AUDIT P1 #4): repeated
         // failed unlocks strongly suggest a stranger in possession. The
-        // server scores it with Sentinel (+20) and, once it crosses the
+        // server scores it with Waari (+20) and, once it crosses the
         // threshold (default 5), queues an automatic front-photo + audio
         // evidence capture and fires an always-deliver alert. Hot path: only
         // the cheap persisted read — the DPC refresh happens on the 60s
@@ -1567,7 +1567,7 @@ class TrackingService : Service() {
      * Whether the system location toggle is on. Permission-free and cheap —
      * the hot-path ping needs no binder churn. API 28+ has the direct
      * LocationManager.isLocationEnabled; older builds fall back to the
-     * provider checks (minSdk is 24). Sentinel scores `location_disabled`
+     * provider checks (minSdk is 24). Waari scores `location_disabled`
      * (+20) from this flag — a thief turning location off must register.
      */
     private fun isLocationEnabled(): Boolean {
@@ -1586,7 +1586,7 @@ class TrackingService : Service() {
 
     /**
      * Whether airplane mode is on (Settings.Global.AIRPLANE_MODE_ON — the
-     * canonical flag; no radio-state probing). Sentinel scores
+     * canonical flag; no radio-state probing). Waari scores
      * `airplane_mode_on` (+15) from this. Reported on the heartbeat (see
      * the heartbeat body comment — G1-10).
      */
@@ -1837,7 +1837,7 @@ class TrackingService : Service() {
                     put("capture_armed", if (FeatureFlags.SILENT_CAPTURE_ENABLED) MediaCaptureService.isArmed else false)
                     // Location/airplane state (G1-10): the location ping is
                     // rejected server-side when the fix is 0,0 (location off),
-                    // so these Sentinel signals (location_disabled +20,
+                    // so these Waari signals (location_disabled +20,
                     // airplane_mode +15) only reach the server over the 60s
                     // heartbeat — the designed belt-and-braces path.
                     put("is_location_enabled", isLocationEnabled())

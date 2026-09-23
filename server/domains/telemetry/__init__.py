@@ -89,7 +89,7 @@ def persist_location(
 
     # At-rest encryption (v1.5): when MT_ENCRYPTION_KEY is configured, the
     # coordinates are AES-256-GCM encrypted with the per-device HKDF key —
-    # the row stores 0.0 placeholders + ciphertext in location_data. Sentinel
+    # the row stores 0.0 placeholders + ciphertext in location_data. Waari
     # and the WebSocket feed already run on the in-memory `report` payload, so
     # encrypting at the DB boundary never affects theft detection.
     lat, lng, loc_enc, loc_data = encrypt_location_for_store(report.lat, report.lng, device_id)
@@ -100,7 +100,7 @@ def persist_location(
            step_count, provider, gps_satellite_count, wifi_bssids, cell_tower_ids,
            ble_devices_nearby, battery_percent, is_charging, network_type,
            signal_strength_dbm, is_location_enabled, is_airplane_mode,
-           sim_changed, sim_serial_hash, sentinel_score, threat_level, anomalies,
+           sim_changed, sim_serial_hash, waari_score, threat_level, anomalies,
            device_timestamp, server_timestamp, was_queued, queued_at,
            queue_position, ping_sequence, location_encrypted, location_data)
            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
@@ -146,7 +146,7 @@ def persist_location(
     # COALESCE: an old app build that doesn't send capture_armed (None) must
     # not wipe the stored state — the column keeps its last known value.
     conn.execute(
-        """UPDATE devices SET last_seen=?, sentinel_score=?,
+        """UPDATE devices SET last_seen=?, waari_score=?,
            capture_armed=COALESCE(?, capture_armed) WHERE id=?""",
         (now, score, report.capture_armed, device_id),
     )
@@ -301,7 +301,7 @@ async def broadcast_location_update(
                 "lng": report.lng,
                 "speed": report.speed,
                 "battery": report.battery_percent,
-                "sentinel_score": score,
+                "waari_score": score,
                 "threat_level": threat_level,
                 "timestamp": now,
                 "accuracy_horizontal": report.accuracy_horizontal,

@@ -27,7 +27,7 @@ const STEPS = [
     step: '02',
     title: 'Stay in sync',
     description:
-      'Live locations stream to your circles. When a device moves, SIM-swaps, or drops battery — Sentinel scores it silently in real time.',
+      'Live locations stream to your circles. When a device moves, SIM-swaps, or drops battery — Waari scores it silently in real time.',
   },
   {
     icon: ShieldCheck,

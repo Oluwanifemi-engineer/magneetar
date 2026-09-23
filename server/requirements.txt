@@ -29,6 +29,11 @@ httpx==0.28.1
 asyncpg==0.31.0
 alembic==1.15.2
 
+# Evidence object storage (Cloudflare R2, stage S0). S3-compatible API used
+# via r2_storage.py. Pinning matters: boto3 ships botocore, which pins the
+# urllib3/requests set — a loose bump here can drag the whole HTTP stack.
+boto3==1.43.99
+
 # Realtime broadcast bus (multi-worker WebSocket fan-out). When MT_REDIS_URL
 # is set, every uvicorn worker publishes device updates to a Redis pub/sub
 # channel and a per-worker subscriber forwards them to that worker's dashboard

@@ -1,3 +1,5 @@
+> **SUPERSEDED — do not follow.** The single deploy path is `.github/workflows/deploy.yml` (Cloudflare Pages for the dashboard, Railway for the API). See `docs/SYSTEM_PLAN.md` (authoritative) and `docs/ARCHITECTURE.md` §7. This file is kept for history only.
+
 # Magneetar Deployment Guide
 
 ## Production deployment with Docker and Cloudflare Tunnel

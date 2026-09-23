@@ -1,6 +1,8 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 # MAGNEETAR — Docker Compose
-# MVP deployment: server + dashboard + Redis on a single machine.
+# LOCAL DEV / SELF-HOST stack: server + dashboard + Redis + Postgres.
+# NOT the production deploy path (ADR A1): production is CI → Cloudflare
+# Pages (dashboard) + Railway (API) via .github/workflows/deploy.yml.
 # ═══════════════════════════════════════════════════════════════════════════════
 #
 # Data plane: PostgreSQL (the `postgres` service below; MT_DATABASE_URL points
@@ -8,8 +10,6 @@
 # unset — local dev only, never this stack.
 # Redis for multi-worker WebSocket fan-out (pub/sub broadcast).
 # Cloudflare Tunnel for public access.
-#
-# One-command deploy: bash scripts/deploy-mvp.sh
 
 services:
 
@@ -88,7 +88,7 @@ services:
       dockerfile: Dockerfile
       args:
         - NEXT_PUBLIC_API_URL=https://api.magneetar.me
-        # Landing-page fallback version badge — deploy.sh exports this from the
+        # Landing-page fallback version badge — export MT_APP_VERSION from the
         # repo VERSION file so the static fallback never drifts from the release.
         - NEXT_PUBLIC_APP_VERSION=${MT_APP_VERSION:-1.4.4}
         # Optional. A free MapTiler key upgrades the basemap from the inverted

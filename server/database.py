@@ -124,7 +124,7 @@ def init_db(db_path: str = None):
             is_stolen BOOLEAN DEFAULT FALSE,
             theft_confirmed_at TIMESTAMP,
             operating_mode TEXT DEFAULT 'normal',
-            sentinel_score INTEGER DEFAULT 0,
+            waari_score INTEGER DEFAULT 0,
             capture_armed BOOLEAN,
             location_mode TEXT,
             alert_phone TEXT,
@@ -321,6 +321,20 @@ def init_db(db_path: str = None):
     except sqlite3.OperationalError:
         pass  # Column already exists
 
+    # ─── Column rename (2026-09): Sentinel → Waari ─────────────────────────
+    # devices.sentinel_score → waari_score and locations.sentinel_score →
+    # waari_score. Guarded: OperationalError (no such column / duplicate) means
+    # the DB is fresh (CREATE TABLE above already used waari_score) or already
+    # migrated. The application layer reads waari_score only — pre-rename DBs
+    # MUST pass through here before any query touches the new name, which the
+    # ensure_initialized() drift check guarantees (its expected-columns set now
+    # requires waari_score, so a pre-rename DB never takes the no-op path).
+    for table in ("devices", "locations"):
+        try:
+            c.execute(f"ALTER TABLE {table} RENAME COLUMN sentinel_score TO waari_score")
+        except sqlite3.OperationalError:
+            pass  # Already renamed, or fresh DB with the new column
+
     # ─── Account security (v1.4) ────────────────────────────────────────────
     # TOTP 2FA: the secret is AES-256-GCM encrypted at rest (user_security.py)
     # and only enabled after the user proves a valid code; totp_last_period
@@ -406,7 +420,7 @@ def init_db(db_path: str = None):
             is_airplane_mode BOOLEAN,
             sim_changed BOOLEAN DEFAULT FALSE,
             sim_serial_hash TEXT,
-            sentinel_score INTEGER DEFAULT 0,
+            waari_score INTEGER DEFAULT 0,
             threat_level TEXT DEFAULT 'SAFE',
             anomalies TEXT,
             device_timestamp TIMESTAMP,
@@ -1123,7 +1137,7 @@ def get_device_info_cached(device_id: str) -> dict:
 
     with get_db_context() as conn:
         row = conn.execute(
-            "SELECT id, alias, owner_id, model, last_seen, is_stolen, sentinel_score, "
+            "SELECT id, alias, owner_id, model, last_seen, is_stolen, waari_score, "
             "alert_phone, alert_email, alert_channels, enabled_types, "
             "quiet_hours_start, quiet_hours_end FROM devices WHERE id=?",
             (device_id,),
@@ -1289,7 +1303,7 @@ def ensure_initialized() -> bool:
         "is_stolen",
         "theft_confirmed_at",
         "operating_mode",
-        "sentinel_score",
+        "waari_score",
         "capture_armed",
         "location_mode",
         "alert_phone",
@@ -1422,7 +1436,7 @@ def ensure_initialized() -> bool:
         "is_airplane_mode",
         "sim_changed",
         "sim_serial_hash",
-        "sentinel_score",
+        "waari_score",
         "threat_level",
         "anomalies",
         "device_timestamp",

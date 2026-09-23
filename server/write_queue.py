@@ -13,7 +13,7 @@ entirely (requests become read-only WAL readers).
 Trade-off: on crash/kill, up to one flush window (~250ms) of telemetry is
 lost — acceptable for high-frequency location pings (the device re-reports
 constantly; a tracking UI cares about the last fix, not every intermediate
-one). Sentinel scoring uses the ping's own payload plus the previous
+one). Waari scoring uses the ping's own payload plus the previous
 ~10-row history; a ≤250ms lag in that history is immaterial.
 
 Opt-in: MT_WRITE_BATCH_MS=0 (default) keeps the original synchronous

@@ -1,6 +1,9 @@
 """
-Magneetar Sentinel Engine
-Server-side theft detection system with anomaly scoring.
+Magneetar Waari Engine — theft detection scoring.
+
+"Waari" (Yoruba: to locate) learns what each device's normal looks like and
+scores deviation from it. Formerly "Sentinel" (renamed 2026-09: the name now
+matches the paradigm — observe and locate, not stand guard and impose).
 """
 
 import math
@@ -20,10 +23,13 @@ CAP_SCORE = 100  # hard ceiling for a single ping's score
 CAP_AFTER_CONFIRMATION = 79  # score stored while the gate is still holding
 
 
-class SentinelEngine:
+class WaariEngine:
     """
     Computes threat score from telemetry data.
     Uses weighted signals with false-positive prevention.
+
+    Note: history rows are read with a waari_score -> sentinel_score fallback
+    so the engine is robust across the column-rename migration window.
     """
 
     THEFT_SIGNALS = {
@@ -196,7 +202,9 @@ class SentinelEngine:
         # 79). Capped-but-elevated pings count toward the streak, so a sustained
         # theft pattern unlocks CRITICAL.
         if threat_level == "CRITICAL" and history:
-            recent_scores = [loc.get("sentinel_score", 0) for loc in history[: self.confirmation_count]]
+            recent_scores = [
+                loc.get("waari_score", loc.get("sentinel_score", 0)) for loc in history[: self.confirmation_count]
+            ]
             high_count = sum(1 for s in recent_scores if s >= self.confirmation_bar)
             if high_count < self.confirmation_count - 1:
                 threat_level = "HIGH"
@@ -233,7 +241,7 @@ class SentinelEngine:
             conn.execute(
                 """UPDATE devices
                    SET is_stolen=1, theft_confirmed_at=?,
-                       operating_mode='stolen', sentinel_score=?
+                       operating_mode='stolen', waari_score=?
                    WHERE id=?""",
                 (now, score, device_id),
             )
@@ -391,4 +399,4 @@ class SentinelEngine:
 
 
 # Singleton
-sentinel = SentinelEngine()
+waari = WaariEngine()

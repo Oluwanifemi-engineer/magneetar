@@ -148,7 +148,7 @@ async def export_locations_csv(
         "SELECT device_id, server_timestamp, device_timestamp, lat, lng, "
         "location_encrypted, location_data, accuracy_horizontal, altitude, "
         "speed, bearing, provider, battery_percent, threat_level, "
-        "sentinel_score, was_queued FROM locations "
+        "waari_score, was_queued FROM locations "
         "WHERE device_id=? ORDER BY server_timestamp ASC LIMIT ?",
         (device_id, limit),
     ).fetchall()
@@ -168,7 +168,7 @@ async def export_locations_csv(
             "provider",
             "battery_percent",
             "threat_level",
-            "sentinel_score",
+            "waari_score",
             "was_queued",
         ]
     )
@@ -188,7 +188,7 @@ async def export_locations_csv(
                 row.get("provider"),
                 row.get("battery_percent"),
                 row.get("threat_level"),
-                row.get("sentinel_score"),
+                row.get("waari_score"),
                 row.get("was_queued"),
             ]
         )

@@ -10,7 +10,7 @@ export interface Device {
   registered: string;
   is_stolen: boolean;
   operating_mode: string;
-  sentinel_score: number;
+  waari_score: number;
   lat: number | null;
   lng: number | null;
   battery_percent: number | null;
@@ -86,7 +86,7 @@ export interface Location {
   bearing: number | null;
   battery_percent: number | null;
   altitude: number | null;
-  sentinel_score: number | null;
+  waari_score: number | null;
   threat_level: string | null;
   anomalies: string[] | null;
   timestamp: string;
@@ -263,7 +263,7 @@ export interface Geofence {
 // ─── UI State ────────────────────────────────────────────────────────────────
 
 export type TabId =
-  | 'sentinel'
+  | 'waari'
   | 'commands'
   | 'location'
   | 'zones'

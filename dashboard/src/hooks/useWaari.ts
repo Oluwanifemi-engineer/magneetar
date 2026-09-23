@@ -4,13 +4,13 @@ import { useCallback } from 'react';
 import { useStore } from '@/store/useStore';
 import { getAPI } from '@/lib/api';
 
-export function useSentinel() {
+export function useWaari() {
   const { serverUrl, apiKey, selectedDeviceId, devices } = useStore();
 
   const getDeviceScore = useCallback(
     (deviceId: string) => {
       const device = devices.find((d) => d.id === deviceId);
-      return device?.sentinel_score || 0;
+      return device?.waari_score || 0;
     },
     [devices],
   );
@@ -19,9 +19,9 @@ export function useSentinel() {
     (deviceId: string) => {
       const device = devices.find((d) => d.id === deviceId);
       if (!device) return 'SAFE';
-      if (device.sentinel_score >= 80) return 'CRITICAL';
-      if (device.sentinel_score >= 60) return 'HIGH';
-      if (device.sentinel_score >= 30) return 'ELEVATED';
+      if (device.waari_score >= 80) return 'CRITICAL';
+      if (device.waari_score >= 60) return 'HIGH';
+      if (device.waari_score >= 30) return 'ELEVATED';
       return 'SAFE';
     },
     [devices],

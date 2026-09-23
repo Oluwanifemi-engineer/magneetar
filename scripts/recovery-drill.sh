@@ -8,7 +8,7 @@
 #   1. Register a user account
 #   2. Register a device LINKED to that account (multi-user flow)
 #   3. Simulate theft (SIM change + airplane mode + vehicle speed)
-#   4. Verify Sentinel marked the device STOLEN + created an evidence case
+#   4. Verify Waari marked the device STOLEN + created an evidence case
 #   5. Owner launches a COMMUNITY RECOVERY request (Guardian Network)
 #   6. A second user opts in as a GUARDIAN and sees the blurred request nearby
 #   7. The guardian reports a SIGHTING
@@ -37,7 +37,7 @@ elif [ -n "${1:-}" ]; then
 fi
 SERVER_URL="${SERVER_URL%/}"
 
-GREEN='\033[0;32m'; RED='\033[0;31m'; YELLOW='\033[1;33m'; CYAN='\033[0;36m'; BOLD='\033[1m'; NC='\033[0m'
+GREEN='\033[0;32m'; RED='\033[0;31m'; CYAN='\033[0;36m'; BOLD='\033[1m'; NC='\033[0m'
 PASS=0; FAIL=0
 
 step() { echo -e "\n${CYAN}═══════════════════════════════════════════════════════════════${NC}"; echo -e "${CYAN}  $1${NC}"; echo -e "${CYAN}═══════════════════════════════════════════════════════════════${NC}"; }
@@ -123,7 +123,7 @@ fi
 
 # ── 4. Simulate theft ─────────────────────────────────────────────────────────
 step "4/9 — Simulate theft (SIM change + airplane + location off + vehicle speed)"
-# The FIRST ping already carries the full theft signature. Sentinel scores it
+# The FIRST ping already carries the full theft signature. Waari scores it
 # >= 80 (sim 35 + airplane 15 + location-disabled 20 + vehicle speed 25 = 95)
 # and, with no location history yet, activates theft mode immediately (the
 # confirmation cap only applies once prior pings exist). Three pings total to
@@ -158,7 +158,7 @@ for d in devs:
         break
 ")
 if [ "$MODE" = "stolen" ] && [ "$STOLEN" = "yes" ]; then
-    ok "Sentinel marked device STOLEN (operating_mode=$MODE)"
+    ok "Waari marked device STOLEN (operating_mode=$MODE)"
 else
     bad "Device NOT marked stolen (mode=$MODE, is_stolen=$STOLEN). Theft signature may need more pings."
 fi
@@ -286,4 +286,4 @@ else
     echo -e "${RED}  ❌ $FAIL step(s) failed. See above for details.${NC}"
 fi
 echo ""
-exit $([ "$FAIL" -eq 0 ] && echo 0 || echo 1)
+[ "$FAIL" -eq 0 ] && exit 0 || exit 1

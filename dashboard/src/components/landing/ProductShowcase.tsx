@@ -21,11 +21,11 @@ const SCREENSHOTS = [
     alt: 'Magneetar dashboard: full-screen map tracking a device, with the device drawer open',
   },
   {
-    id: 'sentinel',
+    id: 'waari',
     label: 'Theft Detection',
     description: 'Automatic theft scoring across 8 signals',
     src: '/screenshots/theft-detection.webp',
-    alt: 'Magneetar dashboard: Sentinel theft-detection panel scoring device signals',
+    alt: 'Magneetar dashboard: Waari theft-detection panel scoring device signals',
   },
   {
     id: 'evidence',

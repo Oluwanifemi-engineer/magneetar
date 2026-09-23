@@ -111,7 +111,9 @@ struct Device: Decodable, Identifiable, Equatable {
     let registered: String?
     let isStolen: Bool?
     let operatingMode: String?
-    let sentinelScore: Int?
+    // Renamed server-side from sentinelScore (2026-09); waari_score is the
+    // JSON key the current server emits.
+    let waariScore: Int?
     let lat: Double?
     let lng: Double?
     // Optional: the server emits null when the device has no location row
@@ -131,6 +133,10 @@ struct Device: Decodable, Identifiable, Equatable {
     var displayName: String {
         alias ?? model ?? id
     }
+
+    /// Legacy name for the threat score, kept for call-site compatibility
+    /// during the Sentinel → Waari rename.
+    var sentinelScore: Int? { waariScore }
 }
 
 struct CommandRequest: Encodable {

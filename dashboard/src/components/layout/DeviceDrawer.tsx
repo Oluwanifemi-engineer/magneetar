@@ -10,7 +10,7 @@ import { Smartphone, X, ChevronRight, Wifi, WifiOff } from 'lucide-react';
  * DeviceDrawer — slide-out device list for mobile.
  *
  * Replaces the sidebar on mobile. Slides from left edge.
- * Shows device list with online status, signal, and sentinel score.
+ * Shows device list with online status, signal, and waari score.
  * Tap device → closes drawer → map centers on device → bottom sheet shows details.
  */
 

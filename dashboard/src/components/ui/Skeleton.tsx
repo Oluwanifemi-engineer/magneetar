@@ -50,8 +50,8 @@ export function SkeletonCard({ className }: { className?: string }) {
   );
 }
 
-/** Sentinel panel skeleton — threat assessment + device info grid */
-export function SentinelSkeleton() {
+/** Waari panel skeleton — threat assessment + device info grid */
+export function WaariSkeleton() {
   return (
     <div className="p-4 space-y-4 animate-fade-in">
       {/* Threat assessment card */}

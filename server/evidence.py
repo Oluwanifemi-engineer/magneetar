@@ -197,7 +197,7 @@ class EvidenceBuilder:
                 """SELECT device_id, lat, lng, location_encrypted, location_data,
                           accuracy_horizontal, provider,
                           server_timestamp AS timestamp, speed, bearing,
-                          battery_percent, network_type, sentinel_score, threat_level
+                          battery_percent, network_type, waari_score, threat_level
                    FROM locations
                    WHERE device_id=?
                    ORDER BY server_timestamp ASC""",

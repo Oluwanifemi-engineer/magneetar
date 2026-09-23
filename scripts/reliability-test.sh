@@ -135,8 +135,8 @@ test_api_basic() {
     local response
     response=$(curl -s --connect-timeout 10 "$API/api/config" 2>/dev/null)
 
-    if echo "$response" | python3 -c "import sys,json; d=json.load(sys.stdin); assert 'features_enabled' in d and 'sentinel' in d['features_enabled']" 2>/dev/null; then
-        pass "Config endpoint returns features including sentinel"
+    if echo "$response" | python3 -c "import sys,json; d=json.load(sys.stdin); assert 'features_enabled' in d and 'theft_detection' in d['features_enabled']" 2>/dev/null; then
+        pass "Config endpoint returns features including theft_detection"
     else
         fail "Config endpoint: $response"
     fi

@@ -11,7 +11,7 @@ Magneetar ships two Android build flavors from a single codebase:
 
 Both flavors share:
 - Same server, same account, same encryption
-- Same core features (GPS tracking, remote lock/wipe, evidence capture, Sentinel)
+- Same core features (GPS tracking, remote lock/wipe, evidence capture, Waari)
 - Same UI and user experience
 - Same APK signing key
 
@@ -97,7 +97,7 @@ if (hasSmsSendPermission()) {
 | Remote wipe | ✅ (FCM) | ✅ (FCM + SMS) |
 | Alarm trigger | ✅ (FCM) | ✅ (FCM + SMS) |
 | Evidence capture | ✅ (FCM) | ✅ (FCM + SMS) |
-| Sentinel detection | ✅ | ✅ |
+| Waari detection | ✅ | ✅ |
 | Guardian Network | ✅ | ✅ |
 | Geofencing | ✅ | ✅ |
 | Offline commands | ❌ (requires internet) | ✅ (SMS relay) |

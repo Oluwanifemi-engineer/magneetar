@@ -121,7 +121,7 @@ cat > /tmp/magneetar_demo_state.js << 'BOOKMARKLET'
   console.log('📋 Recording script:');
   console.log('   0:00-0:05  Dashboard overview (sidebar + map)');
   console.log('   0:05-0:12  Click device → map zoom + GPS trail');
-  console.log('   0:12-0:18  Sentinel tab → theft score animation');
+  console.log('   0:12-0:18  Waari tab → theft score animation');
   console.log('   0:18-0:25  Commands tab → Lock Screen → Execute');
   console.log('   0:25-0:30  Capture Photo → Evidence gallery');
 })();
@@ -163,7 +163,7 @@ echo -e "${CYAN}  │  5. Follow the 30-second script below:              │${N
 echo -e "${CYAN}  │                                                     │${NC}"
 echo -e "${CYAN}  │  0:00-0:05  Dashboard overview                      │${NC}"
 echo -e "${CYAN}  │  0:05-0:12  Click device → map zoom                 │${NC}"
-echo -e "${CYAN}  │  0:12-0:18  Sentinel tab → theft score              │${NC}"
+echo -e "${CYAN}  │  0:12-0:18  Waari tab → theft score              │${NC}"
 echo -e "${CYAN}  │  0:18-0:25  Commands → Lock Screen                  │${NC}"
 echo -e "${CYAN}  │  0:25-0:30  Capture Photo → Evidence                │${NC}"
 echo -e "${CYAN}  │                                                     │${NC}"

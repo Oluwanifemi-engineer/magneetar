@@ -384,7 +384,7 @@ class DeviceSimulator:
                 print(f"   ID:       {our_device['id']}")
                 print(f"   Online:   {'✅ Yes' if our_device['is_online'] else '❌ No'}")
                 print(f"   Stolen:   {'🚨 YES' if our_device['is_stolen'] else '✅ No'}")
-                print(f"   Score:    {our_device['sentinel_score']}/100")
+                print(f"   Score:    {our_device['waari_score']}/100")
                 print(f"   Mode:     {our_device.get('operating_mode', 'normal')}")
                 print(f"   Battery:  {our_device.get('battery_percent', '?')}%")
                 print(f"   Location: {our_device.get('lat', '?')}, {our_device.get('lng', '?')}")

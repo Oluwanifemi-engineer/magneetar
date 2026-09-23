@@ -24,7 +24,7 @@ export interface Device {
   platform?: string;
   last_seen?: string;
   is_stolen?: boolean;
-  sentinel_score?: number;
+  waari_score?: number;
   owner_id?: string;
   is_online?: boolean;
   battery_percent?: number;

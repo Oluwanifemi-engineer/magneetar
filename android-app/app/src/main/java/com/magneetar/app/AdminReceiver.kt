@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit
  * uninstall Magneetar until the admin is deactivated in Settings (a thief
  * cannot simply "Uninstall" the app). Deactivation surfaces our warning via
  * onDisableRequested, and if it still happens we fire an immediate heartbeat
- * so the dashboard's Sentinel score jumps (device admin disabled = theft
+ * so the dashboard's Waari score jumps (device admin disabled = theft
  * signal) instead of waiting up to a minute for the next heartbeat.
  */
 class AdminReceiver : DeviceAdminReceiver() {
@@ -62,7 +62,7 @@ class AdminReceiver : DeviceAdminReceiver() {
         super.onDisabled(context, intent)
         // Admin was deactivated — the phone is now uninstallable and remote
         // lock/wipe are dead. Tell the server IMMEDIATELY so the dashboard
-        // shows a sharply elevated Sentinel score (device_admin_active=false
+        // shows a sharply elevated Waari score (device_admin_active=false
         // is a weighted theft signal) rather than waiting ≤60s for the next
         // scheduled heartbeat. Best-effort only: a failed POST is harmless
         // because the regular heartbeat loop reports the same state anyway.

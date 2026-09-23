@@ -200,12 +200,12 @@ class Settings:
     JWT_ACCESS_EXPIRY_HOURS: int = 24
     JWT_REFRESH_EXPIRY_DAYS: int = 90
 
-    # ── Sentinel Thresholds ────────────────────────────────────────────────
+    # ── Waari Thresholds ────────────────────────────────────────────────
     THEFT_SCORE_THRESHOLD: int = 80  # Auto-activate theft mode
     ANOMALY_CONFIRMATION_COUNT: int = 3  # Consecutive anomalies to escalate
 
     # Failed unlock attempts ("theftie") that trigger an automatic evidence
-    # capture + alert. Sentinel also scores the signal (+20) once it crosses
+    # capture + alert. Waari also scores the signal (+20) once it crosses
     # this bar. Default 5 matches the audit's "N failed unlocks".
     FAILED_UNLOCK_THRESHOLD: int = int(os.environ.get("MT_FAILED_UNLOCK_THRESHOLD", "5"))
 
@@ -386,7 +386,7 @@ def plan_device_limit(tier: str) -> int:
     """Max devices a user of the given tier may own.
 
     The tier is first resolved through plans.py (the canonical vocabulary),
-    which also maps legacy values — most importantly the retired "sentinel"
+    which also maps legacy values — most importantly the retired "waari"
     tier, which previously had no entry in PLAN_DEVICE_LIMITS and therefore
     fell through to the FREE allowance: a paying customer was silently capped
     at 1 device while the checkout advertised 999.

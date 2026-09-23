@@ -35,7 +35,7 @@ jest.mock('@/store/useStore', () => ({
     setConnected: jest.fn(),
     devices: [],
     selectedDeviceId: null,
-    activeTab: 'sentinel',
+    activeTab: 'waari',
     setActiveTab: jest.fn(),
     setSidebarOpen: jest.fn(),
     sidebarOpen: false,

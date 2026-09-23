@@ -243,10 +243,10 @@ class TestAtRestRoundTrip:
         locs = resp.json()["locations"]
         assert any(abs(loc["lat"] - 6.5244) < 1e-6 for loc in locs), "legacy plaintext rows must survive"
 
-    def test_sentinel_history_decrypts_before_scoring(self):
+    def test_waari_history_decrypts_before_scoring(self):
         """compute_score's haversine/geofence math needs REAL coordinates —
         an encrypted history must not poison the scorer (0.0 placeholder)."""
-        import sentinel  # call time: current module
+        import waari  # call time: current module
 
         # One encrypted row already exists from prior posts; a second ping
         # triggers the history path with decryption.
@@ -269,7 +269,7 @@ class TestAtRestRoundTrip:
             lng=8.6764,
             device_timestamp="2026-01-01T00:00:00Z",
         )
-        score, threat, anomalies = sentinel.sentinel.compute_score(ping, history)
+        score, threat, anomalies = waari.waari.compute_score(ping, history)
         assert isinstance(score, int)
 
     def test_offline_monitor_alert_uses_decrypted_coords(self):

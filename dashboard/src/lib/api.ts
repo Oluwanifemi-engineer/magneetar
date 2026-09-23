@@ -136,6 +136,21 @@ class MagneetarAPI {
     return this.request('/api/auth/verify-email', 'POST', { token });
   }
 
+  /**
+   * Rotate the signed-in account's password (P1.3). Requires the current
+   * password (server-side step-up) and returns FRESH tokens — callers must
+   * store them, or the session 401s once the client notices the rotation.
+   */
+  async changePassword(
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<{ token: string; refresh_token: string }> {
+    return this.request('/api/auth/change-password', 'POST', {
+      current_password: currentPassword,
+      new_password: newPassword,
+    });
+  }
+
   /** Re-send the verification email for the signed-in account. */
   async resendVerificationEmail(): Promise<{
     status: string;

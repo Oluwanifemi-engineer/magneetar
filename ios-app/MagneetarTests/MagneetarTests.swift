@@ -48,7 +48,7 @@ final class MagneetarTests: XCTestCase {
         let json = """
         {"id":"dev-1","alias":"My phone","model":"iPhone 15","os_version":"17.5",
          "last_seen":"2026-08-16T10:00:00Z","is_stolen":false,
-         "sentinel_score":0,"lat":7.5181,"lng":4.5284,"battery_percent":82,
+         "waari_score":0,"lat":7.5181,"lng":4.5284,"battery_percent":82,
          "is_online":true,"access_role":"owner","is_owner":true}
         """
         let device = try JSONDecoder().decode(Device.self, from: Data(json.utf8))

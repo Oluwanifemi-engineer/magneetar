@@ -8,7 +8,7 @@ import java.io.File
 
 /**
  * Device integrity verification — detects rooted devices, tampered APKs,
- * and developer-mode threats. Used by SentinelEngine as a theft signal
+ * and developer-mode threats. Used by WaariEngine as a theft signal
  * and by SecurityManager for trust scoring.
  *
  * Does NOT block the app from running on rooted devices (power users may

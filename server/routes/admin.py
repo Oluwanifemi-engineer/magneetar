@@ -284,7 +284,7 @@ async def list_devices(
     with get_db_context() as db:
         if status == "stolen":
             devices = db.execute(
-                """SELECT d.id, d.name, d.owner_id, d.is_stolen, d.sentinel_score,
+                """SELECT d.id, d.name, d.owner_id, d.is_stolen, d.waari_score,
                           d.last_seen, d.registered, u.email as owner_email
                    FROM devices d
                    LEFT JOIN users u ON d.owner_id = u.id
@@ -296,7 +296,7 @@ async def list_devices(
             total = db.execute("SELECT COUNT(*) FROM devices WHERE is_stolen = 1").fetchone()[0]
         else:
             devices = db.execute(
-                """SELECT d.id, d.name, d.owner_id, d.is_stolen, d.sentinel_score,
+                """SELECT d.id, d.name, d.owner_id, d.is_stolen, d.waari_score,
                           d.last_seen, d.registered, u.email as owner_email
                    FROM devices d
                    LEFT JOIN users u ON d.owner_id = u.id
@@ -313,7 +313,7 @@ async def list_devices(
                 "name": r[1],
                 "owner_id": r[2],
                 "is_stolen": bool(r[3]),
-                "sentinel_score": r[4],
+                "waari_score": r[4],
                 "last_seen": r[5],
                 "registered": r[6],
                 "owner_email": r[7],

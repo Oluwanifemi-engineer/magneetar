@@ -152,9 +152,9 @@ class TestConfigEndpoint:
         data = response.json()
         assert "app_version" in data
         assert "features_enabled" in data
-        # "sentinel" was removed from the advertised list (ambiguous with the
+        # "waari" was removed from the advertised list (ambiguous with the
         # retired paid tier) — see models.ConfigResponse.features_enabled.
-        assert "sentinel" not in data["features_enabled"]
+        assert "waari" not in data["features_enabled"]
         assert "theft_detection" in data["features_enabled"]
 
     def test_config_version_matches_health(self):
@@ -3153,7 +3153,7 @@ class TestLocationCsvExport:
         assert lines[0].startswith("\ufeff")
         assert lines[0].lstrip("\ufeff") == (
             "server_timestamp,device_timestamp,lat,lng,accuracy_m,altitude_m,"
-            "speed_ms,bearing_deg,provider,battery_percent,threat_level,sentinel_score,was_queued"
+            "speed_ms,bearing_deg,provider,battery_percent,threat_level,waari_score,was_queued"
         )
         assert len(lines) == 3  # header + 2 pings
         # Oldest first + real coordinates survive (not the 0.0 placeholders)
@@ -3295,7 +3295,7 @@ class TestSchemaMigration:
                     os_version TEXT, model TEXT, imei_hash TEXT, sim_serial_hash TEXT,
                     device_key_hash TEXT, last_seen TIMESTAMP, registered TIMESTAMP,
                     is_stolen BOOLEAN DEFAULT FALSE, theft_confirmed_at TIMESTAMP,
-                    operating_mode TEXT DEFAULT 'normal', sentinel_score INTEGER DEFAULT 0,
+                    operating_mode TEXT DEFAULT 'normal', waari_score INTEGER DEFAULT 0,
                     capture_armed BOOLEAN, alert_phone TEXT, alert_email TEXT,
                     alert_channels TEXT, enabled_types TEXT, quiet_hours_start INTEGER,
                     quiet_hours_end INTEGER, archived_at TIMESTAMP);
@@ -3741,7 +3741,7 @@ class TestFailedUnlockTheftie:
 
     def test_heartbeat_scores_location_and_airplane_state(self):
         """G1-10: location_disabled (+20) and airplane_mode (+15) are dead on
-        the location path (a 0,0 no-fix ping is rejected before Sentinel
+        the location path (a 0,0 no-fix ping is rejected before Waari
         scoring) — the heartbeat is the designed belt-and-braces path, so a
         device reporting location OFF / airplane ON there must raise the
         persisted score (same pattern as admin_disabled)."""
@@ -3762,7 +3762,7 @@ class TestFailedUnlockTheftie:
         )
         assert resp.status_code == 200, resp.text
         with database.get_db_context() as conn:
-            row = conn.execute("SELECT sentinel_score FROM devices WHERE id=?", (device_id,)).fetchone()
+            row = conn.execute("SELECT waari_score FROM devices WHERE id=?", (device_id,)).fetchone()
         assert row[0] >= 20, f"location_disabled must score +20, got {row[0]}"
 
         # Airplane on in the SAME heartbeat (a real device sends both flags
@@ -3778,7 +3778,7 @@ class TestFailedUnlockTheftie:
         )
         assert resp.status_code == 200, resp.text
         with database.get_db_context() as conn:
-            row = conn.execute("SELECT sentinel_score FROM devices WHERE id=?", (device_id,)).fetchone()
+            row = conn.execute("SELECT waari_score FROM devices WHERE id=?", (device_id,)).fetchone()
         assert row[0] >= 35, f"location + airplane must score ≥ 35, got {row[0]}"
 
         # A clean heartbeat never lowers the score.
@@ -3789,5 +3789,5 @@ class TestFailedUnlockTheftie:
         )
         assert resp.status_code == 200, resp.text
         with database.get_db_context() as conn:
-            row = conn.execute("SELECT sentinel_score FROM devices WHERE id=?", (device_id,)).fetchone()
+            row = conn.execute("SELECT waari_score FROM devices WHERE id=?", (device_id,)).fetchone()
         assert row[0] >= 35, "a clean heartbeat must not lower the score"

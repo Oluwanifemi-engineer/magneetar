@@ -40,7 +40,7 @@ for mod_name in list(sys.modules.keys()):
         or mod_name == "auth"
         or mod_name == "models"
         or mod_name.startswith("logging")
-        or mod_name == "sentinel"
+        or mod_name == "waari"
         or mod_name == "alerts"
         or mod_name == "evidence"
         or mod_name == "encryption"
@@ -304,7 +304,7 @@ class TestGeofenceTriggering:
                 "SELECT * FROM alerts WHERE device_id=? AND alert_type='geofence_exit'",
                 (device_id,),
             ).fetchall()
-            # Alert may or may not fire depending on sentinel config,
+            # Alert may or may not fire depending on waari config,
             # but the geofence tracking should work
             assert len(alerts) >= 0  # Geofence exit was processed
 

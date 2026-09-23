@@ -21,7 +21,7 @@ Magneetar solves this by making the phone fight back — even after it's stolen.
 | Feature | How it works |
 |---------|-------------|
 | **Real-time tracking** | GPS fix every 3 seconds while moving — auto-drops to 30s when stationary, 60s below 15% battery (adaptive cadence, battery-aware) |
-| **Theft detection** | Sentinel scores suspicious activity (SIM change, failed unlocks, device admin disabled) |
+| **Theft detection** | Waari scores suspicious activity (SIM change, failed unlocks, device admin disabled) |
 | **Evidence capture** | Auto-photos and audio when theft is detected |
 | **Remote commands** | Lock, siren alarm, front-camera photo, audio recording, remote wipe (requires Device Admin enabled on the device — otherwise app data is cleared and Lost Mode engages; the dashboard shows the true outcome) |
 | **SMS relay** | Commands arrive via SMS when phone is offline — optional; if you skip SMS permissions or the device can't send SMS, commands still arrive through the app's network check |
@@ -40,7 +40,7 @@ Magneetar solves this by making the phone fight back — even after it's stolen.
 │                 │◀────│                  │◀────│             │
 │  - Tracking     │     │  - Auth (JWT)    │     └─────────────┘
 │  - Commands     │     │  - Device mgmt   │
-│  - Sentinel     │     │  - WebSocket     │     ┌─────────────┐
+│  - Waari       │     │  - WebSocket     │     ┌─────────────┐
 │  - Evidence     │     │  - Alerts        │────▶│  Redis      │
 └─────────────────┘     └──────────────────┘     │  (cache +   │
                            │                     │  pub/sub)   │
@@ -120,7 +120,7 @@ magneetar/
 │       ├── AlertsFragment.kt         # Activity feed
 │       ├── SecurityFragment.kt       # IMEI vault, emergency actions
 │       ├── TrackingService.kt        # Foreground service, location, heartbeat
-│       ├── SentinelEngine.kt         # Theft detection scoring
+│       ├── WaariEngine.kt          # Theft detection scoring
 │       └── CommandExecutor.kt        # Remote command handling
 │
 ├── dashboard/                 # Next.js web dashboard (~146 TypeScript files, 26K+ lines)

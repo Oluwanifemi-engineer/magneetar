@@ -62,7 +62,7 @@ async def list_devices(
         devices = db.execute(
             f"""SELECT d.*,
                       l.lat, l.lng, l.location_encrypted, l.location_data,
-                      l.battery_percent, l.sentinel_score, l.threat_level,
+                      l.battery_percent, l.waari_score, l.threat_level,
                       CASE WHEN d.owner_id = ? THEN 'owner'
                            ELSE COALESCE(ds.role, 'viewer') END AS access_role,
                       (d.owner_id = ?) AS is_owner
@@ -80,7 +80,7 @@ async def list_devices(
         devices = db.execute(
             f"""SELECT d.*,
                       l.lat, l.lng, l.location_encrypted, l.location_data,
-                      l.battery_percent, l.sentinel_score, l.threat_level,
+                      l.battery_percent, l.waari_score, l.threat_level,
                       'owner' AS access_role,
                       1 AS is_owner
                FROM devices d
@@ -122,7 +122,9 @@ async def list_devices(
                 "registered": d["registered"],
                 "is_stolen": bool(d["is_stolen"]),
                 "operating_mode": d["operating_mode"],
-                "sentinel_score": d["sentinel_score"] or 0,
+                "waari_score": d["waari_score"] or 0,
+                # Legacy key for pre-rename dashboards/APKs (DevicesFragment).
+                "sentinel_score": d["waari_score"] or 0,
                 "lat": lat,
                 "lng": lng,
                 "battery_percent": d["battery_percent"],
@@ -576,7 +578,7 @@ async def mark_device_recovered(
     now = datetime.now(timezone.utc).isoformat()
 
     db.execute(
-        "UPDATE devices SET is_stolen=0, operating_mode='normal', " "sentinel_score=0 WHERE id=?",
+        "UPDATE devices SET is_stolen=0, operating_mode='normal', " "waari_score=0 WHERE id=?",
         (device_id,),
     )
     db.execute(

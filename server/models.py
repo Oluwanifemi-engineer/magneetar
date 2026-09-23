@@ -7,7 +7,7 @@ import re
 from typing import List, Optional
 
 import plans
-from pydantic import BaseModel, Field, field_validator
+from pydantic import AliasChoices, BaseModel, Field, computed_field, field_validator
 
 # ─── Device Models ───────────────────────────────────────────────────────────
 
@@ -94,12 +94,22 @@ class DeviceResponse(BaseModel):
     registered: Optional[str] = None
     is_stolen: bool = False
     operating_mode: str = "normal"
-    sentinel_score: int = 0
+    # Renamed from sentinel_score (2026-09). The field is waari_score; the
+    # computed field below ALSO emits sentinel_score so older dashboards/APKs
+    # that read the old key keep working, and validation_alias accepts either
+    # key on input.
+    waari_score: int = Field(default=0, validation_alias=AliasChoices("waari_score", "sentinel_score"))
     # Latest location summary
     lat: Optional[float] = None
     lng: Optional[float] = None
     battery_percent: Optional[int] = None
     is_online: bool = False
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def sentinel_score(self) -> int:
+        """Legacy key, still emitted for older dashboards/APKs during transition."""
+        return self.waari_score
 
 
 # ─── Telemetry Models ────────────────────────────────────────────────────────
@@ -143,7 +153,7 @@ class TelemetryPing(BaseModel):
     sim_changed: bool = False
     # Failed unlock attempts since the last successful unlock (the "theftie"
     # signal, COMPETITOR_AUDIT P1 #4). Reported by the app's keyguard/DPC
-    # monitor on every ping and heartbeat; Sentinel scores it (+20) and the
+    # monitor on every ping and heartbeat; Waari scores it (+20) and the
     # telemetry path queues an evidence capture when it crosses the
     # configured threshold. None = not reported (older app builds).
     failed_unlock_count: Optional[int] = Field(None, ge=0)
@@ -154,7 +164,10 @@ class TelemetryPing(BaseModel):
     capture_armed: Optional[bool] = None
 
     # Threat intelligence
-    sentinel_score: int = 0
+    # Output-only (computed server-side). Accept the legacy sentinel_score
+    # key on input so queued/replayed payloads from older app builds still
+    # validate; new payloads may also carry waari_score.
+    waari_score: int = Field(default=0, validation_alias=AliasChoices("waari_score", "sentinel_score"))
     threat_level: str = "SAFE"
     anomalies: List[str] = []
 
@@ -322,16 +335,16 @@ class HeartbeatPacket(BaseModel):
     # Armed Watch state (see TelemetryPing.capture_armed) — sent on the
     # 60s heartbeat so an idle device still reports its capture posture.
     capture_armed: Optional[bool] = None
-    # SIM-change signal (see TelemetryPing.sim_changed): the device flags a
+    # sim-change signal (see TelemetryPing.sim_changed): the device flags a
     # permission-free operator-fingerprint change exactly once; the server
-    # fires the always-deliver sim_changed alert and lets Sentinel score it.
+    # fires the always-deliver sim_changed alert and lets Waari score it.
     sim_changed: Optional[bool] = None
     # Failed unlock attempts since the last successful unlock (see
     # TelemetryPing.failed_unlock_count) — carried on the heartbeat so a
     # locked screen is still reported when the location stream is quiet.
     failed_unlock_count: Optional[int] = Field(None, ge=0)
     # Location-services + airplane state (G1-10): a device with location OFF
-    # pings 0,0 and the location path rejects the coordinates BEFORE Sentinel
+    # pings 0,0 and the location path rejects the coordinates BEFORE Waari
     # scoring — so location_disabled (+20) and airplane_mode (+15) were dead
     # signals. The heartbeat is the designed belt-and-braces path for a quiet
     # location stream (same as admin_disabled), so the state is carried here.
@@ -417,6 +430,28 @@ class ForgotPasswordRequest(BaseModel):
     @classmethod
     def validate_email(cls, v):
         return v.lower().strip()
+
+
+class ChangePasswordRequest(BaseModel):
+    """Authenticated password rotation (P1.3): current password proves the
+    caller (step-up), new_password must satisfy the same strength rules as
+    registration/reset so no rotation path can set a weaker credential."""
+
+    current_password: str = Field(..., min_length=1, max_length=128)
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_password(cls, v):
+        # Same rules as ResetPasswordRequest — keep the three rotation paths
+        # (register / reset / change) at identical strength.
+        if not any(c.isupper() for c in v):
+            raise ValueError("Password must contain at least one uppercase letter")
+        if not any(c.islower() for c in v):
+            raise ValueError("Password must contain at least one lowercase letter")
+        if not any(c.isdigit() for c in v):
+            raise ValueError("Password must contain at least one digit")
+        return v
 
 
 class ResetPasswordRequest(BaseModel):

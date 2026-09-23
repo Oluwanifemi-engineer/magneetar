@@ -315,10 +315,10 @@ class TestRewriteBooleanComparisons:
         assert "priority=1" in result  # not a boolean column
 
     def test_mixed_boolean_and_non_boolean(self):
-        sql = "SELECT * FROM devices WHERE is_stolen=1 AND sentinel_score=5"
+        sql = "SELECT * FROM devices WHERE is_stolen=1 AND waari_score=5"
         result = _rewrite_boolean_integer_comparisons(sql)
         assert "is_stolen = TRUE" in result
-        assert "sentinel_score=5" in result  # non-boolean untouched
+        assert "waari_score=5" in result  # non-boolean untouched
 
     def test_word_boundary_no_false_positive(self):
         sql = "SELECT * FROM t WHERE delivered_status=1"

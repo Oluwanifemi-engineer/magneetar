@@ -1,5 +1,5 @@
 """
-Magneetar Sentinel Scoring Edge-Case Tests
+Magneetar Waari Scoring Edge-Case Tests
 
 Pins the scoring engine's boundaries that unit tests tend to skip because
 they are awkward to construct exactly:
@@ -12,15 +12,15 @@ they are awkward to construct exactly:
     (a human can't run faster), vehicle = >45 km/h (car/okada flight);
   * signal boundaries: battery at 5% vs 6%, queue at 9 vs 11 minutes;
   * the 2am-5am unusual-time window on BOTH sides of every boundary (tests
-    run at any wall-clock hour, so sentinel.datetime is stubbed — the only
+    run at any wall-clock hour, so waari.datetime is stubbed — the only
     wall-clock dependency in the engine);
   * the false-positive confirmation gate: single spike vs sustained, exact
     streak length, decay (old high scores fall out of the 3-ping window),
     and the documented no-history contract (a first ping has no history to
     confirm against, so the gate cannot apply).
 
-These tests import only config/models/sentinel (pure scoring — no DB, no
-app), mirroring test_sentinel.py, so they are immune to the module-eviction
+These tests import only config/models/waari (pure scoring — no DB, no
+app), mirroring test_waari.py, so they are immune to the module-eviction
 ordering hazards that integration suites in this repo must defend against.
 """
 
@@ -29,23 +29,23 @@ from datetime import datetime, timedelta
 
 import pytest
 
-# Set test environment BEFORE imports (same pattern as test_sentinel.py)
+# Set test environment BEFORE imports (same pattern as test_waari.py)
 os.environ["MT_API_KEY"] = "test-api-key-" + "a" * 32
 os.environ["MT_JWT_SECRET"] = "test-jwt-secret-" + "b" * 64
 os.environ["MT_ENCRYPTION_KEY"] = "e" * 64  # fixed: cross-generation decryption (see conftest.py)
 os.environ["MT_DB_PATH"] = ":memory:"
 
-import sentinel as sentinel_module  # noqa: E402
+import waari as waari_module  # noqa: E402
 from config import settings  # noqa: E402
 from models import TelemetryPing  # noqa: E402 (env set above)
-from sentinel import CAP_AFTER_CONFIRMATION, CAP_SCORE, SentinelEngine  # noqa: E402
+from waari import CAP_AFTER_CONFIRMATION, CAP_SCORE, WaariEngine  # noqa: E402
 
 # ─── Fixtures & helpers ──────────────────────────────────────────────────────
 
 
 @pytest.fixture
 def engine():
-    return SentinelEngine()
+    return WaariEngine()
 
 
 @pytest.fixture
@@ -57,7 +57,7 @@ def noon(monkeypatch):
 
 
 class _FixedClock:
-    """Replaces sentinel.datetime so unusual_time / queue-age math is
+    """Replaces waari.datetime so unusual_time / queue-age math is
     deterministic regardless of when the tests run. Keeps fromisoformat
     (used by the queue-age and time-diff paths) pointing at the REAL
     datetime class, which lives in this module's namespace untouched."""
@@ -75,7 +75,7 @@ class _FixedClock:
 
 def _freeze_clock(monkeypatch, iso: str) -> _FixedClock:
     clock = _FixedClock(datetime.fromisoformat(iso))
-    monkeypatch.setattr(sentinel_module, "datetime", clock)
+    monkeypatch.setattr(waari_module, "datetime", clock)
     return clock
 
 
@@ -108,8 +108,8 @@ def queued_ping(clock: _FixedClock, minutes_ago: int, **overrides) -> TelemetryP
 
 
 def history(*scores) -> list[dict]:
-    """History rows (newest first) from raw sentinel_score values."""
-    return [{"sentinel_score": s} for s in scores]
+    """History rows (newest first) from raw waari_score values."""
+    return [{"waari_score": s} for s in scores]
 
 
 # Theft-level ping: 35+20+15+25+20 = 115 raw -> capped. Used by gate tests.
@@ -124,7 +124,7 @@ def theft_ping() -> TelemetryPing:
 
 
 def _check(ping, hx):
-    engine = SentinelEngine()
+    engine = WaariEngine()
     return engine.compute_score(ping, hx)
 
 

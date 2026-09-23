@@ -189,7 +189,7 @@ def _execute_command(cmd: str, target_phone: str, sender_phone: str) -> str:
 
     if cmd == "status":
         last_seen = device["last_seen"] or "Never"
-        score = device["sentinel_score"] or 0
+        score = device["waari_score"] or 0
         status = "STOLEN" if score >= 70 else "At risk" if score >= 40 else "Safe"
         return (
             f"Device: {device['model']}\n" f"Status: {status}\n" f"Last seen: {last_seen}\n" f"Theft score: {score}/100"
@@ -228,7 +228,7 @@ def _find_owned_device(target_phone: str, sender_phone: str) -> Optional[dict]:
     """
     with get_db_context() as db:
         rows = db.execute(
-            "SELECT id, model, last_seen, sentinel_score, alert_phone" " FROM devices WHERE sms_phone=?",
+            "SELECT id, model, last_seen, waari_score, alert_phone" " FROM devices WHERE sms_phone=?",
             (target_phone,),
         ).fetchall()
 

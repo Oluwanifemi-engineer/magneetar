@@ -45,7 +45,7 @@ make validate                    # Full CI-equivalent gate
 ### Key Concepts
 
 1. **Device Key Auth**: Each device has a unique 256-bit key. The shared `MT_DEVICE_KEY` is only for initial registration.
-2. **Sentinel AI**: Server-side theft detection scoring (0-100). Score ≥ 80 = stolen mode.
+2. **Waari**: Server-side theft detection scoring (0-100). Score ≥ 80 = stolen mode.
 3. **Evidence Chain**: SHA-256 hash chain links all evidence items for police/insurer handover.
 4. **RBAC**: Owner > Admin > Viewer > Device_only. Enforced on every endpoint.
 
@@ -61,7 +61,7 @@ make validate                    # Full CI-equivalent gate
 | `auth.py` | JWT + device key authentication |
 | `config.py` | Environment variable loading (Pydantic Settings) |
 | `database.py` | SQLite schema, migrations, connection pooling |
-| `sentinel.py` | Theft detection scoring engine |
+| `waari.py` | Theft detection scoring engine |
 | `alerts.py` | Multi-channel alert delivery (SMS, WhatsApp, Push, Email) |
 | `evidence.py` | Evidence chain management |
 | `evidence_pdf.py` | PDF report generation (ReportLab) |
@@ -191,7 +191,7 @@ Before merging any PR, verify:
 Pick one of these to get familiar with the codebase:
 
 1. **Fix a flaky test** — run `make test` and investigate any failures
-2. **Add a new Sentinel signal** — add a detection rule to `sentinel.py`
+2. **Add a new Waari signal** — add a detection rule to `waari.py`
 3. **Improve error messages** — make API errors more descriptive
 4. **Write documentation** — fill gaps in `docs/`
 5. **Add a dashboard metric** — expose a new Prometheus metric

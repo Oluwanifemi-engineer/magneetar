@@ -31,7 +31,7 @@ describe('Magneetar Store Logic', () => {
 
   describe('Tab Navigation', () => {
     const validTabs = [
-      'sentinel',
+      'waari',
       'commands',
       'location',
       'media',

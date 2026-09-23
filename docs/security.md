@@ -26,7 +26,7 @@ While `AdminReceiver` is an **active device administrator**:
   capture).
 - If the admin is still deactivated, `AdminReceiver.onDisabled` fires an
   **immediate heartbeat** with `device_admin_active=false`, so the dashboard's
-  Sentinel score jumps to ≥40 (device-admin removal is a weighted theft
+  Waari score jumps to ≥40 (device-admin removal is a weighted theft
   signal) instead of waiting up to a minute for the next heartbeat.
 
 **This is the baseline.** Onboarding now routes users through Device Admin

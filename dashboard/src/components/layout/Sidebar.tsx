@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { SidebarSkeleton } from '@/components/ui/Skeleton';
 
-function sentinelLevel(score: number): string {
+function waariLevel(score: number): string {
   if (score >= 70) return 'HIGH';
   if (score >= 40) return 'ELEVATED';
   return 'SAFE';
@@ -557,8 +557,8 @@ export function Sidebar() {
                 [...activeDevices, ...archivedDevices]
                   .sort((a, b) => {
                     // Exception-first: stolen > high risk > elevated > safe
-                    const scoreA = a.is_stolen ? 1000 : a.sentinel_score;
-                    const scoreB = b.is_stolen ? 1000 : b.sentinel_score;
+                    const scoreA = a.is_stolen ? 1000 : a.waari_score;
+                    const scoreB = b.is_stolen ? 1000 : b.waari_score;
                     return scoreB - scoreA;
                   })
                   .map((device) => {
@@ -566,16 +566,16 @@ export function Sidebar() {
                     const online = isOnline(device.last_seen);
                     const signal = getSignalLevel(device.last_seen);
                     const scoreColor =
-                      device.is_stolen || device.sentinel_score >= 70
+                      device.is_stolen || device.waari_score >= 70
                         ? 'bg-red-500'
-                        : device.sentinel_score >= 40
+                        : device.waari_score >= 40
                           ? 'bg-amber-500'
                           : 'bg-emerald-500';
                     const scoreText = device.is_stolen
                       ? 'text-red-400 bg-red-500/10 border border-red-500/20'
-                      : device.sentinel_score >= 70
+                      : device.waari_score >= 70
                         ? 'text-red-400 bg-red-500/10 border border-red-500/20'
-                        : device.sentinel_score >= 40
+                        : device.waari_score >= 40
                           ? 'text-amber-400 bg-amber-500/10 border border-amber-500/20'
                           : 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20';
 
@@ -650,7 +650,7 @@ export function Sidebar() {
                           </span>
                         </div>
 
-                        {/* Bottom row: Sentinel score + Progress bar */}
+                        {/* Bottom row: Waari score + Progress bar */}
                         <div className="flex items-center gap-2">
                           <span
                             className={cn(
@@ -658,10 +658,10 @@ export function Sidebar() {
                               scoreText,
                             )}
                           >
-                            {device.is_stolen ? 'STOLEN' : sentinelLevel(device.sentinel_score)}
+                            {device.is_stolen ? 'STOLEN' : waariLevel(device.waari_score)}
                           </span>
                           <span className="text-[11px] font-mono font-bold text-white/70 tabular-nums">
-                            {device.sentinel_score}
+                            {device.waari_score}
                           </span>
                           <div className="flex-1 h-1 rounded-full bg-mag-border overflow-hidden">
                             <div
@@ -669,7 +669,7 @@ export function Sidebar() {
                                 'h-full rounded-full transition-all duration-500',
                                 scoreColor,
                               )}
-                              style={{ width: `${Math.min(device.sentinel_score, 100)}%` }}
+                              style={{ width: `${Math.min(device.waari_score, 100)}%` }}
                             />
                           </div>
                         </div>

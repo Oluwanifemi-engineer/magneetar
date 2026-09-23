@@ -14,7 +14,7 @@
 #   - heartbeats seen in the window (a rough liveness floor)
 #   - gaps > 30 min between consecutive heartbeats (silent-tracking-death)
 #   - last_seen freshness vs now
-#   - sentinel score / stolen state (soak must stay calm)
+#   - waari score / stolen state (soak must stay calm)
 #
 # Exit code 0 = healthy, 1 = gaps found / device not reporting.
 set -uo pipefail
@@ -32,7 +32,7 @@ c = conn.cursor()
 
 # Device row
 row = c.execute(
-    "SELECT last_seen, sentinel_score, is_stolen FROM devices WHERE id=?",
+    "SELECT last_seen, waari_score, is_stolen FROM devices WHERE id=?",
     (device_id,),
 ).fetchone()
 if not row:

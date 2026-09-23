@@ -28,7 +28,7 @@ theft-resistant device.
 WHAT MAGNEETAR DOES
 • Real-time tracking — follow your device on a live map with fresh
   location updates every few seconds.
-• Sentinel theft detection — an AI score watches for theft signals: SIM
+• Waari theft detection — an on-device score watches for theft signals: SIM
   change, failed unlocks, location off, airplane mode, device-admin
   disabled, unusual movement, geofence exit. When the threshold is
   crossed, the device escalates to evidence mode automatically.

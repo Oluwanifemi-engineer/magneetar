@@ -1,5 +1,5 @@
 """
-Magneetar Sentinel Tests
+Magneetar Waari Tests
 Tests for the theft detection engine.
 """
 
@@ -15,12 +15,12 @@ os.environ["MT_DB_PATH"] = ":memory:"
 
 from config import settings  # noqa: E402
 from models import TelemetryPing  # noqa: E402 (env set above)
-from sentinel import SentinelEngine  # noqa: E402
+from waari import WaariEngine  # noqa: E402
 
 
 @pytest.fixture
 def engine():
-    return SentinelEngine()
+    return WaariEngine()
 
 
 @pytest.fixture
@@ -219,14 +219,14 @@ class TestConfirmationGate:
 
     def _history(self, scores):
         """Build history rows (newest first) from a list of scores."""
-        return [{"sentinel_score": s} for s in scores]
+        return [{"waari_score": s} for s in scores]
 
     def test_sustained_theft_eventually_unlocks(self, engine):
         """Consecutive theft pings must escalate past the cap."""
         history = []
         for _ in range(4):
             score, level, _ = engine.compute_score(self._theft_ping(), history)
-            history.insert(0, {"sentinel_score": score})
+            history.insert(0, {"waari_score": score})
         # A sustained theft pattern must reach CRITICAL and trip the threshold
         assert score >= engine.theft_threshold
         assert level == "CRITICAL"

@@ -40,7 +40,7 @@ _E2E_PRE_EVICTION_MODULES = {
         or name == "auth"
         or name == "models"
         or name.startswith("logging")
-        or name == "sentinel"
+        or name == "waari"
         or name == "alerts"
         or name == "evidence"
         or name == "encryption"
@@ -66,7 +66,7 @@ for mod_name in list(sys.modules.keys()):
         or mod_name == "auth"
         or mod_name == "models"
         or mod_name.startswith("logging")
-        or mod_name == "sentinel"
+        or mod_name == "waari"
         or mod_name == "alerts"
         or mod_name == "evidence"
         or mod_name == "encryption"
@@ -343,8 +343,8 @@ class TestTheftDetection:
         dash_headers = get_dash_headers()
         devices = client.get("/api/dashboard/devices", headers=dash_headers).json()["devices"]
         device = next(d for d in devices if d["id"] == did)
-        assert device["is_stolen"], f"Device not stolen. Score: {device['sentinel_score']}"
-        assert device["sentinel_score"] >= 80
+        assert device["is_stolen"], f"Device not stolen. Score: {device['waari_score']}"
+        assert device["waari_score"] >= 80
 
     def test_evidence_case_created_on_theft(self):
         """Evidence case is created when theft is detected."""

@@ -107,7 +107,7 @@ const baseDevice = (overrides: any = {}) => ({
   registered: '2026-08-01T10:00:00Z',
   is_stolen: false,
   operating_mode: 'normal',
-  sentinel_score: 0,
+  waari_score: 0,
   lat: null,
   lng: null,
   battery_percent: null,

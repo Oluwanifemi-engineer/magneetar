@@ -4,8 +4,7 @@ import { useEffect, useRef, useCallback, useState } from 'react';
 import { useStore } from '@/store/useStore';
 import { pickLiveLocation, isGoodLocationFix } from '@/lib/utils';
 
-type MessageType =
-  'location' | 'alert' | 'command_ack' | 'heartbeat' | 'sentinel' | 'ping' | 'pong';
+type MessageType = 'location' | 'alert' | 'command_ack' | 'heartbeat' | 'waari' | 'ping' | 'pong';
 
 interface WebSocketMessage {
   type: MessageType;
@@ -127,7 +126,7 @@ export function useWebSocket() {
             bearing: data.bearing ?? null,
             battery_percent: data.battery,
             altitude: null,
-            sentinel_score: data.sentinel_score,
+            waari_score: data.waari_score,
             threat_level: data.threat_level,
             anomalies: data.anomalies || null,
             timestamp: data.timestamp || new Date().toISOString(),
@@ -212,8 +211,8 @@ export function useWebSocket() {
           // Device heartbeat — nothing to do, connection is alive
           break;
 
-        case 'sentinel':
-          // Sentinel score update received
+        case 'waari':
+          // Waari score update received
           break;
 
         case 'ping':

@@ -41,7 +41,7 @@ magneetar/
 │       ├── SecurityFragment.kt       # IMEI vault, admin, emergency
 │       ├── TrackingService.kt        # Foreground service, location, heartbeat
 │       ├── DeviceAdmin.kt            # Anti-uninstall protection
-│       ├── SentinelEngine.kt         # Theft detection scoring
+│       ├── WaariEngine.kt          # Theft detection scoring
 │       └── CommandExecutor.kt        # Remote command handling
 │
 ├── dashboard/                 # Next.js web dashboard (TypeScript)

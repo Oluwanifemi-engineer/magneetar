@@ -12,7 +12,7 @@ REAL network calls to those APIs during the run. The occasional slow or
 unreachable provider blew past the 30s request-timeout middleware (HTTP 504),
 which aborted the request before the alert row was written — producing
 order- and timing-dependent flakes (e.g. test_sim_change.py's
-count_alerts()/sentinel-score assertions) that could not be reproduced in
+count_alerts()/waari-score assertions) that could not be reproduced in
 isolation.
 
 With the credentials stripped, alert_engine.send_all() takes the "channel not

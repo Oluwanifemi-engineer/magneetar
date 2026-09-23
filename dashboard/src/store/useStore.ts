@@ -198,7 +198,7 @@ export const useStore = create<MagneetarState>()(
 
       // UI — map-first: everything hidden by default
       sidebarOpen: false,
-      activeTab: 'sentinel',
+      activeTab: 'waari',
 
       setSidebarOpen: (open) => set({ sidebarOpen: open }),
       setActiveTab: (tab) => set({ activeTab: tab }),

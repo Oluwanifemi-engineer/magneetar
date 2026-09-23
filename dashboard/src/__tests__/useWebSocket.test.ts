@@ -219,7 +219,7 @@ describe('useWebSocket Hook', () => {
         battery: 85,
         timestamp: '2024-01-01T12:00:00Z',
         provider: 'gps',
-        sentinel_score: 12,
+        waari_score: 12,
         threat_level: 'safe',
       },
     };

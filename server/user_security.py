@@ -48,6 +48,7 @@ from config import settings
 from database import check_rate_limit, get_db_context, log_audit
 from fastapi import APIRouter, Depends, HTTPException, Request
 from models import (
+    ChangePasswordRequest,
     ForgotPasswordRequest,
     LoginTwoFactorRequest,
     ResetPasswordRequest,
@@ -447,6 +448,64 @@ async def login_with_two_factor(req: LoginTwoFactorRequest, request: Request):
         conn.commit()
     log_audit("user_login_2fa", actor=user_id, ip_address=client_ip)
 
+    tokens = create_user_tokens(user_id)
+    return TokenResponse(**tokens)
+
+
+# ─── Change password (authenticated rotation, P1.3 / D6) ───────────────────
+
+
+@router.post("/api/auth/change-password", response_model=TokenResponse)
+async def change_password(req: ChangePasswordRequest, user_id: str = Depends(get_current_user)):
+    """Rotate the account password from INSIDE an authenticated session.
+
+    The signed-in owner re-enters their current password (step-up, so a
+    stolen session alone cannot rotate the credential), the new password
+    must satisfy the same strength rules as registration and reset, and the
+    response carries fresh tokens so the current session survives the
+    rotation without a re-login.
+
+    Security notes:
+    - User accounts only; operator/API-key actors are rejected by
+      _require_user_actor (an API-key admin has no password to rotate).
+    - 429 rate-limited via the same bucket as the other password-verify
+      step-ups (10 attempts / minute per actor).
+    - Other outstanding sessions are NOT revoked yet: this deployment still
+      carries 90-day JWTs and there is no per-user session identity to
+      watermark. Full revocation lands with S3's cookie-session redesign
+      (recorded in ARCHITECTURE.md A4), where sessions become revocable
+      first-class rows.
+    """
+    _require_user_actor(user_id)
+    _verify_stepup_password(user_id, req.current_password)
+
+    # Strength: ChangePasswordRequest's validators already enforce
+    # upper/lower/digit; _validate_password_strength adds length + the
+    # blocklist — the exact check registration and reset run.
+    from user_auth import _validate_password_strength
+
+    _validate_password_strength(req.new_password)
+
+    with get_db_context() as conn:
+        row = conn.execute("SELECT password_hash FROM users WHERE id=?", (user_id,)).fetchone()
+        if not row:
+            # Authenticated principal whose user row vanished (deleted mid-
+            # session). 401, not 404/500: the session is no longer valid.
+            raise HTTPException(status_code=401, detail="Account not found")
+
+        if verify_password(req.new_password, row["password_hash"]):
+            raise HTTPException(
+                status_code=400,
+                detail="New password must be different from the current password",
+            )
+
+        conn.execute(
+            "UPDATE users SET password_hash=?, last_login=? WHERE id=?",
+            (hash_password(req.new_password), datetime.now(timezone.utc).isoformat(), user_id),
+        )
+        conn.commit()
+
+    log_audit("password_changed", actor=user_id)
     tokens = create_user_tokens(user_id)
     return TokenResponse(**tokens)
 

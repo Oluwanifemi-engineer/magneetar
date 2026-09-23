@@ -4,7 +4,7 @@ Magneetar Heartbeat / Theft-Activation Regression Tests
 Covers two production bugs found live (device "online" but dashboard frozen
 at a stale "last seen"):
 
-1. post_heartbeat called sentinel.auto_activate_theft_mode() BEFORE committing
+1. post_heartbeat called waari.auto_activate_theft_mode() BEFORE committing
    the request's own writes. auto_activate_theft_mode opens its own sqlite
    connection, whose write blocked on the outer connection's uncommitted
    transaction -> "database is locked" after busy_timeout -> 500 -> the
@@ -47,7 +47,7 @@ from database import init_db  # noqa: E402
 init_db(test_db_path)
 
 from main import app  # noqa: E402
-from sentinel import sentinel  # noqa: E402
+from waari import waari  # noqa: E402
 
 client = TestClient(app)
 
@@ -119,7 +119,7 @@ def test_heartbeat_admin_inactive_does_not_activate_theft_and_updates_last_seen(
     # last_seen would be rolled back (None here) if the handler had 500'd
     assert row["last_seen"] is not None
     # The admin-disabled signal is still surfaced via an elevated score
-    assert row["sentinel_score"] >= 40
+    assert row["waari_score"] >= 40
 
     # No evidence case or capture commands — activation must not have happened
     with database.get_db_context() as conn:
@@ -155,13 +155,13 @@ def test_auto_activate_theft_mode_requires_threshold_score():
     register_device(DEVICE_THRESHOLD)
 
     # Score 40 (what the heartbeat path used to pass) must NOT activate
-    sentinel.auto_activate_theft_mode(DEVICE_THRESHOLD, 40)
+    waari.auto_activate_theft_mode(DEVICE_THRESHOLD, 40)
     row = get_device_row(DEVICE_THRESHOLD)
     assert row["operating_mode"] == "normal"
     assert row["is_stolen"] == 0
 
     # At the real threshold, activation happens: stolen mode + evidence + commands
-    sentinel.auto_activate_theft_mode(DEVICE_THRESHOLD, config.settings.THEFT_SCORE_THRESHOLD)
+    waari.auto_activate_theft_mode(DEVICE_THRESHOLD, config.settings.THEFT_SCORE_THRESHOLD)
     row = get_device_row(DEVICE_THRESHOLD)
     assert row["operating_mode"] == "stolen"
     assert row["is_stolen"] == 1

@@ -6,7 +6,7 @@ package com.magneetar.app
  *
  * Repeated failed unlock attempts strongly suggest a stranger in possession
  * of the phone. This tracker counts them since the last successful unlock;
- * the app reports the count on every telemetry ping and heartbeat, Sentinel
+ * the app reports the count on every telemetry ping and heartbeat, Waari
  * scores it (+20), and the server queues an automatic front-photo + audio
  * evidence capture when it crosses MT_FAILED_UNLOCK_THRESHOLD (default 5).
  *

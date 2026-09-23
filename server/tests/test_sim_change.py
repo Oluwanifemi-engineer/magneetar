@@ -11,7 +11,7 @@ exactly once on the telemetry or heartbeat path. The server must:
      alone scores 35/80, so without the direct alert an owner would never be
      told about a SIM swap);
   2. dedupe repeated/queued replays so one incident = one alert;
-  3. keep scoring the signal through Sentinel (existing behavior);
+  3. keep scoring the signal through Waari (existing behavior);
   4. not alert on normal pings (sim_changed=false).
 
 ROBUSTNESS NOTE — lazy imports: several test files (test_e2e and this one)
@@ -48,7 +48,7 @@ for mod_name in list(sys.modules.keys()):
         or mod_name == "auth"
         or mod_name == "models"
         or mod_name.startswith("logging")
-        or mod_name == "sentinel"
+        or mod_name == "waari"
         or mod_name == "alerts"
         or mod_name == "evidence"
         or mod_name == "encryption"
@@ -79,7 +79,7 @@ def _current_api_key() -> str:
     """The API key the CURRENT config was built with.
 
     Reading os.environ at call time is NOT safe: some test files (e.g.
-    test_sentinel.py) overwrite env vars at import WITHOUT evicting modules,
+    test_waari.py) overwrite env vars at import WITHOUT evicting modules,
     so the live env can diverge from the key baked into the imported app's
     config. Resolving the current config module keeps register/validate
     consistent regardless of collection order.
@@ -192,8 +192,8 @@ class TestSimChangeLocationAlert:
 
         assert count_alerts(did) == 0
 
-    def test_sentinel_still_scores_sim_change(self):
-        """The signal keeps feeding Sentinel scoring on top of the direct alert."""
+    def test_waari_still_scores_sim_change(self):
+        """The signal keeps feeding Waari scoring on top of the direct alert."""
         did = "sim-loc-score"
         assert ensure_device(did)
 
@@ -202,9 +202,9 @@ class TestSimChangeLocationAlert:
 
         with get_db_context() as conn:
             score = conn.execute(
-                "SELECT sentinel_score FROM locations " "WHERE device_id=? ORDER BY id DESC LIMIT 1",
+                "SELECT waari_score FROM locations " "WHERE device_id=? ORDER BY id DESC LIMIT 1",
                 (did,),
-            ).fetchone()["sentinel_score"]
+            ).fetchone()["waari_score"]
         assert score >= 35, f"sim_changed must score >=35, got {score}"
 
 

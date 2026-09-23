@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 
-interface SentinelRingProps {
+interface WaariRingProps {
   score: number; // 0-100
   threatLevel: string;
   anomalies?: string[];
@@ -38,7 +38,7 @@ function getThreatLabel(level: string): string {
   }
 }
 
-export function SentinelRing({ score, threatLevel, anomalies = [] }: SentinelRingProps) {
+export function WaariRing({ score, threatLevel, anomalies = [] }: WaariRingProps) {
   const [animatedScore, setAnimatedScore] = useState(0);
   const color = getScoreColor(score);
   const circumference = 2 * Math.PI * 45;

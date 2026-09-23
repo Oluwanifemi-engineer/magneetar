@@ -6,7 +6,7 @@ import { MapView } from '@/components/map/MapView';
 import { CommandPanel } from '@/components/commands/CommandPanel';
 import { MediaGallery } from '@/components/media/MediaGallery';
 import { DevicePanel } from '@/components/devices/DevicePanel';
-import { SentinelPanel } from '@/components/panels/SentinelPanel';
+import { WaariPanel } from '@/components/panels/WaariPanel';
 import { EvidencePanel } from '@/components/panels/EvidencePanel';
 import { GeofencePanel } from '@/components/panels/GeofencePanel';
 import { ErrorPanel } from '@/components/panels/ErrorPanel';
@@ -37,7 +37,7 @@ import {
 } from 'lucide-react';
 
 const PANEL_TABS = [
-  { id: 'sentinel' as TabId, label: 'Sentinel', icon: Shield },
+  { id: 'waari' as TabId, label: 'Waari', icon: Shield },
   { id: 'commands' as TabId, label: 'Commands', icon: Terminal },
   { id: 'location' as TabId, label: 'Location', icon: MapPin },
   { id: 'zones' as TabId, label: 'Zones', icon: Fence },
@@ -102,7 +102,7 @@ function DashboardSkeleton() {
 function TabContent({ tab }: { tab: TabId }) {
   return (
     <ErrorBoundary>
-      {tab === 'sentinel' && <SentinelPanel />}
+      {tab === 'waari' && <WaariPanel />}
       {tab === 'commands' && <CommandPanel />}
       {tab === 'location' && <DevicePanel />}
       {tab === 'zones' && <GeofencePanel />}
@@ -184,7 +184,7 @@ function MobilePeekContent() {
       </div>
       <div className="text-right">
         <div className="text-[11px] font-mono font-bold text-mag-text-muted tabular-nums">
-          {selectedDevice.sentinel_score}
+          {selectedDevice.waari_score}
         </div>
         <div className="text-[11px] font-mono text-mag-text-muted uppercase">Score</div>
       </div>
@@ -226,7 +226,7 @@ export default function DashboardPage() {
     accessRole === 'device_only'
       ? PANEL_TABS.filter((t) => !['location', 'zones', 'media', 'evidence'].includes(t.id))
       : PANEL_TABS;
-  const effectiveTab = visibleTabs.some((t) => t.id === activeTab) ? activeTab : 'sentinel';
+  const effectiveTab = visibleTabs.some((t) => t.id === activeTab) ? activeTab : 'waari';
 
   if (!_hasHydrated) {
     return <DashboardSkeleton />;

@@ -130,7 +130,7 @@ def _find_owned_device(target_phone: str, caller_phone: str) -> Optional[dict]:
     """
     with get_db_context() as db:
         rows = db.execute(
-            "SELECT id, model, last_seen, sentinel_score, alert_phone FROM devices WHERE sms_phone=?",
+            "SELECT id, model, last_seen, waari_score, alert_phone FROM devices WHERE sms_phone=?",
             (target_phone,),
         ).fetchall()
 
@@ -236,7 +236,7 @@ def _handle_check_device(session: dict, choice: str, session_id: str) -> PlainTe
         return PlainTextResponse("END No Magneetar device found for this number on your account.")
 
     last_seen = device["last_seen"] or "Never"
-    score = device["sentinel_score"] or 0
+    score = device["waari_score"] or 0
     status = "STOLEN" if score >= 70 else "At risk" if score >= 40 else "Safe"
 
     return PlainTextResponse(

@@ -119,7 +119,10 @@ class DevicesFragment : Fragment() {
         val battery = device.optInt("battery_percent", -1)
         val lat = device.optDouble("lat", 0.0)
         val lng = device.optDouble("lng", 0.0)
-        val sentinelScore = device.optInt("sentinel_score", 0)
+        // Threat score: server renamed sentinel_score → waari_score (2026-09).
+        // Read the new key first, fall back to the legacy key for older servers.
+        val sentinelScore = if (device.has("waari_score")) device.optInt("waari_score", 0)
+                            else device.optInt("sentinel_score", 0)
 
         card.findViewById<TextView>(R.id.tv_device_name).text = alias.ifEmpty { model }
         card.findViewById<TextView>(R.id.tv_device_model).text = "$model · $osVersion"
