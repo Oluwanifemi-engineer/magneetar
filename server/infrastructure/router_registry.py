@@ -37,6 +37,11 @@ def register_all_routers(app: FastAPI) -> None:
 
     app.include_router(dashboard_router)
 
+    # ── Waari feedback (Stage A — theft-label capture) ───────────────────────
+    from routes.waari import router as waari_router
+
+    app.include_router(waari_router)
+
     # ── Observability ─────────────────────────────────────────────────────────
     from routes.metrics import router as metrics_router
 

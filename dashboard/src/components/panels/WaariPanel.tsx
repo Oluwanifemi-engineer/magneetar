@@ -1,8 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useStore } from '@/store/useStore';
+import { getAPI } from '@/lib/api';
+import { useToast } from '@/components/ui/Toast';
 import { cn, relativeTime } from '@/lib/utils';
+import type { WaariAsk } from '@/types';
 import {
   Shield,
   AlertTriangle,
@@ -12,6 +15,9 @@ import {
   Clock,
   Smartphone,
   ShieldCheck,
+  MessageCircleQuestion,
+  Check,
+  X,
 } from 'lucide-react';
 
 /**
@@ -31,9 +37,52 @@ function waariLabel(score: number): string {
   return 'SECURE';
 }
 
+const HUMAN_LABELS = ['confirmed_theft', 'false_alarm', 'not_me', 'legit_travel'] as const;
+
+type HumanLabel = (typeof HUMAN_LABELS)[number];
+
 export function WaariPanel() {
   const { devices, selectedDeviceId, latestLocation } = useStore();
   const device = devices.find((d) => d.id === selectedDeviceId);
+  const { toast } = useToast();
+
+  // ─── Waari asks: theft-class incidents awaiting a verdict ───────────
+  const [asks, setAsks] = useState<WaariAsk[]>([]);
+  const [answering, setAnswering] = useState<number | null>(null);
+
+  const loadAsks = useCallback(async () => {
+    try {
+      const res = await getAPI().getWaariAsks();
+      setAsks(res.asks);
+    } catch {
+      // Asks are advisory; never let a failed fetch break the panel.
+    }
+  }, []);
+
+  useEffect(() => {
+    loadAsks();
+  }, [loadAsks]);
+
+  const answerAsk = useCallback(
+    async (ask: WaariAsk, label: HumanLabel) => {
+      setAnswering(ask.alert_id);
+      try {
+        await getAPI().submitWaariFeedback(ask.device_id, label, ask.alert_id);
+        setAsks((prev) => prev.filter((a) => a.alert_id !== ask.alert_id));
+        toast(
+          label === 'false_alarm' || label === 'not_me'
+            ? 'Marked as false alarm'
+            : 'Verdict recorded',
+          'success',
+        );
+      } catch (err) {
+        toast(err instanceof Error ? err.message : 'Could not record your answer', 'error');
+      } finally {
+        setAnswering(null);
+      }
+    },
+    [toast],
+  );
 
   // ─── Empty state: no device selected ─────────────────────────────
   if (!device) {
@@ -162,6 +211,65 @@ export function WaariPanel() {
           </div>
         ))}
       </div>
+
+      {/* ═══ Waari Asks — "Was this you?" ═══ */}
+      {asks.length > 0 && (
+        <div className="space-y-2">
+          {asks.map((ask) => (
+            <div
+              key={ask.alert_id}
+              className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 animate-fade-in"
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <MessageCircleQuestion size={14} className="text-amber-400" />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+                  Was this you?
+                </span>
+                <span className="text-[11px] font-mono text-mag-text-muted ml-auto">
+                  {relativeTime(ask.first_sent_at)}
+                </span>
+              </div>
+              <div className="text-[11px] font-mono text-mag-text-muted mb-3">
+                {ask.device_alias || ask.device_model || ask.device_id} · {ask.alert_type}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => answerAsk(ask, 'false_alarm')}
+                  disabled={answering === ask.alert_id}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 disabled:opacity-50 transition-colors"
+                >
+                  <X size={12} />
+                  False alarm
+                </button>
+                <button
+                  onClick={() => answerAsk(ask, 'not_me')}
+                  disabled={answering === ask.alert_id}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 hover:bg-amber-500/25 disabled:opacity-50 transition-colors"
+                >
+                  <Check size={12} />
+                  Not me
+                </button>
+                <button
+                  onClick={() => answerAsk(ask, 'legit_travel')}
+                  disabled={answering === ask.alert_id}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/15 text-sky-400 hover:bg-sky-500/25 disabled:opacity-50 transition-colors"
+                >
+                  <Check size={12} />
+                  Traveling
+                </button>
+                <button
+                  onClick={() => answerAsk(ask, 'confirmed_theft')}
+                  disabled={answering === ask.alert_id}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider bg-red-500/15 text-red-400 hover:bg-red-500/25 disabled:opacity-50 transition-colors"
+                >
+                  <AlertTriangle size={12} />
+                  Confirm theft
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* ═══ Stolen Alert — Exception-First ═══ */}
       {isStolen && (

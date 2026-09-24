@@ -196,20 +196,30 @@ class AlertEngine:
             "subject": "🚨 MAGNEETAR ALERT: Device theft detected",
             "email": (
                 "Your device may have been stolen. Open the dashboard to track it in real-time.\n\n"
-                "Location: {location}\nTime: {time}\nThreat Score: {score}/100"
+                "Location: {location}\nTime: {time}\nThreat Score: {score}/100\n\n"
+                "Was this you? Open the dashboard to confirm or dismiss this alert — "
+                "your answer teaches Waari what is normal for this phone."
             ),
-            "sms": "MAGNEETAR: Your phone may be stolen. Track it at magneetar.me/dashboard. Location: {location}",
+            "sms": (
+                "MAGNEETAR: Your phone may be stolen. Track it at magneetar.me/dashboard. "
+                "Location: {location}. Reply YES if this was you, NO if your phone was stolen"
+            ),
             "push_title": "🚨 Theft Detected",
-            "push_body": "Your device is moving suspiciously. Tap to track.",
+            "push_body": "Your device is moving suspiciously. Was this you? Open the dashboard to answer.",
         },
         "sim_changed": {
             "subject": "⚠️ MAGNEETAR: SIM card changed",
             "email": (
-                "A different SIM card was detected in your device.\n\n" "New SIM detected at: {location}\nTime: {time}"
+                "A different SIM card was detected in your device.\n\n"
+                "New SIM detected at: {location}\nTime: {time}\n\n"
+                "Was this you? Open the dashboard to confirm or dismiss this alert."
             ),
-            "sms": "MAGNEETAR: SIM changed on your device at {location}.",
+            "sms": (
+                "MAGNEETAR: SIM changed on your device at {location}. "
+                "Reply YES if this was you, NO if your phone was stolen"
+            ),
             "push_title": "⚠️ SIM Changed",
-            "push_body": "A new SIM card was inserted in your device.",
+            "push_body": "A new SIM card was inserted in your device. Was this you?",
         },
         "battery_low": {
             "subject": "🔋 MAGNEETAR: Device battery critical",
@@ -236,11 +246,15 @@ class AlertEngine:
             "subject": "🚨 MAGNEETAR CRITICAL: Factory reset attempted",
             "email": (
                 "A factory reset was attempted on your device.\n\n"
-                "Location: {location}\nTime: {time}\nEvidence has been captured."
+                "Location: {location}\nTime: {time}\nEvidence has been captured.\n\n"
+                "Was this you? Open the dashboard to confirm or dismiss this alert."
             ),
-            "sms": "MAGNEETAR CRITICAL: Factory reset attempted at {location}. Evidence captured.",
+            "sms": (
+                "MAGNEETAR CRITICAL: Factory reset attempted at {location}. Evidence captured. "
+                "Reply YES if this was you, NO if your phone was stolen"
+            ),
             "push_title": "🚨 Factory Reset",
-            "push_body": "Factory reset attempted. Evidence captured.",
+            "push_body": "Factory reset attempted. Evidence captured. Was this you?",
         },
         "geofence_exit": {
             "subject": "📍 MAGNEETAR: Device left safe zone",

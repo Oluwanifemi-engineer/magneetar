@@ -536,4 +536,22 @@ CREATE INDEX IF NOT EXISTS idx_abuse_reports_reported ON abuse_reports(reported_
 
 CREATE INDEX IF NOT EXISTS idx_privacy_consents_user ON privacy_consents(user_id);
 
+-- ─── Waari feedback (Stage A) ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS waari_feedback (
+    id TEXT PRIMARY KEY,
+    device_id TEXT NOT NULL,
+    alert_id INTEGER,
+    label TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'dashboard',
+    waari_score INTEGER,
+    threat_level TEXT,
+    anomalies TEXT,
+    responded_by TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    FOREIGN KEY (device_id) REFERENCES devices(id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id);
+
 COMMIT;

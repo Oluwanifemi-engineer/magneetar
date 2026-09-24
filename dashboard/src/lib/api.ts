@@ -10,6 +10,8 @@ import {
   GeofenceAutoAction,
   DeviceShare,
   ShareRole,
+  WaariAsk,
+  WaariFeedback,
 } from '@/types';
 
 // ─── Configuration ───────────────────────────────────────────────────────────
@@ -460,6 +462,29 @@ class MagneetarAPI {
 
   async markDeviceRecovered(deviceId: string): Promise<{ status: string }> {
     return this.request(`/api/dashboard/devices/${deviceId}/recover`, 'POST');
+  }
+
+  // ── Waari feedback (Stage A — label capture) ────────────────────────────
+
+  /** Theft-class incidents still awaiting an owner verdict, newest first. */
+  async getWaariAsks(): Promise<{ asks: WaariAsk[]; ask_window_days: number }> {
+    return this.request('/api/dashboard/waari/asks');
+  }
+
+  /**
+   * Record the owner's verdict on a Waari ask. Labels are the training data
+   * for the learned scoring layers — a dismissed false alarm today is a
+   * quieter alert tomorrow.
+   */
+  async submitWaariFeedback(
+    deviceId: string,
+    label: WaariFeedback['label'],
+    alertId?: number,
+  ): Promise<{ status: string; feedback_id: number; label: string }> {
+    return this.request(`/api/dashboard/devices/${deviceId}/waari-feedback`, 'POST', {
+      label,
+      ...(alertId != null ? { alert_id: alertId } : {}),
+    });
   }
 
   /**

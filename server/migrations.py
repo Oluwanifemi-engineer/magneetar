@@ -18,7 +18,7 @@ from typing import Callable, List, Optional
 logger = logging.getLogger(__name__)
 
 # Current schema version
-CURRENT_VERSION = 18  # Increment when adding migrations
+CURRENT_VERSION = 19  # Increment when adding migrations
 
 
 class Migration:
@@ -469,6 +469,33 @@ def migration_018_waari_rename(conn: sqlite3.Connection):
             conn.execute(f"ALTER TABLE {table} RENAME COLUMN sentinel_score TO waari_score")
         except sqlite3.OperationalError:
             pass  # Already renamed, or fresh DB with the new column
+
+
+@register_migration(19, "Create waari_feedback table")
+def migration_019_waari_feedback(conn: sqlite3.Connection):
+    """Create the Waari Stage A feedback table — the theft-label store that
+    turns every elevated alert into a training example (was this actually
+    theft?). Mirrors the CREATE in database.init_db(); IF NOT EXISTS keeps it
+    idempotent for DBs that already ran the updated init_db."""
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS waari_feedback (
+            id TEXT PRIMARY KEY,
+            device_id TEXT NOT NULL,
+            alert_id INTEGER,
+            label TEXT NOT NULL,
+            source TEXT NOT NULL DEFAULT 'dashboard',
+            waari_score INTEGER,
+            threat_level TEXT,
+            anomalies TEXT,
+            responded_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (device_id) REFERENCES devices(id)
+        )
+        """
+    )
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id)")
 
 
 def init_migrations():

@@ -585,6 +585,25 @@ async def mark_device_recovered(
         "UPDATE evidence_cases SET status='closed' " "WHERE device_id=? AND status='active'",
         (device_id,),
     )
+
+    # Stage A: a recovery is a confirmed-theft verdict — the owner is
+    # telling us the escalation was real. Capture it with the closed case's
+    # score context so the label carries the signal that fired it.
+    try:
+        from routes.waari import record_waari_feedback
+
+        record_waari_feedback(
+            db,
+            device_id,
+            label="confirmed_theft",
+            source="dashboard",
+            responded_by=auth,
+            waari_score=None,
+            threat_level="CRITICAL",
+        )
+    except Exception as e:
+        logger.warning(f"Could not record recovery feedback for {device_id}: {e}")
+
     db.commit()
 
     log_audit("device_recovered", actor=auth, details=f"Device: {device_id}")

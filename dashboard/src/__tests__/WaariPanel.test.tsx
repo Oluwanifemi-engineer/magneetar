@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { describe, it, expect, jest, beforeEach } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/react';
 import '@testing-library/jest-dom/jest-globals';
 
@@ -10,6 +10,25 @@ import '@testing-library/jest-dom/jest-globals';
 let mockDevices: any[] = [];
 let mockSelectedDeviceId: string | null = null;
 let mockLatestLocation: any = null;
+let mockAsks: any[] = [];
+const mockSubmitFeedback = jest.fn(
+  async (_deviceId: string, _label: string, _alertId?: number) => ({
+    status: 'ok',
+    feedback_id: 1,
+    label: 'false_alarm',
+  }),
+);
+
+jest.mock('@/lib/api', () => ({
+  getAPI: () => ({
+    getWaariAsks: jest.fn(async () => ({ asks: mockAsks, ask_window_days: 7 })),
+    submitWaariFeedback: mockSubmitFeedback,
+  }),
+}));
+
+jest.mock('@/components/ui/Toast', () => ({
+  useToast: () => ({ toast: jest.fn() }),
+}));
 
 jest.mock('@/store/useStore', () => ({
   useStore: jest.fn((selector: any) => {
@@ -31,6 +50,9 @@ jest.mock('lucide-react', () => ({
   MapPin: () => null,
   Clock: () => null,
   Smartphone: () => null,
+  MessageCircleQuestion: () => null,
+  Check: () => null,
+  X: () => null,
 }));
 
 jest.mock('@/lib/utils', () => ({
@@ -49,6 +71,7 @@ describe('WaariPanel Component', () => {
     mockDevices = [];
     mockSelectedDeviceId = null;
     mockLatestLocation = null;
+    mockAsks = [];
   });
 
   it('shows empty state when no device is selected', () => {
@@ -186,5 +209,129 @@ describe('WaariPanel Component', () => {
 
     render(<WaariPanel />);
     expect(screen.getByText('STOLEN')).toBeInTheDocument();
+  });
+
+  // ─── Waari asks ("was this you?") ──────────────────────────────
+
+  it('shows pending asks with answer buttons', async () => {
+    mockDevices = [
+      {
+        id: 'device-001',
+        waari_score: 55,
+        is_stolen: false,
+        last_seen: '2024-01-01T12:00:00Z',
+      },
+    ];
+    mockSelectedDeviceId = 'device-001';
+    mockAsks = [
+      {
+        device_id: 'device-001',
+        alert_type: 'sim_changed',
+        alert_id: 42,
+        delivered: true,
+        first_sent_at: '2026-09-22T02:00:00Z',
+        message: 'SIM changed',
+        device_alias: 'My Phone',
+        device_model: 'Pixel 8',
+        is_stolen: false,
+      },
+    ];
+
+    render(<WaariPanel />);
+    await waitFor(() => expect(screen.getByText('Was this you?')).toBeInTheDocument());
+    expect(screen.getByText('False alarm')).toBeInTheDocument();
+    expect(screen.getByText('Not me')).toBeInTheDocument();
+    expect(screen.getByText('Traveling')).toBeInTheDocument();
+    expect(screen.getByText('Confirm theft')).toBeInTheDocument();
+  });
+
+  it('records feedback and removes the ask when answered', async () => {
+    mockDevices = [
+      {
+        id: 'device-001',
+        waari_score: 55,
+        is_stolen: false,
+        last_seen: '2024-01-01T12:00:00Z',
+      },
+    ];
+    mockSelectedDeviceId = 'device-001';
+    mockAsks = [
+      {
+        device_id: 'device-001',
+        alert_type: 'sim_changed',
+        alert_id: 42,
+        delivered: true,
+        first_sent_at: '2026-09-22T02:00:00Z',
+        message: null,
+        device_alias: 'My Phone',
+        device_model: null,
+        is_stolen: false,
+      },
+    ];
+
+    render(<WaariPanel />);
+    await waitFor(() => expect(screen.getByText('Was this you?')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByText('False alarm'));
+
+    await waitFor(() => {
+      expect(mockSubmitFeedback).toHaveBeenCalledWith('device-001', 'false_alarm', 42);
+    });
+    await waitFor(() => {
+      expect(screen.queryByText('Was this you?')).not.toBeInTheDocument();
+    });
+  });
+
+  it('keeps the ask visible and shows an error when submission fails', async () => {
+    mockDevices = [
+      {
+        id: 'device-001',
+        waari_score: 55,
+        is_stolen: false,
+        last_seen: '2024-01-01T12:00:00Z',
+      },
+    ];
+    mockSelectedDeviceId = 'device-001';
+    mockAsks = [
+      {
+        device_id: 'device-001',
+        alert_type: 'sim_changed',
+        alert_id: 42,
+        delivered: true,
+        first_sent_at: '2026-09-22T02:00:00Z',
+        message: null,
+        device_alias: 'My Phone',
+        device_model: null,
+        is_stolen: false,
+      },
+    ];
+    mockSubmitFeedback.mockRejectedValueOnce(new Error('network down'));
+
+    render(<WaariPanel />);
+    await waitFor(() => expect(screen.getByText('Was this you?')).toBeInTheDocument());
+
+    fireEvent.click(screen.getByText('Confirm theft'));
+
+    await waitFor(() => {
+      expect(mockSubmitFeedback).toHaveBeenCalledWith('device-001', 'confirmed_theft', 42);
+    });
+    // The ask stays — an unanswered incident must not silently vanish.
+    expect(screen.getByText('Was this you?')).toBeInTheDocument();
+  });
+
+  it('does not render the ask section when there are no pending asks', () => {
+    mockDevices = [
+      {
+        id: 'device-001',
+        waari_score: 12,
+        is_stolen: false,
+        last_seen: '2024-01-01T12:00:00Z',
+      },
+    ];
+    mockSelectedDeviceId = 'device-001';
+    mockAsks = [];
+
+    render(<WaariPanel />);
+    expect(screen.queryByText('Was this you?')).not.toBeInTheDocument();
   });
 });

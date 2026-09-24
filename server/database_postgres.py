@@ -534,6 +534,25 @@ class PostgresDatabase:
                     CREATE INDEX IF NOT EXISTS idx_circle_devices_circle ON circle_devices(circle_id);
                     CREATE INDEX IF NOT EXISTS idx_circle_devices_device ON circle_devices(device_id);
 
+                    -- Waari feedback (Stage A): theft-label capture so every
+                    -- elevated alert can resolve to an owner response. The
+                    -- label is the fuel for the learned scoring layers.
+                    CREATE TABLE IF NOT EXISTS waari_feedback (
+                        id TEXT PRIMARY KEY,
+                        device_id TEXT NOT NULL,
+                        alert_id INTEGER,
+                        label TEXT NOT NULL,
+                        source TEXT NOT NULL DEFAULT 'dashboard',
+                        waari_score INTEGER,
+                        threat_level TEXT,
+                        anomalies TEXT,
+                        responded_by TEXT,
+                        created_at TIMESTAMPTZ DEFAULT NOW(),
+                        FOREIGN KEY (device_id) REFERENCES devices(id)
+                    );
+                    CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at);
+                    CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id);
+
                     -- Abuse prevention: explicit tracking consent records
                     CREATE TABLE IF NOT EXISTS tracking_consents (
                         id BIGSERIAL PRIMARY KEY,

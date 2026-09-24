@@ -410,3 +410,31 @@ export interface NearbyRecoveryRequest {
   sighting_count: number;
   created_at: string | null;
 }
+
+// ─── Waari feedback (Stage A — label capture) ────────────────────────────────
+
+/** One theft-class incident still awaiting an owner verdict ("was this you?"). */
+export interface WaariAsk {
+  device_id: string;
+  alert_type: string;
+  alert_id: number;
+  delivered: boolean;
+  first_sent_at: string;
+  message: string | null;
+  device_alias: string | null;
+  device_model: string | null;
+  is_stolen: boolean;
+}
+
+/** A recorded verdict for a Waari ask. */
+export interface WaariFeedback {
+  id: number;
+  alert_id: number | null;
+  label: 'confirmed_theft' | 'false_alarm' | 'not_me' | 'legit_travel' | 'auto_recovered';
+  source: 'dashboard' | 'sms_reply' | 'whatsapp' | 'auto_recovered';
+  waari_score: number | null;
+  threat_level: string | null;
+  anomalies: string[] | null;
+  responded_by: string | null;
+  created_at: string | null;
+}

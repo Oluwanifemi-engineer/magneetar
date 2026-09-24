@@ -874,6 +874,36 @@ def init_db(db_path: str = None):
         CREATE INDEX IF NOT EXISTS idx_mesh_sightings_beacon ON mesh_sightings(beacon_device_id, reported_at);
         CREATE INDEX IF NOT EXISTS idx_mesh_sightings_finder ON mesh_sightings(finder_device_id, reported_at);
 
+        -- ─── Waari Feedback (Stage A — label capture) ──────────────────────
+        -- Every theft-class alert (theft_detected / factory_reset /
+        -- sim_changed) should eventually resolve to an owner response: was
+        -- this actually theft? These labels are the fuel for the learned
+        -- scoring layers (baseline deviation + calibration) — without them
+        -- the engine can never know its own false-alarm rate.
+        -- label: confirmed_theft | false_alarm | not_me | legit_travel |
+        --        auto_recovered
+        -- source: dashboard | sms_reply | whatsapp | auto_recovered
+        -- alert_id references the alerts row the answer closes (nullable —
+        -- auto_recovered has no human responder). No FK on alert_id (same
+        -- precedent as api_keys.user_id): the alerts table is an append-only
+        -- audit trail and must not constrain feedback rows.
+        CREATE TABLE IF NOT EXISTS waari_feedback (
+            id TEXT PRIMARY KEY,
+            device_id TEXT NOT NULL,
+            alert_id INTEGER,
+            label TEXT NOT NULL,
+            source TEXT NOT NULL DEFAULT 'dashboard',
+            waari_score INTEGER,
+            threat_level TEXT,
+            anomalies TEXT,
+            responded_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (device_id) REFERENCES devices(id)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at);
+        CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id);
+
         -- ─── Circles (Group Sharing) ────────────────────────────────────────
         -- A circle is a private group of users who share device locations.
         -- The creator is the admin. Members join via a 6-char invite code.
@@ -917,6 +947,29 @@ def init_db(db_path: str = None):
         CREATE INDEX IF NOT EXISTS idx_circle_devices_device ON circle_devices(device_id);
     """
     )
+    # ─── Waari feedback table (Stage A) — created in the CREATE block above
+    # for fresh DBs; this no-op-when-exists guard keeps old DBs (which ran
+    # init_db before the table existed) on the same path.
+    c.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS waari_feedback (
+            id TEXT PRIMARY KEY,
+            device_id TEXT NOT NULL,
+            alert_id INTEGER,
+            label TEXT NOT NULL,
+            source TEXT NOT NULL DEFAULT 'dashboard',
+            waari_score INTEGER,
+            threat_level TEXT,
+            anomalies TEXT,
+            responded_by TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (device_id) REFERENCES devices(id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at);
+        CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id);
+        """
+    )
+
     conn.commit()
     conn.close()
 
@@ -961,6 +1014,7 @@ def delete_device_cascade(conn, device_id: str):
         "device_shares",
         "fcm_tokens",
         "error_log",
+        "waari_feedback",
     ):
         conn.execute(f"DELETE FROM {table} WHERE device_id=?", (device_id,))
 
@@ -1271,6 +1325,7 @@ def ensure_initialized() -> bool:
         "cell_location_cache",
         "password_reset_tokens",
         "email_verify_tokens",
+        "waari_feedback",  # Stage A — theft-label capture
         "analytics_events",  # MVP user metrics (docs/USER_ANALYTICS_SETUP.md)
         "mesh_beacons",  # BLE mesh: beacon registrations
         "mesh_sightings",  # BLE mesh: sighting reports
