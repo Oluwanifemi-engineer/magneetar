@@ -904,6 +904,25 @@ def init_db(db_path: str = None):
         CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at);
         CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id);
 
+        -- ─── Waari behavioral baselines (Stage B) ───────────────────────────
+        -- What THIS phone's normal looks like, learned from its own telemetry:
+        -- hour-of-day activity, location clusters, speed/displacement bands,
+        -- charging rhythm, familiar Wi-Fi/cell fingerprints. One row per
+        -- device; the feature state lives as a versioned JSON blob (state)
+        -- so the feature set can evolve without migrations.
+        -- Behavioral data is personal data: `state` is AES-256-GCM encrypted
+        -- with the device's HKDF-derived key (same pattern as location rows)
+        -- via encryption.encrypt_field. NULL until the waari_baseline flag is
+        -- enabled for the deployment (shadow mode).
+        CREATE TABLE IF NOT EXISTS waari_baselines (
+            device_id TEXT PRIMARY KEY,
+            state TEXT,
+            sample_count INTEGER NOT NULL DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (device_id) REFERENCES devices(id) ON DELETE CASCADE
+        );
+
         -- ─── Circles (Group Sharing) ────────────────────────────────────────
         -- A circle is a private group of users who share device locations.
         -- The creator is the admin. Members join via a 6-char invite code.
@@ -967,7 +986,19 @@ def init_db(db_path: str = None):
         );
         CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at);
         CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id);
-        """
+
+        -- Waari baselines (Stage B) — created in the CREATE block above for
+        -- fresh DBs; this no-op-when-exists guard keeps old DBs (which ran
+        -- init_db before the table existed) on the same path.
+        CREATE TABLE IF NOT EXISTS waari_baselines (
+            device_id TEXT PRIMARY KEY,
+            state TEXT,
+            sample_count INTEGER NOT NULL DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (device_id) REFERENCES devices(id) ON DELETE CASCADE
+        );
+    """
     )
 
     conn.commit()
@@ -1015,6 +1046,7 @@ def delete_device_cascade(conn, device_id: str):
         "fcm_tokens",
         "error_log",
         "waari_feedback",
+        "waari_baselines",
     ):
         conn.execute(f"DELETE FROM {table} WHERE device_id=?", (device_id,))
 
@@ -1326,6 +1358,7 @@ def ensure_initialized() -> bool:
         "password_reset_tokens",
         "email_verify_tokens",
         "waari_feedback",  # Stage A — theft-label capture
+        "waari_baselines",  # Stage B — per-device behavioral baseline
         "analytics_events",  # MVP user metrics (docs/USER_ANALYTICS_SETUP.md)
         "mesh_beacons",  # BLE mesh: beacon registrations
         "mesh_sightings",  # BLE mesh: sighting reports

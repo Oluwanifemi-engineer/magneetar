@@ -438,3 +438,24 @@ export interface WaariFeedback {
   responded_by: string | null;
   created_at: string | null;
 }
+
+/**
+ * What Waari has learned about a device (Stage B, shadow mode).
+ * Deliberately aggregate-only: no coordinates, no Wi-Fi/cell identifiers.
+ */
+export interface WaariBaseline {
+  available: boolean;
+  sample_count: number;
+  warmed: boolean;
+  updated_at: string | null;
+  /** [earliest, latest] UTC hour this phone is usually active. */
+  active_hours: [number, number] | null;
+  /** Relative activity per UTC hour, normalized 0..100. */
+  hour_activity: number[];
+  usual_speed_kmh: number | null;
+  usual_dispersion_km: number | null;
+  known_places: number;
+  /** UTC hours this phone is usually charging. */
+  charging_hours: number[];
+  familiar_networks: { wifi: number; cell: number };
+}

@@ -11,6 +11,7 @@ let mockDevices: any[] = [];
 let mockSelectedDeviceId: string | null = null;
 let mockLatestLocation: any = null;
 let mockAsks: any[] = [];
+let mockBaseline: any = undefined;
 const mockSubmitFeedback = jest.fn(
   async (_deviceId: string, _label: string, _alertId?: number) => ({
     status: 'ok',
@@ -23,6 +24,10 @@ jest.mock('@/lib/api', () => ({
   getAPI: () => ({
     getWaariAsks: jest.fn(async () => ({ asks: mockAsks, ask_window_days: 7 })),
     submitWaariFeedback: mockSubmitFeedback,
+    getWaariBaseline: jest.fn(async () => {
+      if (mockBaseline === 'ERROR') throw new Error('404');
+      return mockBaseline;
+    }),
   }),
 }));
 
@@ -53,6 +58,7 @@ jest.mock('lucide-react', () => ({
   MessageCircleQuestion: () => null,
   Check: () => null,
   X: () => null,
+  Brain: () => null,
 }));
 
 jest.mock('@/lib/utils', () => ({
@@ -72,6 +78,7 @@ describe('WaariPanel Component', () => {
     mockSelectedDeviceId = null;
     mockLatestLocation = null;
     mockAsks = [];
+    mockBaseline = undefined;
   });
 
   it('shows empty state when no device is selected', () => {
@@ -333,5 +340,72 @@ describe('WaariPanel Component', () => {
 
     render(<WaariPanel />);
     expect(screen.queryByText('Was this you?')).not.toBeInTheDocument();
+  });
+
+  // ─── What Waari has learned (Stage B baseline) ─────────────────
+
+  const withDevice = () => {
+    mockDevices = [
+      {
+        id: 'device-001',
+        waari_score: 12,
+        is_stolen: false,
+        last_seen: '2024-01-01T12:00:00Z',
+      },
+    ];
+    mockSelectedDeviceId = 'device-001';
+  };
+
+  it('shows the learned-baseline summary when a warmed baseline exists', async () => {
+    withDevice();
+    mockBaseline = {
+      available: true,
+      sample_count: 812,
+      warmed: true,
+      updated_at: '2026-09-23T21:00:00Z',
+      active_hours: [7, 23],
+      hour_activity: Array(24).fill(10),
+      usual_speed_kmh: 12.4,
+      usual_dispersion_km: 3.2,
+      known_places: 3,
+      charging_hours: [1, 2, 3, 4, 5],
+      familiar_networks: { wifi: 4, cell: 6 },
+    };
+
+    render(<WaariPanel />);
+    await waitFor(() => expect(screen.getByText('What Waari has learned')).toBeInTheDocument());
+    expect(screen.getByText('812 signals')).toBeInTheDocument();
+    expect(screen.getByText(/Usually active 07:00–23:00/)).toBeInTheDocument();
+    expect(screen.getByText('3 familiar places')).toBeInTheDocument();
+  });
+
+  it('shows the warming-up copy for an un-warmed baseline', async () => {
+    withDevice();
+    mockBaseline = {
+      available: true,
+      sample_count: 12,
+      warmed: false,
+      updated_at: '2026-09-23T21:00:00Z',
+      active_hours: null,
+      hour_activity: Array(24).fill(0),
+      usual_speed_kmh: null,
+      usual_dispersion_km: null,
+      known_places: 1,
+      charging_hours: [],
+      familiar_networks: { wifi: 0, cell: 0 },
+    };
+
+    render(<WaariPanel />);
+    await waitFor(() => expect(screen.getByText('What Waari has learned')).toBeInTheDocument());
+    expect(screen.getByText(/Still learning this device's routine/i)).toBeInTheDocument();
+  });
+
+  it('renders nothing when no baseline exists (404 path)', async () => {
+    withDevice();
+    mockBaseline = 'ERROR';
+
+    render(<WaariPanel />);
+    await waitFor(() => expect(screen.getByText('Waari Score')).toBeInTheDocument());
+    expect(screen.queryByText('What Waari has learned')).not.toBeInTheDocument();
   });
 });

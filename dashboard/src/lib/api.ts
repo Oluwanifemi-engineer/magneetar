@@ -12,6 +12,7 @@ import {
   ShareRole,
   WaariAsk,
   WaariFeedback,
+  WaariBaseline,
 } from '@/types';
 
 // ─── Configuration ───────────────────────────────────────────────────────────
@@ -485,6 +486,15 @@ class MagneetarAPI {
       label,
       ...(alertId != null ? { alert_id: alertId } : {}),
     });
+  }
+
+  /**
+   * What Waari has learned about a device's routine (Stage B transparency).
+   * 404s when no baseline exists yet — callers should treat that as
+   * "nothing learned", not an error.
+   */
+  async getWaariBaseline(deviceId: string): Promise<WaariBaseline> {
+    return this.request(`/api/dashboard/devices/${deviceId}/waari-baseline`);
   }
 
   /**

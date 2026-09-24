@@ -5,7 +5,7 @@ import { useStore } from '@/store/useStore';
 import { getAPI } from '@/lib/api';
 import { useToast } from '@/components/ui/Toast';
 import { cn, relativeTime } from '@/lib/utils';
-import type { WaariAsk } from '@/types';
+import type { WaariAsk, WaariBaseline } from '@/types';
 import {
   Shield,
   AlertTriangle,
@@ -18,6 +18,7 @@ import {
   MessageCircleQuestion,
   Check,
   X,
+  Brain,
 } from 'lucide-react';
 
 /**
@@ -35,6 +36,35 @@ function waariLabel(score: number): string {
   if (score >= 70) return 'HIGH RISK';
   if (score >= 40) return 'ELEVATED';
   return 'SECURE';
+}
+
+/**
+ * 24-bar activity strip (one bar per UTC hour, height = relative activity).
+ * Purely presentational — the data is already aggregate (0..100) from the
+ * server; no coordinates or identifiers are involved.
+ */
+function HourActivityStrip({
+  activity,
+  activeHours,
+}: {
+  activity: number[];
+  activeHours: [number, number] | null;
+}) {
+  const max = Math.max(...activity, 1);
+  return (
+    <div className="flex items-end gap-[2px] h-8" title="Activity by hour of day (UTC)">
+      {activity.map((v, h) => {
+        const isActive = activeHours && h >= activeHours[0] && h <= activeHours[1];
+        return (
+          <div
+            key={h}
+            className={cn('flex-1 rounded-sm', isActive ? 'bg-sky-400/70' : 'bg-sky-400/25')}
+            style={{ height: `${Math.max(8, Math.round((v / max) * 100))}%` }}
+          />
+        );
+      })}
+    </div>
+  );
 }
 
 const HUMAN_LABELS = ['confirmed_theft', 'false_alarm', 'not_me', 'legit_travel'] as const;
@@ -62,6 +92,27 @@ export function WaariPanel() {
   useEffect(() => {
     loadAsks();
   }, [loadAsks]);
+
+  // ─── Waari baseline: what the engine has learned (Stage B) ──────────
+  const [baseline, setBaseline] = useState<WaariBaseline | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setBaseline(null);
+    if (!device) return;
+    getAPI()
+      .getWaariBaseline(device.id)
+      .then((b) => {
+        if (!cancelled) setBaseline(b);
+      })
+      .catch(() => {
+        // 404 = nothing learned yet (flag off / still warming). Absence is
+        // normal, not an error — the section simply doesn't render.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [device]);
 
   const answerAsk = useCallback(
     async (ask: WaariAsk, label: HumanLabel) => {
@@ -268,6 +319,61 @@ export function WaariPanel() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* ═══ What Waari Has Learned — Stage B transparency ═══ */}
+      {baseline && baseline.available && (
+        <div className="rounded-2xl border border-sky-500/15 bg-sky-500/5 p-4">
+          <div className="flex items-center gap-2 mb-1">
+            <Brain size={14} className="text-sky-400" />
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-400">
+              What Waari has learned
+            </span>
+            <span className="text-[11px] font-mono text-mag-text-muted ml-auto">
+              {baseline.sample_count} signals
+            </span>
+          </div>
+          {!baseline.warmed ? (
+            <div className="text-[11px] font-mono text-mag-text-muted">
+              Still learning this device's routine ({baseline.sample_count} signals so far) —
+              deviation detection starts once it knows the pattern.
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <HourActivityStrip
+                activity={baseline.hour_activity}
+                activeHours={baseline.active_hours}
+              />
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                {baseline.active_hours && (
+                  <span className="text-[11px] font-mono text-mag-text-muted">
+                    {`Usually active ${String(baseline.active_hours[0]).padStart(2, '0')}:00–${String(
+                      baseline.active_hours[1],
+                    ).padStart(2, '0')}:00`}
+                  </span>
+                )}
+                {baseline.usual_speed_kmh != null && (
+                  <span className="text-[11px] font-mono text-mag-text-muted">
+                    Usual speed {baseline.usual_speed_kmh} km/h
+                  </span>
+                )}
+                {baseline.usual_dispersion_km != null && (
+                  <span className="text-[11px] font-mono text-mag-text-muted">
+                    Roams ±{baseline.usual_dispersion_km} km
+                  </span>
+                )}
+                <span className="text-[11px] font-mono text-mag-text-muted">
+                  {baseline.known_places} familiar place{baseline.known_places === 1 ? '' : 's'}
+                </span>
+                {baseline.charging_hours.length > 0 && (
+                  <span className="text-[11px] font-mono text-mag-text-muted">
+                    Charges overnight
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
 

@@ -553,6 +553,19 @@ class PostgresDatabase:
                     CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at);
                     CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id);
 
+                    -- Waari behavioral baselines (Stage B): what THIS phone's
+                    -- normal looks like, learned from its own telemetry. One
+                    -- row per device; state is a versioned JSON blob encrypted
+                    -- with the device's HKDF key (behavioral data = personal
+                    -- data). See database.py for the full column contract.
+                    CREATE TABLE IF NOT EXISTS waari_baselines (
+                        device_id TEXT PRIMARY KEY REFERENCES devices(id) ON DELETE CASCADE,
+                        state TEXT,
+                        sample_count INTEGER NOT NULL DEFAULT 0,
+                        created_at TIMESTAMPTZ DEFAULT NOW(),
+                        updated_at TIMESTAMPTZ DEFAULT NOW()
+                    );
+
                     -- Abuse prevention: explicit tracking consent records
                     CREATE TABLE IF NOT EXISTS tracking_consents (
                         id BIGSERIAL PRIMARY KEY,

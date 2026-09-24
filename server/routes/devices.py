@@ -12,6 +12,11 @@ from datetime import datetime, timedelta, timezone
 from functools import partial
 from typing import Optional
 
+# Stage B (shadow mode): per-device behavioral baseline. The ingest call is
+# the lazy `record_observation` import inside _persist_location / the batch
+# path; this module-level import fails loudly at boot (not first ping) if
+# the module is broken.
+import waari_baseline  # noqa: F401
 from alerts import alert_engine
 from analytics import track
 from archive_monitor import unarchive_device
@@ -502,6 +507,19 @@ def _persist_location(
         "UPDATE devices SET last_seen=?, waari_score=?, capture_armed=COALESCE(?, capture_armed) WHERE id=?",
         (now, score, report.capture_armed, device_id),
     )
+
+    # Stage B (shadow mode): fold the ping into the device's behavioral
+    # baseline when the waari_baseline flag is enabled. Fully fail-open and
+    # zero-authority — it can add latency of one indexed read + one UPSERT
+    # and can never change the score, the response, or any alert. Runs after
+    # the location INSERT so the baseline row shares this transaction's
+    # durability; skips on the at-most-once duplicate path above.
+    try:
+        from waari_baseline import record_observation
+
+        record_observation(conn, device_id, report)
+    except Exception:  # pragma: no cover — record_observation is already fail-open
+        pass
 
 
 def _queue_auto_action(db, device_id: str, command: str):
@@ -1277,6 +1295,15 @@ async def upload_offline_queue(
         )
         last_armed = ping.capture_armed
         processed += 1
+
+        # Stage B shadow-mode baseline update — same contract as the live
+        # path (fail-open, zero-authority, caller's transaction).
+        try:
+            from waari_baseline import record_observation
+
+            record_observation(db, device_id, ping)
+        except Exception:  # pragma: no cover
+            pass
 
     # Same COALESCE keep-last-state semantics as the live telemetry path: a
     # queued ping's capture_armed is persisted when present, and a None (old

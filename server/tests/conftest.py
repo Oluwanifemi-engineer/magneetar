@@ -99,3 +99,26 @@ os.environ["MT_ENCRYPTION_KEY"] = "e" * 64
 _TMP_ROOT = tempfile.mkdtemp(prefix="magneetar-test-")
 atexit.register(shutil.rmtree, _TMP_ROOT, True)
 os.environ["MT_MEDIA_DIR"] = os.path.join(_TMP_ROOT, "media")
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Registration rate limit: effectively unbounded for the suite (2026-09-24)
+#
+# The /api/auth/register limiter is DB-backed per client IP (user_auth.py,
+# key `register:{ip}`, defaults 10 / 10 min). Every test file's fixtures
+# register users from the same test-client IP, and module generations are
+# shared across the run (see the eviction/restore dance in test_e2e.py /
+# test_sim_change.py), so all those registrations drain ONE bucket in ONE
+# live database. Per-file preamble overrides (os.environ[...] before that
+# file's imports) only bind when a config generation is created AFTER them —
+# a generation imported earlier keeps its default 10 — which is why
+# test_waari_feedback.py's fixtures still hit 429s in full-suite order even
+# with an unbounded override in its own preamble.
+#
+# Set here before ANY test module (and therefore any config generation) is
+# imported, every generation binds the same effectively-unbounded limit.
+# No test pins the registration limiter's default (the 429 assertions in the
+# suite cover the 2FA step-up, SMS-relay, pairing-claim, media-delete and
+# location limiters — all separate buckets), so this override is safe.
+# ─────────────────────────────────────────────────────────────────────────────
+os.environ["MT_RATE_REGISTER_ATTEMPTS"] = "100000"
+os.environ["MT_RATE_REGISTER_WINDOW_MINUTES"] = "10"

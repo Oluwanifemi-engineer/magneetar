@@ -18,7 +18,7 @@ from typing import Callable, List, Optional
 logger = logging.getLogger(__name__)
 
 # Current schema version
-CURRENT_VERSION = 19  # Increment when adding migrations
+CURRENT_VERSION = 20  # Increment when adding migrations
 
 
 class Migration:
@@ -496,6 +496,28 @@ def migration_019_waari_feedback(conn: sqlite3.Connection):
     )
     conn.execute("CREATE INDEX IF NOT EXISTS idx_waari_feedback_device ON waari_feedback(device_id, created_at)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_waari_feedback_alert ON waari_feedback(alert_id)")
+
+
+@register_migration(20, "Create waari_baselines table")
+def migration_020_waari_baselines(conn: sqlite3.Connection):
+    """Create the Waari Stage B baseline table — the per-device behavioral
+    profile (hour-of-day activity, location clusters, speed/displacement
+    bands, charging rhythm, familiar Wi-Fi/cell fingerprints) that the
+    deviation scorer compares against. Mirrors the CREATE in database.init_db();
+    IF NOT EXISTS keeps it idempotent for DBs that already ran the updated
+    init_db."""
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS waari_baselines (
+            device_id TEXT PRIMARY KEY,
+            state TEXT,
+            sample_count INTEGER NOT NULL DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (device_id) REFERENCES devices(id) ON DELETE CASCADE
+        )
+        """
+    )
 
 
 def init_migrations():

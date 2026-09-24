@@ -1,5 +1,6 @@
 {
   "_comment": "Feature flags for Magneetar. Only flags backed by working code are included. Set to true/false. Env vars MT_FEATURE_<NAME> override these.",
   "maintenance_mode": false,
-  "evidence_capture": true
+  "evidence_capture": true,
+  "waari_baseline": false
 }

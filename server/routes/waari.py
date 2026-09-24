@@ -11,6 +11,8 @@ Endpoints (dashboard-facing):
 - GET  /api/dashboard/devices/{device_id}/waari-feedback   feedback history
 - GET  /api/dashboard/waari/asks                           pending asks (theft-class
                                                            incidents without a verdict)
+- GET  /api/dashboard/devices/{device_id}/waari-baseline   what Waari learned
+                                                           (Stage B transparency)
 
 Conversational channels:
 - SMS YES/NO replies are parsed in routes/sms.py and recorded here via
@@ -268,3 +270,25 @@ async def get_waari_feedback(
     """Feedback history for one device (newest first)."""
     _assert_device_access(db, device_id, auth, min_role="viewer")
     return {"feedback": _feedback_history(db, device_id)}
+
+
+@router.get("/api/dashboard/devices/{device_id}/waari-baseline")
+async def get_waari_baseline(
+    device_id: str,
+    db=Depends(get_db),
+    auth: str = Depends(require_dashboard_auth),
+):
+    """What Waari has learned about this device (Stage B, shadow mode).
+
+    Transparency, not surveillance: the response carries normalized activity
+    patterns and COUNTS, never raw coordinates or Wi-Fi/cell identifiers.
+    404s when the waari_baseline flag is off or no warmed baseline exists —
+    the dashboard treats that as "nothing learned yet".
+    """
+    _assert_device_access(db, device_id, auth, min_role="viewer")
+    from waari_baseline import get_baseline_snapshot
+
+    snapshot = get_baseline_snapshot(db, device_id)
+    if snapshot is None:
+        raise HTTPException(status_code=404, detail="No baseline available for this device")
+    return snapshot
