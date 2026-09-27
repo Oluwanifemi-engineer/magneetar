@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Brain } from 'lucide-react';
 
 interface WaariRingProps {
   score: number; // 0-100
@@ -122,25 +122,54 @@ export function WaariRing({ score, threatLevel, anomalies = [] }: WaariRingProps
         {getThreatLabel(threatLevel)}
       </div>
 
-      {/* Anomalies List */}
-      {anomalies.length > 0 && (
-        <div className="mt-4 w-full max-w-[200px]">
-          <div className="text-[11px] font-mono text-mag-text-dim uppercase tracking-wider mb-1.5 font-bold">
-            Anomalies Detected
+      {/* Anomalies List — rule-based signals (amber) vs learned baseline
+          signals (sky, Stage C fusion: anomaly strings prefixed "learned:") */}
+      {(() => {
+        const ruleAnomalies = anomalies.filter((a) => !a.startsWith('learned:'));
+        const learnedAnomalies = anomalies.filter((a) => a.startsWith('learned:'));
+        const shownLearned = learnedAnomalies.slice(0, Math.max(0, 5 - ruleAnomalies.length));
+        if (anomalies.length === 0) return null;
+        return (
+          <div className="mt-4 w-full max-w-[200px]">
+            {ruleAnomalies.length > 0 && (
+              <>
+                <div className="text-[11px] font-mono text-mag-text-dim uppercase tracking-wider mb-1.5 font-bold">
+                  Anomalies Detected
+                </div>
+                <div className="space-y-1">
+                  {ruleAnomalies.slice(0, 5).map((anomaly, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-1.5 text-[11px] font-mono text-mag-warning bg-mag-warning/8 border border-mag-warning/15 rounded-lg px-2.5 py-1.5 font-bold"
+                    >
+                      <AlertTriangle size={12} className="shrink-0 mt-0.5" aria-hidden="true" />
+                      {anomaly}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+            {shownLearned.length > 0 && (
+              <>
+                <div className="text-[11px] font-mono text-sky-400 uppercase tracking-wider mb-1.5 font-bold">
+                  Learned Signals
+                </div>
+                <div className="space-y-1">
+                  {shownLearned.map((anomaly, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-1.5 text-[11px] font-mono text-sky-300 bg-sky-400/8 border border-sky-400/15 rounded-lg px-2.5 py-1.5 font-bold"
+                    >
+                      <Brain size={12} className="shrink-0 mt-0.5" aria-hidden="true" />
+                      {anomaly.replace(/^learned:\s*/, '')}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
-          <div className="space-y-1">
-            {anomalies.slice(0, 5).map((anomaly, idx) => (
-              <div
-                key={idx}
-                className="flex items-start gap-1.5 text-[11px] font-mono text-mag-warning bg-mag-warning/8 border border-mag-warning/15 rounded-lg px-2.5 py-1.5 font-bold"
-              >
-                <AlertTriangle size={12} className="shrink-0 mt-0.5" aria-hidden="true" />
-                {anomaly}
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

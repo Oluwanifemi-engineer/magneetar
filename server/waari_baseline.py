@@ -58,7 +58,6 @@ import math
 from datetime import datetime, timezone
 from typing import Optional
 
-from config import settings  # noqa: F401 — kept for the Stage C fusion hook that lands here
 from database import get_db_context  # noqa: F401 — re-exported for callers/tests
 from encryption import get_encryption
 from feature_flags import flags
@@ -89,6 +88,26 @@ WARM_MIN_SAMPLES = 50
 # the phone is away from its habitual area (travel); those fixes still update
 # the displacement EMA but must not seed or evict habitual places.
 CLUSTER_FEED_CAP_KM = 25.0
+
+# ─── Stage C: learned-deviation fusion ────────────────────────────────────────
+# Translates a warmed baseline's deviations into a BOUNDED bonus on the
+# rule-based theft score (waari.compute_score). Design invariants:
+#   • Zero authority alone: FUSION_MAX_BONUS (15) < ELEVATED_BAR (30), so a
+#     fully-deviant ping on an otherwise clean device stays SAFE. Fusion
+#     amplifies devices that already trip rule-based signals; it never
+#     creates an alert out of nothing.
+#   • Warm-gated: below WARM_MIN_SAMPLES the baseline is an opinion, not
+#     evidence — no bonus (same gate as the transparency UI).
+#   • Fail-open: any error → (0, []). Fusion must never break scoring.
+#   • The bonus is added BEFORE the cap/threat-level/confirmation-gate math
+#     in compute_score, so the false-positive gate still governs any
+#     escalation to stolen mode. Fusion participates; it never bypasses.
+FUSION_FLAG = "waari_fusion"
+FUSION_CHANNEL_WEIGHT = 5
+FUSION_MAX_BONUS = 15
+# Wi-Fi unfamiliarity above which the fingerprint channel fires (same bar as
+# deviation_summary's transparency wording).
+FUSION_WIFI_UNFAMILIAR = 0.8
 
 HOURS = tuple(range(24))
 
@@ -441,6 +460,88 @@ def deviation_summary(state: Optional[dict], ping: TelemetryPing) -> dict:
         return {"available": False, "reason": "error"}
 
 
+def fusion_bonus(conn, device_id: str, ping: TelemetryPing) -> tuple:
+    """Stage C: translate a warmed baseline's deviations into a bounded bonus
+    on the rule-based theft score.
+
+    Reads the device's baseline row through `conn` (the caller's connection,
+    same contract as record_observation) and evaluates the same deviation
+    channels deviation_summary uses, each worth FUSION_CHANNEL_WEIGHT points:
+
+      1. Quiet hour: this hour is among the phone's least-active buckets.
+      2. Speed: more than 3σ above the phone's usual band.
+      3. Places: farther than CLUSTER_FEED_CAP_KM from every habitual place.
+      4. Wi-Fi: none of the phone's familiar networks nearby.
+
+    Gates, in order: flag off → 0; no/stale/corrupt state → 0; not warmed →
+    0 (an un-warmed baseline is an opinion, not evidence). Any error →
+    (0, []) — fusion must never break scoring.
+
+    Returns (bonus, reasons): bonus is 0..FUSION_MAX_BONUS, reasons are
+    human-readable strings destined for the ping's anomaly list.
+    """
+    try:
+        if not flags.is_enabled(FUSION_FLAG, default=False):
+            return 0, []
+
+        row = conn.execute(
+            "SELECT state FROM waari_baselines WHERE device_id=?",
+            (device_id,),
+        ).fetchone()
+        if not row:
+            return 0, []
+        state = _deserialize_state(row["state"], device_id)
+        if not state or int(state.get("sample_count", 0)) < WARM_MIN_SAMPLES:
+            return 0, []
+
+        ts = _parse_ts(ping.device_timestamp) or _now()
+        hour = _hour_bucket(ts)
+        bonus = 0
+        reasons = []
+
+        # 1. Quiet hour — a burglary at 3am on a phone that is never awake
+        #    at 3am is exactly the signal rules cannot see per-device.
+        ha = state.get("hour_activity") or []
+        if len(ha) == 24 and sum(ha) > 0.1:
+            max_activity = max(ha)
+            if max_activity > 0 and ha[hour] < 0.15 * max_activity:
+                bonus += FUSION_CHANNEL_WEIGHT
+                reasons.append(f"learned: rarely active at {hour:02d}:00")
+
+        # 2. Speed — only when the phone's own band is tight enough to
+        #    judge (a wide band has no "outside").
+        if ping.speed is not None and state.get("speed_mean") is not None:
+            mean, var = state["speed_mean"], state.get("speed_var") or 0.0
+            sd = math.sqrt(var)
+            if sd > 0.5 and (ping.speed - mean) > 3 * sd:
+                bonus += FUSION_CHANNEL_WEIGHT
+                reasons.append("learned: speed far above this phone's usual range")
+
+        # 3. Places — beyond every habitual cluster (same cap the learner
+        #    uses to distinguish travel from routine).
+        clusters = state.get("clusters") or []
+        if clusters:
+            nearest = min(_haversine_km(c["lat"], c["lng"], ping.lat, ping.lng) for c in clusters)
+            if nearest > CLUSTER_FEED_CAP_KM:
+                bonus += FUSION_CHANNEL_WEIGHT
+                reasons.append("learned: far outside this phone's usual places")
+
+        # 4. Wi-Fi — none of the phone's familiar networks nearby (None =
+        #    no data on either side: not enough signal to judge, no fire).
+        wifi_unknown = _fingerprint_unfamiliarity(state.get("wifi_known") or {}, ping.wifi_bssids or [])
+        if wifi_unknown is not None and wifi_unknown > FUSION_WIFI_UNFAMILIAR:
+            bonus += FUSION_CHANNEL_WEIGHT
+            reasons.append("learned: none of this phone's usual Wi-Fi nearby")
+
+        return min(bonus, FUSION_MAX_BONUS), reasons
+    except Exception:
+        logger.warning(
+            "waari_baseline: fusion failed — scoring continues without it",
+            exc_info=True,
+        )
+        return 0, []
+
+
 def _fingerprint_unfamiliarity(known: dict, ids: list) -> Optional[float]:
     """0..1 unfamiliarity of the observed fingerprint set. None = no data on
     either side (not enough signal to judge)."""
@@ -545,8 +646,8 @@ def _presentable(state: dict, updated_at) -> dict:
         "updated_at": updated_at,
         "active_hours": [int(env[0]), int(env[1])] if env else None,
         "hour_activity": [round(100.0 * v / mx) for v in ha],  # 0..100 per hour
-        "usual_speed_kmh": round(state["speed_mean"] * 3.6, 1) if state.get("speed_mean") is not None else None,
-        "usual_dispersion_km": round(state["disp_mean"], 1) if state.get("disp_mean") is not None else None,
+        "usual_speed_kmh": (round(state["speed_mean"] * 3.6, 1) if state.get("speed_mean") is not None else None),
+        "usual_dispersion_km": (round(state["disp_mean"], 1) if state.get("disp_mean") is not None else None),
         "known_places": len([c for c in clusters if c.get("weight", 0) >= 0.2]),
         "charging_hours": [h for h, p in enumerate(state.get("charge_prob") or []) if p is not None and p >= 0.5],
         "familiar_networks": {

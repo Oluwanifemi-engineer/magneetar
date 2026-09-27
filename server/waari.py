@@ -76,6 +76,10 @@ class WaariEngine:
 
         Returns:
             (score 0-100, threat_level, list of anomaly descriptions)
+
+        When the waari_fusion flag is on, a warmed per-device behavioral
+        baseline (Stage C) adds a bounded learned-deviation bonus (see
+        waari_baseline.fusion_bonus) before the cap/level/gate math below.
         """
         anomalies = []
         total_score = 0
@@ -179,6 +183,33 @@ class WaariEngine:
             sig = self.THEFT_SIGNALS["unusual_time"]
             anomalies.append(sig["description"])
             total_score += sig["weight"]
+
+        # ── Stage C: learned-baseline fusion ─────────────────────────
+        # The behavioral baseline (waari_baseline) translates per-device
+        # deviation into a BOUNDED bonus — max FUSION_MAX_BONUS (15) is below
+        # ELEVATED_BAR (30), so fusion alone can never create an alert; it
+        # amplifies pings that already trip rule-based signals. The flag is
+        # checked BEFORE any DB work: with the flag off (default) this block
+        # costs one cheap flag read, not a connection. Deliberately placed
+        # BEFORE the cap and the threat-level/confirmation-gate math below —
+        # a fusion-amplified CRITICAL must clear the same false-positive
+        # gate as any other (fusion participates; it never bypasses).
+        try:
+            from feature_flags import flags as _flags
+            from waari_baseline import FUSION_FLAG
+
+            if _flags.is_enabled(FUSION_FLAG, default=False):
+                from database import get_db_context
+                from waari_baseline import fusion_bonus
+
+                with get_db_context() as _fusion_conn:
+                    bonus, fusion_reasons = fusion_bonus(_fusion_conn, ping.device_id, ping)
+                if bonus:
+                    total_score += bonus
+                    anomalies.extend(fusion_reasons)
+        except Exception:
+            # Fail-open: the learned layer must never break rule-based scoring.
+            pass
 
         # ── Cap Score ─────────────────────────────────────────────────────
         total_score = min(total_score, CAP_SCORE)
