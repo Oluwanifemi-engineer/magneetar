@@ -137,19 +137,42 @@ def count_alerts(device_id: str, alert_type: str = "sim_changed") -> int:
         ).fetchone()["cnt"]
 
 
-def post_location(device_id: str, *, sim_changed: bool, seq: int = 1) -> None:
+def alert_rows(device_id: str, alert_type: str = "sim_changed") -> list[dict]:
+    """Every alert row (one per channel) for a device, oldest first."""
+    from database import get_db_context  # lazy: follows the current module
+
+    with get_db_context() as conn:
+        rows = conn.execute(
+            "SELECT channel, recipient, message, delivered, sent_at FROM alerts "
+            "WHERE device_id=? AND alert_type=? ORDER BY id",
+            (device_id, alert_type),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def post_location(
+    device_id: str,
+    *,
+    sim_changed: bool,
+    seq: int = 1,
+    lat: float = 6.5244,
+    lng: float = 3.3792,
+    speed: float = 1.0,
+    is_location_enabled: bool = True,
+    is_airplane_mode: bool = False,
+) -> None:
     resp = _client().post(
         "/api/device/location",
         json={
             "device_id": device_id,
-            "lat": 6.5244,
-            "lng": 3.3792,
+            "lat": lat,
+            "lng": lng,
             "accuracy_horizontal": 12.0,
-            "speed": 1.0,
+            "speed": speed,
             "provider": "gps",
             "confidence_level": "HIGH",
-            "is_location_enabled": True,
-            "is_airplane_mode": False,
+            "is_location_enabled": is_location_enabled,
+            "is_airplane_mode": is_airplane_mode,
             "sim_changed": sim_changed,
             "ping_sequence": seq,
         },
@@ -207,6 +230,85 @@ class TestSimChangeLocationAlert:
             ).fetchone()["waari_score"]
         assert score >= 35, f"sim_changed must score >=35, got {score}"
 
+    def test_sim_changed_alerts_again_after_the_dedupe_window(self):
+        """The 10-minute window coalesces replays, not distinct incidents.
+
+        Without this, a dedupe check that always returns True would still pass
+        every other test in the file while silencing every later SIM swap.
+        """
+        did = "sim-loc-window"
+        assert ensure_device(did)
+
+        post_location(did, sim_changed=True, seq=1)
+        assert count_alerts(did) == 1
+
+        from database import get_db_context  # lazy: follows the current module
+
+        # Age the incident past the window (11 min > the 10-minute dedupe).
+        with get_db_context() as conn:
+            conn.execute(
+                "UPDATE alerts SET sent_at = datetime('now', '-11 minutes') "
+                "WHERE device_id=? AND alert_type='sim_changed'",
+                (did,),
+            )
+            conn.commit()
+
+        post_location(did, sim_changed=True, seq=2)
+
+        assert count_alerts(did) == 2, "a new incident outside the window must alert"
+
+    def test_incident_reaches_every_channel_with_a_complete_message(self):
+        """One incident = one row per channel, each carrying the SIM location.
+
+        Counting only the sms rows elsewhere would let a regression that drops
+        push (the channel the owner actually sees) pass unnoticed.
+        """
+        did = "sim-loc-channels"
+        assert ensure_device(did)
+
+        post_location(did, sim_changed=True)
+
+        rows = alert_rows(did)
+        assert {r["channel"] for r in rows} == {"email", "sms", "whatsapp", "push"}
+        for row in rows:
+            assert "SIM changed" in row["message"], row["message"]
+            assert "6.5244,3.3792" in row["message"], f"missing location on {row['channel']}"
+            assert "{" not in row["message"], f"unformatted template on {row['channel']}"
+
+    def test_invalid_coordinates_still_deliver_the_sim_alert(self):
+        """A 0,0 fix (location services off) must not swallow the swap alert.
+
+        The location path returns success early for unusable coordinates; the
+        SIM change is location-independent and has to fire before that return.
+        The dedupe still applies, so a replayed bad ping alerts only once.
+        """
+        did = "sim-loc-bad-gps"
+        assert ensure_device(did)
+
+        post_location(did, sim_changed=True, lat=0.0, lng=0.0)
+        post_location(did, sim_changed=True, lat=0.0, lng=0.0, seq=2)
+
+        assert count_alerts(did) == 1, "invalid coordinates must not suppress the SIM alert"
+        assert all("unknown" in r["message"] for r in alert_rows(did))
+
+    def test_sim_changed_at_theft_threshold_alerts_both_types(self):
+        """A swap that also clears 80 fires theft_detected AND sim_changed,
+        each exactly once — the confirmation alert must not replace the swap."""
+        did = "sim-loc-threshold"
+        assert ensure_device(did)
+
+        # 35 (sim) + 20 (location off) + 15 (airplane) + 25 (72 km/h) = 95.
+        post_location(
+            did,
+            sim_changed=True,
+            speed=20.0,
+            is_location_enabled=False,
+            is_airplane_mode=True,
+        )
+
+        assert count_alerts(did, "theft_detected") == 1
+        assert count_alerts(did, "sim_changed") == 1
+
 
 # ─── Heartbeat path ─────────────────────────────────────────────────────────
 
@@ -247,6 +349,22 @@ class TestSimChangeHeartbeatAlert:
         )
 
         assert count_alerts(did) == 1
+
+    def test_heartbeat_without_location_reports_unknown(self):
+        """No stored fix yet: the alert still fires, with an honest location."""
+        did = "sim-hb-no-location"
+        assert ensure_device(did)
+
+        resp = _client().post(
+            "/api/device/heartbeat",
+            json={"device_id": did, "sim_changed": True},
+            headers=get_device_headers(did),
+        )
+        assert resp.status_code == 200, f"Heartbeat failed: {resp.text}"
+
+        rows = alert_rows(did)
+        assert rows, "heartbeat SIM change must alert without any location history"
+        assert all("unknown" in r["message"] for r in rows)
 
     def test_location_dedupes_with_heartbeat_alert(self):
         """Symmetric order: heartbeat fires first, a later location replay

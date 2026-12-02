@@ -309,6 +309,30 @@ def test_send_all_emergency_type_always_delivers_even_if_disabled():
     assert len(attempted) > 0, "Emergency alerts must bypass enabled-types AND quiet-hours gates"
 
 
+def test_send_all_sim_changed_always_delivers_even_if_disabled():
+    """sim_changed is its own emergency: a theft model must not silence it.
+
+    Mirrors the theft_detected case above for the SIM type specifically — an
+    enabled-types/quiet-hours gate accidentally applied to sim_changed alone
+    would otherwise pass every test in both files.
+    """
+    seed_device_row()
+    # Type disabled AND (patched) quiet hours in effect — must still deliver.
+    set_prefs_row(enabled_types=json.dumps(["theft_detected"]), quiet_start=22, quiet_end=7)
+
+    engine = AlertEngine()
+    with unittest_patch_retry(engine, channels_attempted=[]) as attempted, patch_quiet_hour(engine, 23):
+        asyncio.run(
+            engine.send_all(
+                DEVICE_ID,
+                "sim_changed",
+                {"location": "6.5244,3.3792", "time": "now"},
+            )
+        )
+    assert "sim_changed" in ALWAYS_DELIVER_TYPES
+    assert attempted, "SIM-change alerts must bypass enabled-types AND quiet-hours gates"
+
+
 def test_send_all_suppresses_non_emergency_during_quiet_hours():
     seed_device_row()
     set_prefs_row(quiet_start=22, quiet_end=7)

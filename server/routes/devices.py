@@ -586,6 +586,20 @@ def _sim_changed_alert_recent(device_id: str) -> bool:
     return _alert_recent(device_id, "sim_changed")
 
 
+async def _fire_sim_changed_alert(device_id: str, location: str, now: str) -> bool:
+    """Fire the always-deliver sim_changed alert, at most once per incident.
+
+    Returns True when this call fired it. Shared by the location path (both
+    the normal flow AND the invalid-coordinate early return) and the heartbeat
+    path, so one incident = one alert no matter which telemetry stream reports
+    it first — see _sim_changed_alert_recent for the 10-minute window.
+    """
+    if _sim_changed_alert_recent(device_id):
+        return False
+    await alert_engine.send_all(device_id, "sim_changed", {"location": location, "time": now})
+    return True
+
+
 def _failed_unlock_capture_recent(db, device_id: str, minutes: int = 5) -> bool:
     """True when a failed-unlock capture pair was already queued for this
     device within the last `minutes` minutes.
@@ -654,6 +668,12 @@ async def post_location(
             extra={"extra_data": {"device_id": device_id, "reason": loc_reason}},
         )
         log_audit("invalid_location", actor=device_id, details=loc_reason)
+        # The SIM-change alert is location-independent: a swap reported with an
+        # unusable fix (0,0 / GPS garbage — the norm when location services are
+        # off, which is exactly when a thief swaps the SIM) must still reach the
+        # owner. Fire it BEFORE the early return below, deduped like every other
+        # sim_changed report; the coordinates are dropped, not the alert.
+        await _fire_sim_changed_alert(device_id, "unknown", now)
         # Still return success to avoid tipping off the device, but don't
         # persist the garbage coordinates.
         commands = db.execute(
@@ -743,12 +763,8 @@ async def post_location(
     # incident = one alert (tradeoff: two GENUINE swaps within 10 minutes are
     # coalesced — the owner is still alerted to the first, and the SIM
     # fingerprint is re-baselined on-device).
-    if report.sim_changed and not _sim_changed_alert_recent(device_id):
-        await alert_engine.send_all(
-            device_id,
-            "sim_changed",
-            {"location": f"{report.lat},{report.lng}", "time": now},
-        )
+    if report.sim_changed:
+        await _fire_sim_changed_alert(device_id, f"{report.lat},{report.lng}", now)
 
     # Failed-unlock "theftie" reaction (COMPETITOR_AUDIT P1 #4): repeated
     # failed unlock attempts strongly suggest a stranger in possession, and
@@ -1175,13 +1191,13 @@ async def post_heartbeat(
     # SIM change over the heartbeat (belt-and-braces for devices whose
     # location stream is quiet — e.g. location permission revoked): same
     # always-deliver alert, same 10-minute dedup as the location path.
-    if hb.sim_changed and not _sim_changed_alert_recent(device_id):
+    if hb.sim_changed:
         last = db.execute(
             "SELECT lat, lng FROM locations WHERE device_id=? " "ORDER BY server_timestamp DESC LIMIT 1",
             (device_id,),
         ).fetchone()
         loc = f"{last['lat']},{last['lng']}" if last else "unknown"
-        await alert_engine.send_all(device_id, "sim_changed", {"location": loc, "time": now})
+        await _fire_sim_changed_alert(device_id, loc, now)
 
     # Failed-unlock "theftie" over the heartbeat too (same belt-and-braces
     # as sim_changed: the 60s heartbeat runs even when the location stream

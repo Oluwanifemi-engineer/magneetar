@@ -30,6 +30,34 @@ import android.telephony.TelephonyManager
  *    to privileged apps), so the alert cannot report them.
  * A swap to a different carrier (the common theft case) is detected.
  */
+internal enum class SimFingerprintAction {
+    /** Nothing to do: no usable fingerprint, unchanged SIM, or already flagged. */
+    NONE,
+
+    /** First usable fingerprint: persist it silently — a new install is not a theft. */
+    BASELINE,
+
+    /** Fingerprint differs from the stored baseline: persist it and flag once. */
+    FLAG,
+}
+
+/**
+ * Pure decision for a permission-free SIM fingerprint against the persisted
+ * baseline. Android-free so the state machine is unit-testable without a
+ * device, Robolectric, or SharedPreferences.
+ *
+ * [current] is "mcc-mnc|operatorName" (empty when the SIM is absent/loading or
+ * telephony is unavailable); [last] is the stored baseline, null on first run.
+ */
+internal fun decideSimFingerprint(current: String, last: String?): SimFingerprintAction = when {
+    // Empty never triggers: SIM_REMOVED/LOADING and Wi-Fi-only devices must not
+    // look like a swap.
+    current.isEmpty() -> SimFingerprintAction.NONE
+    last == null -> SimFingerprintAction.BASELINE
+    current != last -> SimFingerprintAction.FLAG
+    else -> SimFingerprintAction.NONE
+}
+
 object SimChangeMonitor {
 
     private const val PREFS = "mt"
@@ -72,22 +100,23 @@ object SimChangeMonitor {
     @Synchronized
     fun detect(context: Context) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        // Already flagged and not yet reported — nothing to do.
+        // Already flagged and not yet reported — nothing to do (checked before
+        // reading telephony so a pending change costs nothing per heartbeat).
         if (prefs.getBoolean(KEY_CHANGE_PENDING, false)) return
         val current = currentFingerprint(context)
-        if (current.isEmpty()) return
         val last = prefs.getString(KEY_LAST_SIM_OP, null)
-        if (last == null) {
+        when (decideSimFingerprint(current, last)) {
+            SimFingerprintAction.NONE -> return
             // First run — baseline only, never alert.
-            prefs.edit().putString(KEY_LAST_SIM_OP, current).apply()
-            return
-        }
-        if (current != last) {
-            prefs.edit()
-                .putString(KEY_LAST_SIM_OP, current)
-                .putBoolean(KEY_CHANGE_PENDING, true)
-                .apply()
-            android.util.Log.i("SimChangeMonitor", "SIM operator changed: $last -> $current")
+            SimFingerprintAction.BASELINE ->
+                prefs.edit().putString(KEY_LAST_SIM_OP, current).apply()
+            SimFingerprintAction.FLAG -> {
+                prefs.edit()
+                    .putString(KEY_LAST_SIM_OP, current)
+                    .putBoolean(KEY_CHANGE_PENDING, true)
+                    .apply()
+                android.util.Log.i("SimChangeMonitor", "SIM operator changed: $last -> $current")
+            }
         }
     }
 
