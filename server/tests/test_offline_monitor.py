@@ -36,16 +36,13 @@ from database import init_db  # noqa: E402
 init_db(test_db_path)
 
 # ROBUSTNESS NOTE — lazy resolution (see test_sim_change.py docstring):
-# test_e2e / test_sim_change evict config/database/main/offline_monitor from
-# sys.modules at IMPORT time and re-import them with THEIR env, so module-level
-# bindings made before that eviction go stale (a dead database module pointing
-# at this file's temp DB while app modules resolve the CURRENT module at call
-# time). Every helper here therefore resolves modules lazily inside the
-# function so writes and reads hit the SAME (current) database.
+# app modules resolve `database`/`config` when they run, so every helper here
+# resolves modules lazily inside the function too. Writes and reads then hit
+# the SAME database the app uses, regardless of import order.
 
 
 def _current_client():
-    """TestClient bound to the CURRENT main.app (post-eviction module)."""
+    """TestClient bound to main.app, resolved at call time (lazy import)."""
     import main  # noqa: F401
 
     return TestClient(main.app)
@@ -144,12 +141,18 @@ ALL_TEST_DEVICES = [
 
 def cleanup_test_devices() -> None:
     """Delete every test device (with cascade) so sweep tests only ever see the
-    device they seeded — a sweep alerts ALL stale owned devices, not just one."""
+    device they seeded — a sweep alerts ALL stale owned devices, not just one.
+
+    The whole suite shares one database, so devices another test file left
+    stale are removed too: a sweep would alert them and change the count.
+    """
     db = _current_database()
     from database import delete_device_cascade
 
+    leftovers = {d["id"] for d in _find_offline_devices()}
+    leftovers.update(ALL_TEST_DEVICES)
     with db.get_db_context() as conn:
-        for device_id in ALL_TEST_DEVICES:
+        for device_id in leftovers:
             if conn.execute("SELECT 1 FROM devices WHERE id=?", (device_id,)).fetchone():
                 delete_device_cascade(conn, device_id)
         conn.commit()

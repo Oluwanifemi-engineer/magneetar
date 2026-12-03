@@ -187,18 +187,29 @@ def test_command_falls_back_to_poll_when_sms_fails():
         )
         conn.commit()
 
-    with patch("sms_relay.send_command_sms", return_value=False):
-        resp = client.post(
-            "/api/dashboard/command",
-            json={
-                "device_id": device_id,
-                "command": "lock",
-                "params": "",
-            },
-            headers={"Authorization": f"Bearer {user_token}"},
-        )
+    try:
+        with patch("sms_relay.send_command_sms", return_value=False):
+            resp = client.post(
+                "/api/dashboard/command",
+                json={
+                    "device_id": device_id,
+                    "command": "lock",
+                    "params": "",
+                },
+                headers={"Authorization": f"Bearer {user_token}"},
+            )
 
-    assert resp.status_code == 200
-    data = resp.json()
-    assert data["sms_delivered"] is False
-    assert data["delivery"] == "poll"
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["sms_delivered"] is False
+        assert data["delivery"] == "poll"
+    finally:
+        # The whole suite shares one DB, so a claimed device with an ancient
+        # last_seen would look offline to the global offline sweep in other
+        # test files. Remove it instead of leaving it behind.
+        from database import delete_device_cascade, get_db_context
+
+        with get_db_context() as conn:
+            if conn.execute("SELECT 1 FROM devices WHERE id=?", (device_id,)).fetchone():
+                delete_device_cascade(conn, device_id)
+            conn.commit()

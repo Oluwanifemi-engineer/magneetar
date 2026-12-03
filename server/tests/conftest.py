@@ -56,18 +56,16 @@ for _var in (
 # Canonical test auth material (2026-09-09)
 #
 # config.py binds settings.API_KEY / JWT_SECRET / ENCRYPTION_KEY from the
-# environment ONCE per module generation. Test files that evict and re-import
-# config (test_e2e & friends) create additional generations mid-suite, and
-# each generation previously carried ITS OWN file's key/secret. A request
-# authenticated against generation A's settings while the app resolved
-# generation B's produced the order-dependent 401 / "Invalid token" /
-# split-brain cascades whose failure set changed with import order (85- and
-# 103-failure full-suite runs that no two runs reproduced identically).
+# environment when it is first imported. The whole suite now shares ONE
+# config generation (no test file evicts or re-imports it), so every module
+# binding and the live resolution agree on auth material and no file can
+# create a second key/secret set mid-suite — the order-dependent 401 /
+# "Invalid token" / split-brain cascades are gone for good.
 #
-# Fix: ONE canonical key/secret set, established here before any test module
-# import and re-asserted (as a no-op) by each file's own env preamble. Every
-# generation now binds identical auth material, so a stale module binding and
-# the live resolution agree on auth regardless of import order. The values
+# ONE canonical key/secret set is still established here before any test
+# module import and re-asserted (as a no-op) by each file's own env preamble:
+# it pins the values, whatever an individual file's preamble does, and keeps
+# tokens/keys hardcoded in existing tests working. The values
 # mirror the historical shared suite key/secret on purpose: tokens and keys
 # hardcoded in existing tests keep working unchanged.
 #
@@ -105,17 +103,15 @@ os.environ["MT_MEDIA_DIR"] = os.path.join(_TMP_ROOT, "media")
 #
 # The /api/auth/register limiter is DB-backed per client IP (user_auth.py,
 # key `register:{ip}`, defaults 10 / 10 min). Every test file's fixtures
-# register users from the same test-client IP, and module generations are
-# shared across the run (see the eviction/restore dance in test_e2e.py /
-# test_sim_change.py), so all those registrations drain ONE bucket in ONE
-# live database. Per-file preamble overrides (os.environ[...] before that
-# file's imports) only bind when a config generation is created AFTER them —
-# a generation imported earlier keeps its default 10 — which is why
-# test_waari_feedback.py's fixtures still hit 429s in full-suite order even
-# with an unbounded override in its own preamble.
+# register users from the same test-client IP into the ONE database the whole
+# suite shares, so all those registrations would drain ONE bucket of 10.
+# Per-file preamble overrides (os.environ[...] before that file's imports)
+# are not enough: config.py binds the limit when it is first imported, so a
+# later override has no effect and test_waari_feedback.py's fixtures hit
+# 429s in full-suite order.
 #
-# Set here before ANY test module (and therefore any config generation) is
-# imported, every generation binds the same effectively-unbounded limit.
+# Set here before ANY test module (and therefore before config.py is first
+# imported), the whole suite binds the same effectively-unbounded limit.
 # No test pins the registration limiter's default (the 429 assertions in the
 # suite cover the 2FA step-up, SMS-relay, pairing-claim, media-delete and
 # location limiters — all separate buckets), so this override is safe.
