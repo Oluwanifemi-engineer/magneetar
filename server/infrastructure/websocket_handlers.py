@@ -14,17 +14,6 @@ from auth import decode_token, user_id_from_subject
 from database import get_db_context
 from fastapi import WebSocket, WebSocketDisconnect
 from logging_config import get_logger
-from websocket_manager import (
-    ADMIN_OWNER,
-    MAX_DASHBOARD_CONNECTIONS,
-    active_dashboard_connections,
-    add_connection,
-    can_accept_new_connection,
-    close_lowest_priority_connection,
-    record_pong,
-    remove_websocket,
-    update_device_owner,
-)
 
 logger = get_logger("magneetar")
 
@@ -47,6 +36,16 @@ def register_websocket_routes(app):
     @app.websocket("/ws/dashboard")
     async def dashboard_websocket(websocket: WebSocket):
         """WebSocket for real-time dashboard updates."""
+        # Resolve the connection registry at CALL time, not import time.
+        # Test files evict and re-import `websocket_manager` while pytest
+        # collects the suite, and a module-level `from websocket_manager
+        # import active_dashboard_connections` would pin this handler to the
+        # evicted generation's list/functions: the live server would then
+        # count one list while the tests count another (the full-suite
+        # capacity/acceptance failures), and MAX patched on the current
+        # module would never reach this handler.
+        import websocket_manager as ws_manager
+
         await websocket.accept()
 
         token = websocket.query_params.get("token")
@@ -69,7 +68,7 @@ def register_websocket_routes(app):
                     with get_db_context() as conn:
                         owned = conn.execute("SELECT id FROM devices WHERE owner_id=?", (owner,)).fetchall()
                         for row in owned:
-                            update_device_owner(row["id"], owner)
+                            ws_manager.update_device_owner(row["id"], owner)
                         shared = conn.execute(
                             "SELECT device_id AS id FROM device_shares "
                             "WHERE grantee_user_id=? AND role != 'device_only'",
@@ -79,7 +78,7 @@ def register_websocket_routes(app):
                 except Exception:
                     pass
             elif sub.startswith("dashboard:"):
-                owner = ADMIN_OWNER
+                owner = ws_manager.ADMIN_OWNER
         except Exception:
             await websocket.close(code=4001, reason="Invalid token")
             return
@@ -88,25 +87,25 @@ def register_websocket_routes(app):
             await websocket.close(code=4001, reason="Invalid token subject")
             return
 
-        if not can_accept_new_connection():
+        if not ws_manager.can_accept_new_connection():
             logger.warning(
                 "WebSocket at capacity — evicting oldest connection",
                 extra={
                     "extra_data": {
-                        "active": len(active_dashboard_connections),
-                        "max": MAX_DASHBOARD_CONNECTIONS,
+                        "active": len(ws_manager.active_dashboard_connections),
+                        "max": ws_manager.MAX_DASHBOARD_CONNECTIONS,
                     }
                 },
             )
-            await close_lowest_priority_connection()
+            await ws_manager.close_lowest_priority_connection()
 
-        add_connection(websocket, owner, device_ids)
+        ws_manager.add_connection(websocket, owner, device_ids)
         logger.info(
             "WebSocket connected",
             extra={
                 "extra_data": {
-                    "total": len(active_dashboard_connections),
-                    "max": MAX_DASHBOARD_CONNECTIONS,
+                    "total": len(ws_manager.active_dashboard_connections),
+                    "max": ws_manager.MAX_DASHBOARD_CONNECTIONS,
                 }
             },
         )
@@ -117,9 +116,9 @@ def register_websocket_routes(app):
                 if data == "ping":
                     await websocket.send_json({"type": "pong"})
                 elif _is_pong_message(data):
-                    record_pong(websocket)
+                    ws_manager.record_pong(websocket)
         except WebSocketDisconnect:
-            remove_websocket(websocket)
+            ws_manager.remove_websocket(websocket)
 
     @app.websocket("/ws/admin")
     async def admin_websocket(websocket: WebSocket):

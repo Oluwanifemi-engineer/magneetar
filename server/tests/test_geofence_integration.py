@@ -39,7 +39,7 @@ for mod_name in list(sys.modules.keys()):
         or mod_name == "main"
         or mod_name == "auth"
         or mod_name == "models"
-        or mod_name.startswith("logging")
+        or mod_name.startswith("logging_config")
         or mod_name == "waari"
         or mod_name == "alerts"
         or mod_name == "evidence"

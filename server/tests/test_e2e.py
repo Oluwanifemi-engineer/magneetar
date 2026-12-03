@@ -9,8 +9,6 @@ import sys
 import tempfile
 import time
 
-import pytest
-
 # Set test environment BEFORE any imports
 _test_db_fd, test_db_path = tempfile.mkstemp(suffix=".db")
 os.close(_test_db_fd)
@@ -20,44 +18,15 @@ os.environ["MT_JWT_SECRET"] = "test-jwt-secret-" + "b" * 64
 os.environ["MT_ENCRYPTION_KEY"] = "e" * 64  # fixed: cross-generation decryption (see conftest.py)
 os.environ["MT_DB_PATH"] = test_db_path
 
-# Snapshot the pre-eviction state of affected modules so this file's
-# mid-collection eviction does not leave later test files binding to
-# e2e's (post-eviction) module instances. The snapshot is taken HERE at
-# import time, before any deletions, so it captures the modules the NEXT
-# test file would otherwise bind to if eviction were left in place.
+# Clear cached modules so they re-import with new env vars.
 #
-# This is the robust fix for the full-suite split-brain: without it,
-# test_api.py (imported after e2e) binds `database`/`config`/`main` to the
-# post-eviction instances, so its fixture clears e2e's DB while its routes
-# check e2e's DB — and the shared rate-limit buckets collide across files.
-_E2E_PRE_EVICTION_MODULES = {
-    name: sys.modules[name]
-    for name in list(sys.modules.keys())
-    if (
-        name.startswith("config")
-        or name.startswith("database")
-        or name == "main"
-        or name == "auth"
-        or name == "models"
-        or name.startswith("logging")
-        or name == "waari"
-        or name == "alerts"
-        or name == "evidence"
-        or name == "encryption"
-        or name.startswith("routes")
-        or name == "websocket_manager"
-        or name == "user_auth"
-        or name == "evidence_pdf"
-        or name == "database_postgres"
-        or name == "data_export"
-        or name == "archive_monitor"
-        or name == "offline_monitor"
-        or name == "user_security"
-        or name == "media_store"
-    )
-}
-
-# Clear cached modules so they re-import with new env vars
+# Eviction is COLLECTION-time only: pytest imports every test module before
+# running any test, so a file's post-eviction modules are what every later
+# file's import-time bindings see. Restoring the pre-eviction modules at
+# teardown (the old `_restore_pre_eviction_modules` fixture) could not change
+# those bindings — it only made run-time `import database` / `import main`
+# resolve to a DIFFERENT generation than the app under test, which is what
+# broke test_user_security's DB-row assertions in the full suite.
 for mod_name in list(sys.modules.keys()):
     if (
         mod_name.startswith("config")
@@ -65,7 +34,12 @@ for mod_name in list(sys.modules.keys()):
         or mod_name == "main"
         or mod_name == "auth"
         or mod_name == "models"
-        or mod_name.startswith("logging")
+        # ONLY the app's `logging_config` — never the stdlib `logging` module
+        # itself: evicting stdlib `logging` splits the logging registry into
+        # two generations whose logger objects are distinct, so a handler
+        # attached by a later test to `logging.getLogger("X")` never sees the
+        # app's (other-generation) records for `X`.
+        or mod_name.startswith("logging_config")
         or mod_name == "waari"
         or mod_name == "alerts"
         or mod_name == "evidence"
@@ -98,24 +72,6 @@ from fastapi.testclient import TestClient  # noqa: E402
 client = TestClient(main_module.app)
 
 TEST_API_KEY = os.environ["MT_API_KEY"]
-
-
-@pytest.fixture(autouse=True, scope="module")
-def _restore_pre_eviction_modules():
-    """Restore the modules this file evicted at import time, so the NEXT
-    test file imported by pytest sees its own (pre-eviction) module
-    instances rather than e2e's post-eviction ones.
-
-    This is the teardown half of the full-suite split-brain fix. Without it,
-    test_e2e's import-time eviction leaves sys.modules in a contaminated
-    state and any file imported after e2e binds to e2e's database/config/
-    main/auth instances — which is why test_api's rate-limit fixture (which
-    clears its own DB) cannot stop the live route from checking e2e's DB
-    and observing e2e's bucket state.
-    """
-    yield
-    for name, mod in _E2E_PRE_EVICTION_MODULES.items():
-        sys.modules[name] = mod
 
 
 def get_dash_headers():
